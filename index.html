@@ -21059,6 +21059,7 @@ if ('serviceWorker' in navigator) {
   padding:40px 12px calc(12px + env(safe-area-inset-bottom,0px));
   background:linear-gradient(180deg,rgba(7,11,22,0) 0%,rgba(7,11,22,.88) 30%,#070b16 100%);
   direction:rtl;font-family:inherit;
+  max-height:88vh;overflow-y:auto;
 }
 #pwa-install-sheet[hidden]{display:none;}
 #pwa-install-card{
@@ -21078,8 +21079,9 @@ if ('serviceWorker' in navigator) {
   border:1px solid rgba(159,176,210,.28);border-radius:999px;background:transparent;
   color:#9fb0d2;font-size:12px;line-height:1;text-decoration:none;cursor:pointer;
 }
-#pwa-install-card ol{margin:0;padding-inline-start:18px;display:grid;gap:6px;}
+#pwa-install-card ol{margin:0;padding:0;display:grid;gap:8px;list-style-position:inside;list-style-type:decimal;list-style-type:arabic-indic;}
 #pwa-install-card li{padding-inline-start:2px;}
+#pwa-install-card li::marker{color:#ffd35c;font-weight:800;}
 #pwa-install-card li b{color:#ffd35c;}
 #pwa-install-card .pi-ok{
   margin-top:12px;width:100%;min-height:0;padding:11px 16px;border:0;border-radius:12px;
