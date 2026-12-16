@@ -6,63 +6,69 @@
 <meta name="color-scheme" content="dark">
 <title>دوري المملكة</title>
 <style>
-  :root{--bg:#0a1020;--bg2:#111a30;--gold:#ffd35c;--ink:#f4f7ff;--dim:#9fb0cc;--line:rgba(255,211,92,.22)}
+  :root{--bg:#0a1020;--gold:#ffd35c;--ink:#f4f7ff;--dim:#9fb0cc;--line:rgba(255,211,92,.22)}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
+  html,body{margin:0;height:100%;overflow:hidden}
   body{background:radial-gradient(1200px 600px at 50% -10%,#16203a 0%,var(--bg) 60%);color:var(--ink);
-       font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;overflow:hidden}
-  .wrap{height:100%;display:flex;flex-direction:column;padding:2.2vh 3vw 1.4vh}
-  header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1.2vh}
-  h1{margin:0;font-size:clamp(20px,4.2vh,54px);color:var(--gold);letter-spacing:.5px}
-  .meta{color:var(--dim);font-size:clamp(11px,1.6vh,18px);text-align:left;line-height:1.5}
-  ol{list-style:none;margin:0;padding:0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:.5vh;padding-top:1.2vh}
-  li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2vw;
-     background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
-     border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:1.05vh 1.6vw}
-  li .r{color:var(--gold);font-weight:800;font-size:clamp(14px,2.6vh,34px);min-width:2.4em;text-align:center}
-  li .n{font-size:clamp(15px,3vh,40px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  li .p{font-size:clamp(16px,3.2vh,44px);font-weight:800;color:#8fe3b0;min-width:2.2em;text-align:center}
-  li.top{border-color:rgba(255,211,92,.5);background:linear-gradient(90deg,rgba(255,211,92,.16),rgba(255,211,92,.03))}
-  #empty{color:var(--dim);text-align:center;padding-top:6vh;font-size:clamp(14px,2.4vh,26px)}
+       font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+       display:flex;flex-direction:column;padding:1.6vh 2.2vw 1vh}
+  header{display:flex;align-items:center;justify-content:space-between;gap:2vw;
+         border-bottom:1px solid var(--line);padding-bottom:1vh;flex:0 0 auto}
+  h1{margin:0;font-size:min(4.4vh,4.2vw);line-height:1.1;color:var(--gold);letter-spacing:.5px;white-space:nowrap}
+  .meta{display:flex;gap:1.6vw;align-items:baseline;color:var(--dim);
+        font-size:min(1.7vh,1.6vw);text-align:left;white-space:nowrap}
+  #board{list-style:none;margin:0;padding:0;flex:1 1 auto;min-height:0;
+         display:flex;flex-direction:column;gap:.55vh;padding-top:1vh}
+  #board li{flex:1 1 0;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+            align-items:center;gap:1.6vw;overflow:hidden;
+            background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+            border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:0 1.3vw}
+  #board li .r{color:var(--gold);font-weight:800;font-size:min(2.5vh,2.4vw);min-width:2.2em;text-align:center}
+  #board li .n{font-size:min(2.9vh,2.8vw);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
+  #board li .p{color:#8fe3b0;font-weight:800;font-size:min(3.1vh,3vw);min-width:2em;text-align:center}
+  #board li.top{border-color:rgba(255,211,92,.5);background:linear-gradient(90deg,rgba(255,211,92,.16),rgba(255,211,92,.03))}
+  #board li.empty{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:min(2.4vh,2.3vw)}
   #dawri-stale{position:fixed;top:0;left:0;right:0;z-index:9;background:rgba(12,18,32,.96);color:var(--gold);
-    font-weight:700;font-size:clamp(13px,2vh,22px);text-align:center;padding:.8vh 1vw;border-bottom:1px solid var(--line);display:none}
-  #dawri-calls{position:fixed;left:10px;bottom:6px;font-size:12px;color:rgba(160,175,200,.5);pointer-events:none}
+    font-weight:700;font-size:min(2vh,1.9vw);text-align:center;padding:.7vh 1vw;
+    border-bottom:1px solid var(--line);display:none}
 </style>
 </head>
 <body>
 <div id="dawri-stale">بيحدّث… بنحاول نوصل للشيت تاني</div>
-<div class="wrap">
-  <header>
-    <h1>دوري المملكة</h1>
-    <div class="meta"><div id="clock"></div><div id="updated">—</div></div>
-  </header>
-  <ol id="board"><li id="empty">بيحمّل…</li></ol>
-</div>
-<div id="dawri-calls"></div>
+<header>
+  <h1>دوري المملكة</h1>
+  <div class="meta">
+    <span id="updated">—</span>
+    <span id="clock"></span>
+    <span id="dawri-calls">نداءات الجسر النهاردة: 0</span>
+  </div>
+</header>
+<ol id="board"><li class="empty">بيحمّل…</li></ol>
 <script>
 (function(){
   'use strict';
   var BRIDGE='https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var KEY='vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
   var HOT=3000,WARM=15000,IDLE=60000,HOTW=120000,WARMW=600000,STALE=25000;
-  var timer=null,lastOk=0,started=Date.now(),lastChange=0,shown='',stale=false,calls=0,day='';
-  var board=document.getElementById('board'),upd=document.getElementById('updated'),clock=document.getElementById('clock');
-  var bar=document.getElementById('dawri-stale'),cnt=document.getElementById('dawri-calls');
+  var timer=null,lastOk=0,started=Date.now(),lastChange=0,stale=false,calls=0,day='';
+  var board=document.getElementById('board'),upd=document.getElementById('updated'),
+      clock=document.getElementById('clock'),bar=document.getElementById('dawri-stale'),
+      cnt=document.getElementById('dawri-calls');
+  function two(n){return n<10?'0'+n:''+n;}
   function dk(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   function loadCalls(){day=dk();try{calls=Number(localStorage.getItem('dc_'+day)||0)||0;}catch(e){calls=0;}}
   function paintCalls(){cnt.textContent='نداءات الجسر النهاردة: '+calls;}
   function bump(){if(day!==dk()){loadCalls();calls=0;}calls++;try{localStorage.setItem('dc_'+day,String(calls));}catch(e){}paintCalls();}
   function setStale(v){if(stale===v)return;stale=v;bar.style.display=v?'block':'none';}
-  function two(n){return n<10?'0'+n:''+n;}
   function tick(){var d=new Date();clock.textContent=two(d.getHours())+':'+two(d.getMinutes());}
+  function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function render(players){
     var list=(players||[]).slice().sort(function(a,b){return (b.total||0)-(a.total||0);});
-    if(!list.length){board.innerHTML='<li id="empty">مفيش لاعبين لسه</li>';return;}
+    if(!list.length){board.innerHTML='<li class="empty">مفيش لاعبين لسه</li>';return;}
     var h='';
     for(var i=0;i<list.length;i++){
       var p=list[i]||{};
-      h+='<li class="'+(i===0?'top':'')+'"><span class="r">'+(i+1)+'</span><span class="n">'+
-         String(p.name==null?'':p.name).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];})+
+      h+='<li class="'+(i===0?'top':'')+'"><span class="r">'+(i+1)+'</span><span class="n">'+esc(p.name)+
          '</span><span class="p">'+(p.total==null?0:p.total)+'</span></li>';
     }
     board.innerHTML=h;
@@ -84,9 +90,11 @@
     x.send();
   }
   function delay(){var n=Date.now();if(n-lastChange<HOTW)return HOT;if(n-started<WARMW)return WARM;return IDLE;}
-  function schedule(){if(timer)clearTimeout(timer);if(document.visibilityState==='hidden'){timer=null;return;}
+  function schedule(){if(timer)clearTimeout(timer);
+    if(document.visibilityState==='hidden'){timer=null;return;}
     timer=setTimeout(function(){poll();schedule();},delay());}
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){started=Date.now();poll();schedule();}});
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){started=Date.now();poll();schedule();}});
   loadCalls();paintCalls();tick();setInterval(tick,1000);
   poll();schedule();
 })();
