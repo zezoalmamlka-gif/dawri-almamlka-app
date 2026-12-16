@@ -1,20 +1,22 @@
 /* fast-app.js — تطبيق الترتيب بيقرا النقط من الجسر على طول، مش من ملف بيتأخر.
    بيوقف البولينج لما التطبيق يبقى في الخلفية، عشان مياكلش كوتة جوجل.
-   لو الجسر مش واصل، التطبيق بيرجع يقرا الملف العادي زي الأول. */
+   ولو الجسر مش واصل: مفيش أرقام قديمة — بنقوله «بيحدّث…» ونفضل نحاول. */
 (function () {
   'use strict';
 
   var BRIDGE = 'https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var VIEW_KEY = 'vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
   var POLL_MS = 3000;
-  var FRESH_MS = 25000;
-  var FIRST_WAIT_MS = 4000;
+  var STALE_MS = 25000;
+  var FIRST_WAIT_MS = 5000;
   var REFRESH_CLAMP_MS = 2000;
 
   var csv = null;
   var csvAt = 0;
   var timer = null;
   var waiters = [];
+  var stale = true;
+  var bannerEl = null;
 
   var stats = window.__dawriBridgeStats = {
     calls: 0, ok: 0, fail: 0, lastOkAt: 0, lastErr: '', startedAt: Date.now()
@@ -31,6 +33,29 @@
     return out.join('\n') + '\n';
   }
 
+  var HEADER_ONLY = '"المركز","اسم اللاعب","النقاط","الفريق"\n';
+
+  function paintBanner() {
+    try {
+      if (!bannerEl) {
+        bannerEl = document.createElement('div');
+        bannerEl.id = 'dawri-stale';
+        bannerEl.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147482001;'
+          + 'background:rgba(12,18,32,.94);color:#ffd35c;font:600 14px/1.6 system-ui,"Noto Kufi Arabic",Tahoma,sans-serif;'
+          + 'text-align:center;padding:8px 12px;direction:rtl;border-bottom:1px solid rgba(255,211,92,.35);display:none';
+        bannerEl.textContent = 'بيحدّث… بنحاول نوصل للشيت تاني';
+        document.body.appendChild(bannerEl);
+      }
+      bannerEl.style.display = stale ? 'block' : 'none';
+    } catch (e) { }
+  }
+
+  function setStale(v) {
+    if (stale === v) return;
+    stale = v;
+    paintBanner();
+  }
+
   function flush() {
     var w = waiters; waiters = [];
     for (var i = 0; i < w.length; i++) { try { w[i](); } catch (e) { } }
@@ -45,6 +70,7 @@
     xhr.timeout = 12000;
     stats.calls++;
     xhr.onload = function () {
+      var ok = false;
       try {
         var res = JSON.parse(xhr.responseText);
         if (res && res.ok === true && res.players) {
@@ -52,14 +78,22 @@
           csvAt = Date.now();
           stats.ok++;
           stats.lastOkAt = csvAt;
+          setStale(false);
+          ok = true;
         } else {
           stats.fail++;
           stats.lastErr = 'bad response';
         }
       } catch (err) { stats.fail++; stats.lastErr = 'parse'; }
+      if (!ok && (Date.now() - csvAt) > STALE_MS) setStale(true);
       flush();
     };
-    xhr.onerror = xhr.ontimeout = function () { stats.fail++; stats.lastErr = 'net'; flush(); };
+    xhr.onerror = xhr.ontimeout = function () {
+      stats.fail++;
+      stats.lastErr = 'net';
+      if ((Date.now() - csvAt) > STALE_MS) setStale(true);
+      flush();
+    };
     xhr.send();
   }
 
@@ -78,7 +112,7 @@
   });
 
   function firstData() {
-    if (csv) return Promise.resolve(csv);
+    if (csv && (Date.now() - csvAt) < STALE_MS) return Promise.resolve(csv);
     return new Promise(function (resolve) {
       var done = false;
       var t = setTimeout(function () { if (!done) { done = true; resolve(null); } }, FIRST_WAIT_MS);
@@ -86,7 +120,7 @@
         if (done) return;
         done = true;
         clearTimeout(t);
-        resolve(csv);
+        resolve((Date.now() - csvAt) < STALE_MS ? csv : null);
       });
     });
   }
@@ -99,15 +133,15 @@
       if (!isRank) return origFetch.apply(this, arguments);
       var args = arguments, self = this;
       return firstData().then(function (text) {
-        if (text && (Date.now() - csvAt) < FRESH_MS) {
+        if (text) {
           return new Response(text, { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
         }
-        return origFetch.apply(self, args);
+        setStale(true);
+        return new Response(HEADER_ONLY, { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
       });
     };
   }
 
-  /* الصفحة بتحاول تحدّث نفسها كل ١٥-٢٠ ثانية؛ نخليها ٥ ثواني عشان الأرقام تلحق اللعب */
   var origTimeout = window.setTimeout;
   window.setTimeout = function (fn, delay) {
     var rest = Array.prototype.slice.call(arguments, 2);
@@ -115,5 +149,6 @@
     return origTimeout.apply(window, [fn, delay].concat(rest));
   };
 
+  paintBanner();
   start();
 })();
