@@ -6,7 +6,7 @@
 
   var BRIDGE = 'https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var VIEW_KEY = 'vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
-  var POLL_MS = 5000;
+  var POLL_MS = 3000;
   var STALE_MS = 25000;
   var FIRST_WAIT_MS = 5000;
   var REFRESH_CLAMP_MS = 2000;
