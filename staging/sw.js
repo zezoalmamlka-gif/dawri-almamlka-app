@@ -2,7 +2,7 @@
    v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول. */
 const CACHE = 'dawri-staging-pause-v1';
 const SHELL = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
-const FAST = '<script src="fast-app.js?v=19"></script>';
+const FAST = '<script src="fast-app.js?v=20"></script>';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

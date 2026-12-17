@@ -222,8 +222,8 @@
   }
 
   function firstData() {
-    if (paused && csv) return Promise.resolve(csv);
-    if (csv && (Date.now() - csvAt) < STALE_MS) return Promise.resolve(csv);
+    /* عندنا أرقام خلاص؟ منرجّعها مهما كان عمرها — الكارت الفاضي أسوأ من أرقام قديمة. */
+    if (csv) return Promise.resolve(csv);
     return new Promise(function (resolve) {
       var done = false;
       var t = setTimeout(function () { if (!done) { done = true; resolve(null); } }, FIRST_WAIT_MS);
