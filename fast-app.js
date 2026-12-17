@@ -6,7 +6,10 @@
 
   var BRIDGE = 'https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var VIEW_KEY = 'vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
-  var POLL_MS = 3000;
+  var FAST_MS = 3000;        /* أول دقيقتين */
+  var SLOW_MS = 20000;       /* بعد كده */
+  var FAST_WINDOW_MS = 120000;
+  var IDLE_STOP_MS = 300000; /* ٥ دقايق من غير لمس = يقف */
   var STALE_MS = 25000;
   var FIRST_WAIT_MS = 5000;
   var REFRESH_CLAMP_MS = 2000;
@@ -14,6 +17,11 @@
   var csv = null;
   var csvAt = 0;
   var timer = null;
+  var openedAt = Date.now();
+  var lastTouch = Date.now();
+  var lastPollAt = 0;
+  var paused = false;
+  var pillEl = null;
   var waiters = [];
   var stale = true;
   var bannerEl = null;
@@ -79,6 +87,7 @@
   }
 
   function setStale(v) {
+    if (v && paused) return; /* متوقف بمزاجنا، مش مشكلة اتصال */
     if (stale === v) return;
     stale = v;
     paintBanner();
@@ -90,7 +99,8 @@
   }
 
   function poll() {
-    if (document.visibilityState === 'hidden') { stop(); return; }
+    if (paused) return;
+    lastPollAt = Date.now();
     var url = BRIDGE + '?key=' + encodeURIComponent(VIEW_KEY)
       + '&action=board&_t=' + Date.now();
     var xhr = new XMLHttpRequest();
@@ -125,21 +135,94 @@
     xhr.send();
   }
 
-  function start() {
-    if (timer) return;
+  function intervalNow() {
+    return (Date.now() - openedAt < FAST_WINDOW_MS) ? FAST_MS : SLOW_MS;
+  }
+
+  function setPaused(v) {
+    if (paused === v) return;
+    paused = v;
+    if (!paused) { openedAt = Date.now(); lastTouch = Date.now(); }
+    paintStatus();
+  }
+
+  function resume() {
+    setPaused(false);
+    lastPollAt = 0;
     poll();
-    timer = setInterval(poll, POLL_MS);
+    paintStatus();
   }
 
-  function stop() {
-    if (timer) { clearInterval(timer); timer = null; }
+  function tick() {
+    if (!paused) {
+      if (Date.now() - lastTouch >= IDLE_STOP_MS) {
+        setPaused(true);
+      } else if (document.visibilityState !== 'hidden' && (Date.now() - lastPollAt) >= intervalNow()) {
+        poll();
+      }
+    }
+    paintStatus();
   }
 
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') start(); else stop();
+  function touch() {
+    lastTouch = Date.now();
+  }
+
+  ['touchstart', 'pointerdown', 'mousedown', 'keydown', 'scroll'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true, capture: true });
   });
 
+  function ageText() {
+    if (!csvAt) return 'مفيش أرقام لسه';
+    var s = Math.max(0, Math.round((Date.now() - csvAt) / 1000));
+    if (s < 60) return 'آخر أرقام قبل ' + s + ' ثانية';
+    var m = Math.floor(s / 60), r = s % 60;
+    return 'آخر أرقام قبل ' + m + ' دقيقة' + (r ? ' و' + r + ' ثانية' : '');
+  }
+
+  function ensurePill() {
+    if (pillEl && document.body.contains(pillEl)) return pillEl;
+    pillEl = document.createElement('div');
+    pillEl.id = 'dawri-live-pill';
+    pillEl.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147482003;'
+      + 'background:rgba(12,18,32,.97);border:1px solid rgba(255,211,92,.45);border-radius:12px;'
+      + 'padding:8px 10px;color:#eaf1ff;font:700 12px/1.55 system-ui,"Noto Kufi Arabic",Tahoma,sans-serif;'
+      + 'direction:rtl;box-shadow:0 6px 20px rgba(0,0,0,.55);max-width:min(92vw,320px)';
+    pillEl.innerHTML = '<div style="display:flex;align-items:center;gap:8px">'
+      + '<span id="dawri-pill-dot" style="width:9px;height:9px;border-radius:50%;background:#39d98a;display:inline-block"></span>'
+      + '<span id="dawri-pill-state">مباشر</span>'
+      + '<button id="dawri-pill-btn" style="margin-inline-start:auto;background:#ffd35c;color:#0b1220;border:0;'
+      + 'border-radius:8px;padding:5px 10px;font:800 12px system-ui,Tahoma,sans-serif;cursor:pointer">تحديث</button>'
+      + '</div><div id="dawri-pill-age" style="color:#8fa1c2;font-weight:600;margin-top:3px"></div>';
+    document.body.appendChild(pillEl);
+    document.getElementById('dawri-pill-btn').onclick = function (e) {
+      e.preventDefault();
+      resume();
+    };
+    return pillEl;
+  }
+
+  function paintStatus() {
+    try {
+      var el = ensurePill();
+      var dot = document.getElementById('dawri-pill-dot');
+      var st = document.getElementById('dawri-pill-state');
+      var age = document.getElementById('dawri-pill-age');
+      if (!dot || !st || !age) return;
+      if (paused) {
+        dot.style.background = '#ffb020';
+        st.textContent = 'متوقف';
+      } else {
+        var fast = (Date.now() - openedAt < FAST_WINDOW_MS);
+        dot.style.background = '#39d98a';
+        st.textContent = 'مباشر · كل ' + (fast ? '٣' : '٢٠') + ' ثانية';
+      }
+      age.textContent = '';
+    } catch (e) { }
+  }
+
   function firstData() {
+    if (paused && csv) return Promise.resolve(csv);
     if (csv && (Date.now() - csvAt) < STALE_MS) return Promise.resolve(csv);
     return new Promise(function (resolve) {
       var done = false;
@@ -170,13 +253,9 @@
     };
   }
 
-  var origTimeout = window.setTimeout;
-  window.setTimeout = function (fn, delay) {
-    var rest = Array.prototype.slice.call(arguments, 2);
-    if (typeof delay === 'number' && delay >= 10000 && delay <= 60000) delay = REFRESH_CLAMP_MS;
-    return origTimeout.apply(window, [fn, delay].concat(rest));
-  };
-
   paintBanner();
-  start();
+  ensurePill();
+  paintStatus();
+  poll();
+  setInterval(tick, 1000);
 })();
