@@ -1,0 +1,19 @@
+name: rm-staging
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "instinct-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -d staging ]; then
+            git rm -r --quiet staging
+            git commit -m "remove staging folder"
+            git push
+          fi
