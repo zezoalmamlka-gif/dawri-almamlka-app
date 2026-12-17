@@ -253,8 +253,67 @@
     };
   }
 
+
+  /* ---------- بدل كلام «مفيش نتائج»: دايرة تحميل ---------- */
+  var EMPTY_NOTE = 'الترتيب هيتحدث أول ما تبدأ النتائج';
+  var EMPTY_LABEL = 'لسه مفيش نتائج';
+
+  function injectSpinCss() {
+    try {
+      if (document.getElementById('dawri-spin-css')) return;
+      var st = document.createElement('style');
+      st.id = 'dawri-spin-css';
+      st.textContent = '@keyframes dawriSpin{to{transform:rotate(360deg)}}'
+        + '#dawri-spinner{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,211,92,.22);'
+        + 'border-top-color:#ffd35c;animation:dawriSpin .9s linear infinite;margin:22px auto}';
+      document.head.appendChild(st);
+    } catch (e) { }
+  }
+
+  function hideEl(el) {
+    if (!el) return;
+    el.style.visibility = 'hidden';
+  }
+
+  function syncEmpty() {
+    try {
+      injectSpinCss();
+      var loading = (csv === null);
+      var all = document.querySelectorAll('div,span,p,h2,h3,strong');
+      var note = null, label = null;
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        if (el.children && el.children.length) continue;
+        var t = (el.textContent || '').trim();
+        if (!note && t === EMPTY_NOTE) { note = el; continue; }
+        if (!label && t === EMPTY_LABEL) { label = el; }
+      }
+      var sp = document.getElementById('dawri-spinner');
+      if (!note && !label) {
+        if (sp) sp.remove();
+        return;
+      }
+      hideEl(note); hideEl(label);
+      var sib = note ? note.nextElementSibling : null;
+      if (sib && !(sib.children && sib.children.length)) hideEl(sib);
+      if (loading) {
+        if (!sp) {
+          sp = document.createElement('div');
+          sp.id = 'dawri-spinner';
+          var host = note ? note.parentElement : (label ? label.parentElement : null);
+          if (host) host.insertBefore(sp, note || label);
+        }
+      } else if (sp) {
+        sp.remove();
+      }
+    } catch (e) { }
+  }
+
+  setInterval(syncEmpty, 700);
+
   paintBanner();
   ensurePill();
+  syncEmpty();
   paintStatus();
   poll();
   setInterval(tick, 1000);
