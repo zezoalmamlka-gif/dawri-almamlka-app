@@ -49,7 +49,7 @@
   'use strict';
   var BRIDGE='https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var KEY='vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
-  var HOT=3000,WARM=15000,IDLE=60000,HOTW=120000,WARMW=600000,STALE=25000,NODATA=20000;
+  var HOT=20000,WARM=20000,IDLE=20000,HOTW=120000,WARMW=600000,STALE=45000,NODATA=25000;
   var timer=null,lastOk=0,started=Date.now(),lastChange=0,stale=false,calls=0,day='';
   var board=document.getElementById('board'),upd=document.getElementById('updated'),
       clock=document.getElementById('clock'),bar=document.getElementById('dawri-stale'),
