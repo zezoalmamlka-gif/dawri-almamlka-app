@@ -35,18 +35,46 @@
 
   var HEADER_ONLY = '"المركز","اسم اللاعب","النقاط","الفريق"\n';
 
+  function hhmm(ms) {
+    var d = new Date(ms);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  function applyLayout(on) {
+    try {
+      var r = document.getElementById('root');
+      if (!bannerEl) return;
+      if (on) {
+        document.body.style.display = 'flex';
+        document.body.style.flexDirection = 'column';
+        document.body.style.height = '100dvh';
+        bannerEl.style.position = 'static';
+        if (r) { r.style.height = 'auto'; r.style.flex = '1 1 auto'; r.style.minHeight = '0'; r.style.marginTop = (bannerEl.offsetHeight || 34) + 'px'; }
+      } else {
+        document.body.style.display = '';
+        document.body.style.flexDirection = '';
+        document.body.style.height = '';
+        bannerEl.style.position = 'fixed';
+        if (r) { r.style.height = ''; r.style.flex = ''; r.style.minHeight = ''; r.style.marginTop = ''; }
+      }
+    } catch (e) { }
+  }
+
   function paintBanner() {
     try {
       if (!bannerEl) {
         bannerEl = document.createElement('div');
         bannerEl.id = 'dawri-stale';
         bannerEl.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147482001;'
-          + 'background:rgba(12,18,32,.94);color:#ffd35c;font:600 14px/1.6 system-ui,"Noto Kufi Arabic",Tahoma,sans-serif;'
-          + 'text-align:center;padding:8px 12px;direction:rtl;border-bottom:1px solid rgba(255,211,92,.35);display:none';
-        bannerEl.textContent = 'بيحدّث… بنحاول نوصل للشيت تاني';
-        document.body.appendChild(bannerEl);
+          + 'background:rgba(12,18,32,.97);color:#ffd35c;font:800 13px/1.45 system-ui,"Noto Kufi Arabic",Tahoma,sans-serif;'
+          + 'text-align:center;padding:7px 12px;direction:rtl;border-bottom:1px solid rgba(255,211,92,.4);display:none';
+        bannerEl.innerHTML = '<span id="dawri-stale-main"></span>';
+        document.body.insertBefore(bannerEl, document.body.firstChild);
       }
+      var mainEl = document.getElementById('dawri-stale-main');
+      if (mainEl) mainEl.textContent = csvAt ? ('تحديث البيانات · ' + hhmm(csvAt)) : 'تحديث البيانات';
       bannerEl.style.display = stale ? 'block' : 'none';
+      applyLayout(stale);
     } catch (e) { }
   }
 
