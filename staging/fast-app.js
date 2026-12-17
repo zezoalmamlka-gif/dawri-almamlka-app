@@ -212,13 +212,12 @@
       if (paused) {
         dot.style.background = '#ffb020';
         st.textContent = 'متوقف';
-        age.textContent = (csvAt ? 'الأرقام من ' + hhmm(csvAt) + ' — ' : '') + 'اضغط تحديث';
       } else {
         var fast = (Date.now() - openedAt < FAST_WINDOW_MS);
         dot.style.background = '#39d98a';
         st.textContent = 'مباشر · كل ' + (fast ? '٣' : '٢٠') + ' ثانية';
-        age.textContent = ageText();
       }
+      age.textContent = '';
     } catch (e) { }
   }
 
