@@ -310,6 +310,10 @@
   }
 
   setInterval(syncEmpty, 700);
+  try {
+    new MutationObserver(function () { syncEmpty(); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) { }
 
   paintBanner();
   ensurePill();
