@@ -272,12 +272,29 @@
 
   function hideEl(el) {
     if (!el) return;
+    el.setAttribute('data-dawri-hid', '1');
     el.style.visibility = 'hidden';
+  }
+
+  /* لو نفس العنصر اتغيّر نصه (React بيعيد استخدامه)، نرجّع ظهوره */
+  function restoreChanged() {
+    try {
+      var hid = document.querySelectorAll('[data-dawri-hid]');
+      for (var i = 0; i < hid.length; i++) {
+        var el = hid[i];
+        var t = (el.textContent || '').trim();
+        if (t !== EMPTY_NOTE && t !== EMPTY_LABEL) {
+          el.style.visibility = '';
+          el.removeAttribute('data-dawri-hid');
+        }
+      }
+    } catch (e) { }
   }
 
   function syncEmpty() {
     try {
       injectSpinCss();
+      restoreChanged();
       var loading = (csv === null);
       var all = document.querySelectorAll('div,span,p,h2,h3,strong');
       var note = null, label = null;
