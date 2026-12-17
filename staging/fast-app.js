@@ -87,6 +87,7 @@
   }
 
   function setStale(v) {
+    if (v && paused) return; /* متوقف بمزاجنا، مش مشكلة اتصال */
     if (stale === v) return;
     stale = v;
     paintBanner();
@@ -222,6 +223,7 @@
   }
 
   function firstData() {
+    if (paused && csv) return Promise.resolve(csv);
     if (csv && (Date.now() - csvAt) < STALE_MS) return Promise.resolve(csv);
     return new Promise(function (resolve) {
       var done = false;
