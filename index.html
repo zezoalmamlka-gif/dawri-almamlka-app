@@ -6191,6 +6191,10 @@ body .lg-bottom .file-closing {
   border-color: rgba(124, 160, 255, 0.45);
   background: rgba(124, 160, 255, 0.12);
   color: #b9ccf5;
+  font-size: 14px;
+  padding: 5px 13px;
+  white-space: normal;
+  text-align: center;
 }
 .lg-badge[data-mode=offline] {
   border-color: rgba(255, 122, 122, 0.45);
@@ -20561,7 +20565,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "\u0645\u0628\u0627\u0634\u0631"
           ] }, `live-${live.seq}`) : null,
           isDemo ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "demo", children: "\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629" }) : null,
-          isSnapshot ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "snapshot", children: "\u0646\u0633\u062E\u0629 \u0645\u062D\u0641\u0648\u0638\u0629" }) : null,
+          isSnapshot ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "snapshot", children: "\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0642\u062F\u064A\u0645\u0629 \u2014 \u0622\u062E\u0631 \u062A\u062D\u062F\u064A\u062B " + (function(v){var d=new Date(v||Date.now());return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)})(board.updatedAt) }) : null,
           isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "offline", children: "\u0645\u0634 \u0645\u062A\u0627\u062D" }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-countdown", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { children: "\u0622\u062E\u0631 \u0627\u0644\u062F\u0648\u0631\u064A" }),
