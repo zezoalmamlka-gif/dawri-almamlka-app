@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/dawri-almamlka-app/">
+<title>اختبار مسار البيانات</title>
+<style>html,body{background:#0a1020;color:#e8eefc;font-family:system-ui,Tahoma,sans-serif;margin:0}</style>
+</head>
+<body>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  window.__dawriQuiet = 1;
+  if (q.get('bridge') === 'fail') {
+    window.__dawriBridge = 'https://script.google.com/macros/s/TESTBROKENDOESNOTEXIST/exec';
+  }
+})();
+</script>
+<script src="/dawri-almamlka-app/staging/fast-app-13.js"></script>
+<script>window.configuration={host:location.origin+'/',origin:location.origin,lease:'',documents:[],hasStyles:true};window.instinctFile={initialRoute:"/",route:function(){}};</script>
+<script src="/dawri-almamlka-app/app.js?v=61"></script>
+</body>
+</html>
