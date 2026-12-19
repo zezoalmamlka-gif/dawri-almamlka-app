@@ -1,17 +1,24 @@
-/* fast-app.js — تطبيق الترتيب بيقرا النقط من الجسر على طول، مش من ملف بيتأخر.
-   بيوقف البولينج لما التطبيق يبقى في الخلفية، عشان مياكلش كوتة جوجل.
-   ولو الجسر مش واصل: مفيش أرقام قديمة — بنقوله «بيحدّث…» ونفضل نحاول. */
+/* fast-app.js — ترتيب البيانات عند كل الزوار: الجسر (Apps Script) الأول،
+   وبعده الشيت مباشرة (gviz)، وبعده raw — كلهم على نفس الطلب.
+   v13: بيشتغل من index.html مباشرة لكل الزوار (مش بس اللي عندهم service worker)،
+        ولو الجسر وقع بينزّل الشيت مباشرة بدل ما يرجّع جدول فاضي.
+   بيوقف البولينج لما الصفحة تبقى في الخلفية، عشان مياكلش كوتة جوجل.
+   وضع هادي (__dawriQuiet): من غير أي إضافات على الشاشة — بيانات بس. */
 (function () {
   'use strict';
 
-  var BRIDGE = 'https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
+  var BRIDGE = window.__dawriBridge || 'https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var VIEW_KEY = 'vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
+  /* نفس لينك الشيت اللي app.js بيقراه — ده خطة الفشل التانية لو الجسر وقع. */
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1qJbi6SEXOH7k8F7Wxo4xzPufZZrBzuSbnfRLD3fFypw/gviz/tq?tqx=out:csv&sheet=%D8%A7%D9%84%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8';
+  var QUIET = !!window.__dawriQuiet;
   var FAST_MS = 3000;        /* أول دقيقتين */
   var SLOW_MS = 20000;       /* بعد كده */
   var FAST_WINDOW_MS = 120000;
   var IDLE_STOP_MS = 300000; /* ٥ دقايق من غير لمس = يقف */
   var STALE_MS = 25000;
-  var FIRST_WAIT_MS = 5000;
+  var FIRST_WAIT_MS = 6000;      /* أقصى انتظار قبل ما نسيب الطلب لخطط app.js */
+  var HEADSTART_MS = 600;        /* الجسر ياخد فرصة قبل ما نفتح الشيت */
   var REFRESH_CLAMP_MS = 2000;
 
   var csv = null;
@@ -49,6 +56,7 @@
   }
 
   function applyLayout(on) {
+    if (QUIET) return;
     try {
       var r = document.getElementById('root');
       if (!bannerEl) return;
@@ -69,6 +77,7 @@
   }
 
   function paintBanner() {
+    if (QUIET) return;
     try {
       if (!bannerEl) {
         bannerEl = document.createElement('div');
@@ -181,6 +190,7 @@
   }
 
   function ensurePill() {
+    if (QUIET) return null;
     if (pillEl && document.body.contains(pillEl)) return pillEl;
     pillEl = document.createElement('div');
     pillEl.id = 'dawri-live-pill';
@@ -203,6 +213,7 @@
   }
 
   function paintStatus() {
+    if (QUIET) return;
     try {
       var el = ensurePill();
       var dot = document.getElementById('dawri-pill-dot');
@@ -221,22 +232,56 @@
     } catch (e) { }
   }
 
+  /* أول قراءة: الجسر له فرصة 600ms، بعدها بنفتح الشيت بالتوازي — الأسرع يفوز.
+     بعد كده الجسر بيبقى عنده أرقام جاهزة (بيتحدث كل ٣ ثواني) فكل القراءات بتيجي منه. */
   function firstData() {
-    /* عندنا أرقام خلاص؟ منرجّعها مهما كان عمرها — الكارت الفاضي أسوأ من أرقام قديمة. */
     if (csv) return Promise.resolve(csv);
     return new Promise(function (resolve) {
-      var done = false;
-      var t = setTimeout(function () { if (!done) { done = true; resolve(null); } }, FIRST_WAIT_MS);
-      waiters.push(function () {
+      var done = false, sheetStarted = false;
+      function finish(v, src) {
         if (done) return;
         done = true;
-        clearTimeout(t);
-        resolve((Date.now() - csvAt) < STALE_MS ? csv : null);
+        stats.first = src;
+        resolve(v);
+      }
+      waiters.push(function () {
+        if ((Date.now() - csvAt) < STALE_MS) finish(csv, 'bridge');
       });
+      function startSheet() {
+        if (sheetStarted || done) return;
+        sheetStarted = true;
+        sheetCsv().then(function (txt) { finish(txt, 'sheet'); });
+      }
+      setTimeout(startSheet, HEADSTART_MS);
+      setTimeout(function () { finish(null, 'none'); }, FIRST_WAIT_MS);
     });
   }
 
   var origFetch = window.fetch;
+
+  function looksCsv(t) {
+    if (!t) return false;
+    var v = String(t).trim();
+    if (v === '' || v.charAt(0) === '<') return false;
+    var first = v.split(/\r?\n/, 1)[0] || '';
+    return first.indexOf(',') >= 0 && v.indexOf('\n') >= 0;
+  }
+
+  /* خطة الفشل التانية: الشيت مباشرة. */
+  function sheetCsv() {
+    return new Promise(function (resolve) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', SHEET_URL + '&_t=' + Math.floor(Date.now() / 60000), true);
+      xhr.timeout = 8000;
+      xhr.onload = function () {
+        var t = xhr.responseText || '';
+        resolve((xhr.status === 200 && looksCsv(t)) ? t : null);
+      };
+      xhr.onerror = xhr.ontimeout = function () { resolve(null); };
+      xhr.send();
+    });
+  }
+
   if (typeof origFetch === 'function') {
     window.fetch = function (input, init) {
       var u = (typeof input === 'string') ? input : ((input && input.url) || '');
@@ -245,14 +290,17 @@
       var args = arguments, self = this;
       return firstData().then(function (text) {
         if (text) {
+          stats.route = stats.first || 'bridge';
           return new Response(text, { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
         }
+        /* الجسر والشيت واقعين؟ نسيب الطلب يمشي لخطط app.js نفسه (raw / local / jina). */
+        stats.route = 'raw';
+        stats.fallback = (stats.fallback || 0) + 1;
         setStale(true);
-        return new Response(HEADER_ONLY, { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
+        return origFetch.apply(self, args);
       });
     };
   }
-
 
   /* ---------- بدل كلام «مفيش نتائج»: دايرة تحميل ---------- */
   var EMPTY_NOTE = 'الترتيب هيتحدث أول ما تبدأ النتائج';
@@ -292,6 +340,7 @@
   }
 
   function syncEmpty() {
+    if (QUIET) return;
     try {
       injectSpinCss();
       restoreChanged();
@@ -326,11 +375,13 @@
     } catch (e) { }
   }
 
-  setInterval(syncEmpty, 700);
-  try {
-    new MutationObserver(function () { syncEmpty(); })
-      .observe(document.documentElement, { childList: true, subtree: true });
-  } catch (e) { }
+  if (!QUIET) {
+    setInterval(syncEmpty, 700);
+    try {
+      new MutationObserver(function () { syncEmpty(); })
+        .observe(document.documentElement, { childList: true, subtree: true });
+    } catch (e) { }
+  }
 
   paintBanner();
   ensurePill();
