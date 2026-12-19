@@ -132,13 +132,12 @@
           stats.lastErr = 'bad response';
         }
       } catch (err) { stats.fail++; stats.lastErr = 'parse'; }
-      if (!ok && (Date.now() - csvAt) > STALE_MS) setStale(true);
+      if (ok) setStale(false);
       flush();
     };
     xhr.onerror = xhr.ontimeout = function () {
       stats.fail++;
       stats.lastErr = 'net';
-      if ((Date.now() - csvAt) > STALE_MS) setStale(true);
       flush();
     };
     xhr.send();
