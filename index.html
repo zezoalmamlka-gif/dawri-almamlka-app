@@ -76,35 +76,84 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<!-- APK-DOWNLOAD-BUTTON -->
+<!-- APK-DOWNLOAD-BUTTON: next to the register CTA in the header -->
 <style id="apk-download-style">
-#apk-download-btn{
-  position:fixed;
-  left:50%;
-  bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  z-index:2147483999;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  min-height:0;
-  transform:translateX(-50%);
-  padding:11px 18px;
-  border:0;
-  border-radius:999px;
-  font:inherit;
-  font-size:15px;
-  font-weight:800;
-  line-height:1;
-  color:#1a1206;
-  text-decoration:none;
-  white-space:nowrap;
-  background:linear-gradient(135deg,#ffd35c,#ffb020 55%,#ffd35c);
-  box-shadow:0 10px 26px rgba(255,176,32,.34),inset 0 1px 0 rgba(255,255,255,.6);
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+.lg-status{flex-wrap:wrap;row-gap:6px}
+.lg-status > .lg-cta--head{justify-content:center;text-align:center;min-width:150px}
+.apk-row-break{display:block;flex:0 0 100%;width:100%;height:0;margin:0;padding:0}
+#apk-download-btn{gap:7px}
+#apk-download-btn .apk-ico{font-size:15px;line-height:1;display:inline-block}
+@media (min-width:761px) and (max-width:1100px){
+  .lg-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px 10px}
+  .lg-head > .file-header{grid-column:2;grid-row:1;min-width:0}
+  .lg-head .lg-map-head{grid-column:3;grid-row:1;justify-self:end}
+  .lg-status{grid-column:1/-1;grid-row:2;margin-inline-start:0;width:100%;flex-wrap:wrap;gap:6px;padding-top:0}
 }
-#apk-download-btn:active{transform:translateX(-50%) translateY(1px);}
+@media (min-width:1101px){
+  .lg-status{min-width:362px}
+}
+@media (max-width:600px){
+  .lg-status > .lg-cta--head{min-width:118px}
+  #apk-download-btn{gap:5px;padding-inline:8px}
+  #apk-download-btn .apk-ico{font-size:13px}
+}
 </style>
-<a id="apk-download-btn" href="dawri-almamlka.apk" download aria-label="تحميل تطبيق اللاعبين">⬇️ حمّل تطبيق اللاعبين</a>
+<script>
+(function(){
+  var BTN_ID='apk-download-btn';
+  function make(){
+    var a=document.createElement('a');
+    a.id=BTN_ID;
+    a.className='lg-cta lg-cta--head';
+    a.href='dawri-almamlka.apk';
+    a.setAttribute('download','');
+    a.setAttribute('aria-label','تحميل تطبيق اللاعبين');
+    a.setAttribute('title','حمّل تطبيق اللاعبين');
+    var ico=document.createElement('span');
+    ico.className='apk-ico';
+    ico.setAttribute('aria-hidden','true');
+    ico.textContent='⬇️';
+    a.appendChild(ico);
+    a.appendChild(document.createTextNode('حمّل التطبيق'));
+    return a;
+  }
+  function makeBreak(){
+    var b=document.createElement('span');
+    b.className='apk-row-break';
+    b.setAttribute('aria-hidden','true');
+    return b;
+  }
+  function place(){
+    var reg=document.querySelector('.lg-status > .lg-cta--head:not(#'+BTN_ID+')');
+    if(!reg) return false;
+    var all=document.querySelectorAll('#'+BTN_ID);
+    for(var i=1;i<all.length;i++) all[i].remove();
+    var brk=document.querySelector('.apk-row-break');
+    if(!brk) brk=makeBreak();
+    if(brk.nextElementSibling!==reg) reg.insertAdjacentElement('beforebegin',brk);
+    var btn=document.getElementById(BTN_ID);
+    if(!btn) btn=make();
+    if(btn.previousElementSibling!==reg) reg.insertAdjacentElement('afterend',btn);
+    return true;
+  }
+  var tries=0;
+  var timer=setInterval(function(){
+    if(place()||++tries>150) clearInterval(timer);
+  },100);
+  var pending=false;
+  function watch(){
+    if(!document.body) return;
+    new MutationObserver(function(){
+      if(pending) return;
+      if(document.getElementById(BTN_ID)&&document.querySelector('.apk-row-break')) return;
+      pending=true;
+      requestAnimationFrame(function(){ pending=false; place(); });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){place();watch();});
+  else { place(); watch(); }
+  window.addEventListener('load',place);
+})();
+</script>
 </body>
 </html>
