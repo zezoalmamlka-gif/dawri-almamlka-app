@@ -1,6 +1,7 @@
 /* دوري المملكة — app shell cache. Live data (Google Sheets, raw.githubusercontent) is never intercepted.
-   v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول. */
-const CACHE = 'dawri-almamlka-app-v25';
+   v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول.
+   v6: كاش v26 + ملفات الصفحة بقت network-first عشان تحديثات المحتوى توصل للتطبيق المركّب على طول. */
+const CACHE = 'dawri-almamlka-app-v26';
 const SHELL = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const FAST = '<script src="fast-app.js?v=12"></script>';
 
@@ -41,6 +42,12 @@ async function withFastScript(res) {
   }
 }
 
+function isFreshAsset(url) {
+  const p = url.pathname;
+  if (p.endsWith('/')) return true;
+  return /\.(?:html|js|css|webmanifest)$/.test(p);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -57,6 +64,23 @@ self.addEventListener('fetch', (event) => {
           return out;
         })
         .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+    );
+    return;
+  }
+
+  /* ملفات الصفحة (js/css/html/manifest): بنجيبها من الشبكة الأول عشان أي تحديث يوصل
+     للتطبيق على طول، والكاش احتياطي لو النت قطع. الصور والخطوط تفضل من الكاش. */
+  if (isFreshAsset(url)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }
