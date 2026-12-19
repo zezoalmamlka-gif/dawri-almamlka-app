@@ -101,6 +101,15 @@ if ('serviceWorker' in navigator) {
 <script>
 (function(){
   var BTN_ID='apk-download-btn';
+  var standaloneMode = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var androidWebView = /\bwv\b/i.test(navigator.userAgent || '');
+  if(standaloneMode || androidWebView){
+    var existingBtn=document.getElementById(BTN_ID);
+    if(existingBtn) existingBtn.remove();
+    var existingBreak=document.querySelector('.apk-row-break');
+    if(existingBreak) existingBreak.remove();
+    return;
+  }
   function make(){
     var a=document.createElement('a');
     a.id=BTN_ID;
