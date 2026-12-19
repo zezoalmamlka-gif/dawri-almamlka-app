@@ -12,12 +12,14 @@
   /* نفس لينك الشيت اللي app.js بيقراه — ده خطة الفشل التانية لو الجسر وقع. */
   var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1qJbi6SEXOH7k8F7Wxo4xzPufZZrBzuSbnfRLD3fFypw/gviz/tq?tqx=out:csv&sheet=%D8%A7%D9%84%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8';
   var QUIET = !!window.__dawriQuiet;
+  var DBG = window.__dbg = [];
+  function dbg(k, v) { try { DBG.push([k, Math.round(performance.now()), v === undefined ? '' : v]); } catch (e) { } }
   var FAST_MS = 3000;        /* أول دقيقتين */
   var SLOW_MS = 20000;       /* بعد كده */
   var FAST_WINDOW_MS = 120000;
   var IDLE_STOP_MS = 300000; /* ٥ دقايق من غير لمس = يقف */
   var STALE_MS = 25000;
-  var FIRST_WAIT_MS = 5000;
+  var FIRST_WAIT_MS = 2000;
   var REFRESH_CLAMP_MS = 2000;
 
   var csv = null;
@@ -122,6 +124,7 @@
         if (res && res.ok === true && res.players) {
           csv = buildCsv(res.players);
           csvAt = Date.now();
+          dbg('bridge-ok', (csvAt - stats.startedAt));
           stats.ok++;
           stats.lastOkAt = csvAt;
           setStale(false);
@@ -130,13 +133,14 @@
           stats.fail++;
           stats.lastErr = 'bad response';
         }
-      } catch (err) { stats.fail++; stats.lastErr = 'parse'; }
+      } catch (err) { stats.fail++; stats.lastErr = 'parse'; dbg('bridge-parse-fail'); }
       if (!ok && (Date.now() - csvAt) > STALE_MS) setStale(true);
       flush();
     };
     xhr.onerror = xhr.ontimeout = function () {
       stats.fail++;
       stats.lastErr = 'net';
+      dbg('bridge-net-fail');
       if ((Date.now() - csvAt) > STALE_MS) setStale(true);
       flush();
     };
@@ -280,9 +284,12 @@
       return firstData().then(function (text) {
         if (text) {
           stats.route = 'bridge';
+          dbg('fetch-bridge', String(text).length);
           return new Response(text, { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
         }
+        dbg('fetch-bridge-miss');
         return sheetCsv().then(function (sheet) {
+          dbg('sheet-done', sheet ? String(sheet).length : 'null');
           if (sheet) {
             stats.route = 'sheet';
             stats.sheet = (stats.sheet || 0) + 1;
@@ -291,6 +298,7 @@
           }
           /* الجسر والشيت واقعين؟ نسيب الطلب يمشي لخطط app.js نفسه (raw / local / jina). */
           stats.route = 'raw';
+          dbg('fetch-raw-passthrough');
           stats.sheetFail = (stats.sheetFail || 0) + 1;
           setStale(true);
           return origFetch.apply(self, args);
@@ -384,6 +392,7 @@
   ensurePill();
   syncEmpty();
   paintStatus();
+  dbg('start');
   poll();
   setInterval(tick, 1000);
 })();
