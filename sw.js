@@ -1,8 +1,8 @@
 /* دوري المملكة — app shell cache. Live data (Google Sheets, raw.githubusercontent) is never intercepted.
    v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول.
    v6: كاش v26 + ملفات الصفحة بقت network-first عشان تحديثات المحتوى توصل للتطبيق المركّب على طول. */
-const CACHE = 'dawri-almamlka-app-v30';
-const SHELL = ['./', './index.html', './app.css?v=2', './app.js', './stable-rank.js', './pull-refresh.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const CACHE = 'dawri-almamlka-app-v31';
+const SHELL = ['./', './index.html', './app.css?v=2', './app.js', './stable-rank.js', './pull-refresh.js', './app-update.js?v=2', './app-version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const FAST = '<script src="fast-app.js?v=15"></script>';
 
 self.addEventListener('install', (event) => {
@@ -45,7 +45,7 @@ async function withFastScript(res) {
 function isFreshAsset(url) {
   const p = url.pathname;
   if (p.endsWith('/')) return true;
-  return /\.(?:html|js|css|webmanifest)$/.test(p);
+  return /\.(?:html|js|css|webmanifest|json)$/.test(p);
 }
 
 self.addEventListener('fetch', (event) => {
@@ -53,6 +53,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* live standings/CSV stay online */
+
+  if (url.pathname.endsWith('.apk')) {
+    event.respondWith(fetch(req).catch(() => caches.match(req)));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(
