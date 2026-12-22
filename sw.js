@@ -1,16 +1,22 @@
 /* دوري المملكة — app shell cache. Live data (Google Sheets, raw.githubusercontent) is never intercepted.
    v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول.
    v6: كاش v26 + ملفات الصفحة بقت network-first عشان تحديثات المحتوى توصل للتطبيق المركّب على طول. */
-const CACHE = 'dawri-almamlka-app-v31';
+const CACHE = 'dawri-almamlka-app-v32';
 const SHELL = ['./', './index.html', './app.css?v=2', './app.js', './stable-rank.js', './pull-refresh.js', './app-update.js?v=2', './app-version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const FAST = '<script src="fast-app.js?v=15"></script>';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.addAll(SHELL).catch(() => {}))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      await cache.addAll(SHELL);
+    } catch (err) {
+      /* Do not activate a partial shell or remove the previous working cache. */
+      await caches.delete(CACHE).catch(() => {});
+      throw err;
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {

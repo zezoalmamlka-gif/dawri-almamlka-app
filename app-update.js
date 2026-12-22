@@ -11,28 +11,16 @@
 
   function allowedApkUrl(value) {
     return typeof value === "string" &&
-      /^https:\/\/zezoalmamlka-gif\.github\.io\/dawri-almamlka-app\/dawri-viewers-\d+\.apk(?:\?.*)?$/i.test(value);
-  }
-
-  function intentFallback(url) {
-    var target = url.replace(/^https:\/\//i, "");
-    return "intent://" + target +
-      "#Intent;scheme=https;action=android.intent.action.VIEW;" +
-      "category=android.intent.category.BROWSABLE;S.browser_fallback_url=" +
-      encodeURIComponent(url) + ";end";
+      /^https:\/\/raw\.githubusercontent\.com\/zezoalmamlka-gif\/dawri-almamlka-app\/01da48962083b8b4142ec58a8f7e1eb2cc1a8d07\/dawri-viewers-2\.apk(?:\?.*)?$/i.test(value);
   }
 
   function showNotice(url) {
     if (document.getElementById("dawri-app-update-bar")) return;
-    var bar = document.createElement("a");
+    var bar = document.createElement("button");
+    bar.type = "button";
     bar.id = "dawri-app-update-bar";
-    bar.href = url;
-    bar.target = "_blank";
-    bar.rel = "noopener noreferrer";
-    bar.setAttribute("role", "button");
     bar.setAttribute("aria-label", "فيه تحديث جديد، اضغط لتحديث التطبيق");
     bar.setAttribute("data-apk-url", url);
-    bar.setAttribute("data-intent-fallback", intentFallback(url));
     bar.textContent = "فيه تحديث جديد، اضغط";
     bar.style.cssText =
       "position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;" +
@@ -42,25 +30,12 @@
       "background:rgba(255,211,92,.98);color:#121827;" +
       "box-shadow:0 8px 26px rgba(0,0,0,.48);" +
       "font:800 15px/1.45 system-ui,'Noto Kufi Arabic',Tahoma,sans-serif;" +
-      "text-decoration:none;cursor:pointer;touch-action:manipulation";
+      "cursor:pointer;touch-action:manipulation";
 
     bar.addEventListener("click", function () {
-      var fallbackUrl = intentFallback(url);
-      var timer = window.setTimeout(function () {
-        if (document.hidden) return;
-        try { window.location.href = fallbackUrl; } catch (e) { }
-      }, 1200);
-      var onVisibility = function () {
-        if (document.hidden) {
-          window.clearTimeout(timer);
-          document.removeEventListener("visibilitychange", onVisibility);
-        }
-      };
-      document.addEventListener("visibilitychange", onVisibility);
-      window.addEventListener("pagehide", function () {
-        window.clearTimeout(timer);
-        document.removeEventListener("visibilitychange", onVisibility);
-      }, { once: true });
+      /* The old wrapper opens other hosts in Android's external browser. Never navigate
+         this WebView to an APK response, which a v30 service worker can cache as HTML. */
+      try { window.location.href = url; } catch (e) { }
     });
 
     var rootScroller = document.getElementById("root");
