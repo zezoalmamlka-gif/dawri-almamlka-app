@@ -24,7 +24,7 @@
 
   var csv = null;
   var csvAt = 0;
-  var CACHE_KEY = 'dawri:ranking-cache:v1';
+  var CACHE_KEY = 'dawri:ranking-cache:v2';
   var timer = null;
   var openedAt = Date.now();
   var lastTouch = Date.now();
