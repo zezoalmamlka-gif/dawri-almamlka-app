@@ -12445,6 +12445,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var SNAPSHOT_AT = "";
   var SNAPSHOT_PLAYERS = "";
   var SNAPSHOT_TXNS = "";
+  var SNAPSHOT_UPDATED_AT = null;
+  try {
+    if (typeof window.__dawriCachedRanking === "string") {
+      SNAPSHOT_PLAYERS = window.__dawriCachedRanking;
+      const cachedAt = Number(window.__dawriCachedRankingAt);
+      if (Number.isFinite(cachedAt) && cachedAt > 0) {
+        SNAPSHOT_UPDATED_AT = new Date(cachedAt);
+        SNAPSHOT_AT = SNAPSHOT_UPDATED_AT.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      }
+    }
+  } catch (error) {
+  }
 
   // src/photos/car.jpg
   var car_default = "./prize-car.webp";
@@ -12948,14 +12960,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           players: snapshot,
           mode: "stale",
           note: `\u0628\u064A\u0639\u0631\u0636 \u0646\u0633\u062E\u0629 \u0645\u062D\u0641\u0648\u0638\u0629 \u0645\u0646 ${SNAPSHOT_AT}`,
-          updatedAt: /* @__PURE__ */ new Date()
+          updatedAt: SNAPSHOT_UPDATED_AT ?? /* @__PURE__ */ new Date()
         };
       }
       return { players: [], mode: "empty", note: EMPTY_NOTE, updatedAt: /* @__PURE__ */ new Date() };
     });
     const snapshotPlayers = playersFromCsv(SNAPSHOT_PLAYERS);
     const lastGood = (0, import_react30.useRef)(snapshotPlayers.length > 0 ? snapshotPlayers : null);
-    const lastGoodAt = (0, import_react30.useRef)(snapshotPlayers.length > 0 ? /* @__PURE__ */ new Date() : null);
+    const lastGoodAt = (0, import_react30.useRef)(snapshotPlayers.length > 0 ? SNAPSHOT_UPDATED_AT ?? /* @__PURE__ */ new Date() : null);
     const [txns, setTxns] = (0, import_react30.useState)(() => transactionsFromCsv(SNAPSHOT_TXNS));
     const [weekly, setWeekly] = (0, import_react30.useState)([]);
     const [live, setLive] = (0, import_react30.useState)({ seq: 0, at: /* @__PURE__ */ new Date() });
@@ -13260,7 +13272,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, []);
     const hidden = Math.max(0, board.players.length - ranking.length);
     const isDemo = board.mode === "demo";
-    const isSnapshot = board.mode === "stale";
+    const isSnapshot = board.mode === "stale" && clock - board.updatedAt.getTime() >= 5 * 60 * 1e3;
     const isUnavailable = board.mode === "unavailable";
     const leader = ranking[0]?.name ?? null;
     const topPoints = ranking[0]?.points ?? 0;
@@ -13382,6 +13394,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "div",
         {
           className: "lg-stage",
+          "data-cached": snapshotPlayers.length > 0 ? "true" : "false",
           onDragStart: (event) => event.preventDefault(),
           onPointerDown: onDragStart,
           onPointerMove: onDragMove,

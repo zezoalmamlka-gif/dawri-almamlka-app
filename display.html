@@ -27,8 +27,11 @@
             border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:0 1.1vw}
   #board li .r{color:var(--gold);font-weight:800;font-size:min(2.25vh,1.8vw);min-width:0;text-align:center;line-height:1.8}
   #board li .n{font-size:min(2.25vh,1.8vw);font-weight:700;min-width:0;
+               display:flex;flex-direction:column;justify-content:center;gap:.08em;
                text-align:right;direction:rtl;white-space:nowrap;overflow:hidden;
-               text-overflow:clip;line-height:1.8}
+               text-overflow:clip;line-height:1.1}
+  #board li .team{font-size:min(1.45vh,1.2vw);font-weight:600;line-height:1.05;
+                  color:var(--gold);opacity:.9}
   #board li .p{color:#8fe3b0;font-weight:800;font-size:min(2.35vh,1.9vw);min-width:0;text-align:center;line-height:1.8}
   #board li.top{border-color:rgba(255,211,92,.5);background:linear-gradient(90deg,rgba(255,211,92,.16),rgba(255,211,92,.03))}
   #board li.empty{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:min(2.4vh,2.3vw)}
@@ -94,7 +97,7 @@
     var style=window.getComputedStyle(board);
     var gap=parseFloat(style.rowGap)||0;
     var top=parseFloat(style.paddingTop)||0;
-    var target=Math.max(40,Math.min(52,window.innerHeight*.05));
+    var target=Math.max(48,Math.min(58,window.innerHeight*.067));
     return Math.max(1,Math.floor((h-top+gap)/(target+gap)));
   }
   function paintPage(){
@@ -110,8 +113,8 @@
     var end=Math.min(start+pageSize,currentPlayers.length),h='';
     for(var i=start;i<end;i++){
       var p=currentPlayers[i]||{};
-      h+='<li class="'+(i===0?'top':'')+'"><span class="r">'+(i+1)+'</span><span class="n">'+esc(p.name)+
-         '</span><span class="p">'+(p.total==null?0:p.total)+'</span></li>';
+      h+='<li class="'+(i===0?'top':'')+'"><span class="r">'+(i+1)+'</span><span class="n"><span class="player-name">'+esc(p.name)+'</span>'+
+         (p.team?'<span class="team">'+esc(p.team)+'</span>':'')+'</span><span class="p">'+(p.total==null?0:p.total)+'</span></li>';
     }
     board.innerHTML=h;
     pageLabel.textContent=(start+1)+'–'+end+' من '+currentPlayers.length;

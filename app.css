@@ -5922,6 +5922,10 @@ body .file-closing {
   will-change: transform;
   animation: lg-podium-in 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Reused ranking rows should remain visible while the cached snapshot refreshes. */
+.lg-stage[data-cached="true"] .lg-podium-item {
+  animation: none;
+}
 @keyframes lg-podium-in {
   0% {
     opacity: 0;

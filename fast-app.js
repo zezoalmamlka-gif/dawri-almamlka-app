@@ -17,12 +17,14 @@
   var FAST_WINDOW_MS = 120000;
   var IDLE_STOP_MS = 300000; /* ٥ دقايق من غير لمس = يقف */
   var STALE_MS = 25000;
+  var BANNER_STALE_MS = 5 * 60 * 1000;
   var FIRST_WAIT_MS = 6000;      /* أقصى انتظار قبل ما نسيب الطلب لخطط app.js */
   var HEADSTART_MS = 600;        /* الجسر ياخد فرصة قبل ما نفتح الشيت */
   var REFRESH_CLAMP_MS = 2000;
 
   var csv = null;
   var csvAt = 0;
+  var CACHE_KEY = 'dawri:ranking-cache:v1';
   var timer = null;
   var openedAt = Date.now();
   var lastTouch = Date.now();
@@ -123,6 +125,7 @@
         if (res && res.ok === true && res.players) {
           csv = buildCsv(res.players);
           csvAt = Date.now();
+          saveCache();
           stats.ok++;
           stats.lastOkAt = csvAt;
           setStale(false);
@@ -162,6 +165,8 @@
   }
 
   function tick() {
+    var cachedAt = Number(window.__dawriCachedRankingAt || 0);
+    if (!stale && cachedAt && Date.now() - cachedAt >= BANNER_STALE_MS) setStale(true);
     if (!paused) {
       if (Date.now() - lastTouch >= IDLE_STOP_MS) {
         setPaused(true);
@@ -241,6 +246,12 @@
         if (done) return;
         done = true;
         stats.first = src;
+        if (v && src === 'sheet') {
+          csv = v;
+          csvAt = Date.now();
+          saveCache();
+          setStale(false);
+        }
         resolve(v);
       }
       waiters.push(function () {
@@ -265,6 +276,24 @@
     var first = v.split(/\r?\n/, 1)[0] || '';
     return first.indexOf(',') >= 0 && v.indexOf('\n') >= 0;
   }
+
+  function saveCache() {
+    if (!csv || !csvAt) return;
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ csv: csv, savedAt: csvAt })); } catch (e) { }
+    window.__dawriCachedRanking = csv;
+    window.__dawriCachedRankingAt = csvAt;
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    var savedAt = saved && Number(saved.savedAt);
+    if (saved && typeof saved.csv === 'string' && looksCsv(saved.csv) && Number.isFinite(savedAt)
+        && savedAt > 0 && savedAt <= Date.now() + 60000 && Date.now() - savedAt <= 86400000) {
+      window.__dawriCachedRanking = saved.csv;
+      window.__dawriCachedRankingAt = savedAt;
+      stale = Date.now() - savedAt >= BANNER_STALE_MS;
+    }
+  } catch (e) { }
 
   /* خطة الفشل التانية: الشيت مباشرة. */
   function sheetCsv() {
@@ -344,6 +373,7 @@
       injectSpinCss();
       restoreChanged();
       var loading = (csv === null);
+      var hasRows = !!document.querySelector('[data-slide="rank"] .lg-entry');
       var all = document.querySelectorAll('div,span,p,h2,h3,strong');
       var note = null, label = null;
       for (var i = 0; i < all.length; i++) {
@@ -361,7 +391,7 @@
       hideEl(note); hideEl(label);
       var sib = note ? note.nextElementSibling : null;
       if (sib && !(sib.children && sib.children.length)) hideEl(sib);
-      if (loading) {
+      if (loading && !hasRows) {
         if (!sp) {
           sp = document.createElement('div');
           sp.id = 'dawri-spinner';
