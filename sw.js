@@ -1,8 +1,8 @@
 /* دوري المملكة — app shell cache. Live data (Google Sheets, raw.githubusercontent) is never intercepted.
    v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول.
    v6: كاش v26 + ملفات الصفحة بقت network-first عشان تحديثات المحتوى توصل للتطبيق المركّب على طول. */
-const CACHE = 'dawri-almamlka-app-v29';
-const SHELL = ['./', './index.html', './app.css', './app.js', './stable-rank.js', './pull-refresh.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const CACHE = 'dawri-almamlka-app-v30';
+const SHELL = ['./', './index.html', './app.css?v=2', './app.js', './stable-rank.js', './pull-refresh.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const FAST = '<script src="fast-app.js?v=15"></script>';
 
 self.addEventListener('install', (event) => {
