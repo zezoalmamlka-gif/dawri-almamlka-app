@@ -12977,6 +12977,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const listRef = (0, import_react30.useRef)(null);
     const rects = (0, import_react30.useRef)(/* @__PURE__ */ new Map());
     const prevRanks = (0, import_react30.useRef)(null);
+    const tieOrder = (0, import_react30.useRef)({ ranking: /* @__PURE__ */ new Map(), weekly: /* @__PURE__ */ new Map() });
     const prevLeader = (0, import_react30.useRef)(null);
     const firstLoad = (0, import_react30.useRef)(true);
     const lastTxnAt = (0, import_react30.useRef)(0);
@@ -13218,10 +13219,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     (0, import_react30.useEffect)(() => () => {
       if (idleTimer.current !== null) window.clearTimeout(idleTimer.current);
     }, []);
-    const ranking = (0, import_react30.useMemo)(
-      () => [...board.players].sort((a, b) => b.points - a.points),
+    const rankingRows = (0, import_react30.useMemo)(
+      () => window.DawriStableRank ? window.DawriStableRank.sort(board.players, "points", tieOrder.current.ranking) : [...board.players].sort((a, b) => b.points - a.points).map((player, index) => ({ player, index, key: String(index) })),
       [board.players]
     );
+    const ranking = (0, import_react30.useMemo)(() => rankingRows.map((row) => row.player), [rankingRows]);
     (0, import_react30.useEffect)(() => {
       const skipMoves = firstSheetLoad.current && board.mode === "sheet";
       if (skipMoves) firstSheetLoad.current = false;
@@ -13236,6 +13238,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           setMoves((previous) => ({ seq: previous.seq + 1, byName: changed }));
         }
       }
+      tieOrder.current.ranking = window.DawriStableRank ? window.DawriStableRank.orderMap(rankingRows) : new Map(rankingRows.map((row, index) => [row.key, index]));
       prevRanks.current = current;
       const leader2 = ranking[0]?.name ?? null;
       if (!skipMoves && prevLeader.current !== null && leader2 !== null && leader2 !== prevLeader.current) {
@@ -13293,10 +13296,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (needle === "") return rankedAll.slice(3);
       return rankedAll.filter(({ player }) => player.name.toLowerCase().includes(needle));
     }, [rankedAll, query]);
-    const weeklyRanking = (0, import_react30.useMemo)(
-      () => [...weekly].sort((a, b) => b.points - a.points),
+    const weeklyRows = (0, import_react30.useMemo)(
+      () => window.DawriStableRank ? window.DawriStableRank.sort(weekly, "points", tieOrder.current.weekly) : [...weekly].sort((a, b) => b.points - a.points).map((player, index) => ({ player, index, key: String(index) })),
       [weekly]
     );
+    const weeklyRanking = (0, import_react30.useMemo)(() => weeklyRows.map((row) => row.player), [weeklyRows]);
+    (0, import_react30.useEffect)(() => {
+      tieOrder.current.weekly = window.DawriStableRank ? window.DawriStableRank.orderMap(weeklyRows) : new Map(weeklyRows.map((row, index) => [row.key, index]));
+    }, [weeklyRows]);
     const weeklyPodium = (0, import_react30.useMemo)(() => {
       const spots = [1, 0, 2];
       const cards = [];

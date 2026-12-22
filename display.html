@@ -56,6 +56,7 @@
 </header>
 <div id="dawri-stale"><span id="dawri-stale-main"></span></div>
 <ol id="board"><li class="empty">بيحمّل…</li></ol>
+<script src="stable-rank.js"></script>
 <script>
 (function(){
   'use strict';
@@ -63,7 +64,7 @@
   var KEY='vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
   var HOT=3000,WARM=15000,IDLE=60000,HOTW=120000,WARMW=600000,STALE=25000,NODATA=20000;
   var timer=null,lastOk=0,started=Date.now(),lastChange=0,stale=false,calls=0,day='';
-  var currentPlayers=[],pageIndex=0,pageSize=0,pageCount=1,pageCapacity=0;
+  var currentPlayers=[],previousTieOrder=new Map(),pageIndex=0,pageSize=0,pageCount=1,pageCapacity=0;
   var PAGE_TURN_MS=7000;
   var board=document.getElementById('board'),upd=document.getElementById('updated'),
       clock=document.getElementById('clock'),pageLabel=document.getElementById('page-indicator'),
@@ -120,7 +121,11 @@
     pageLabel.textContent=(start+1)+'–'+end+' من '+currentPlayers.length;
   }
   function render(players){
-    currentPlayers=(players||[]).slice().sort(function(a,b){return (b.total||0)-(a.total||0);});
+    var ranked=window.DawriStableRank
+      ? window.DawriStableRank.sort(players||[],'total',previousTieOrder)
+      : (players||[]).slice().sort(function(a,b){return (Number(b.total)||0)-(Number(a.total)||0);}).map(function(player,index){return {player:player,index:index,key:String(index)};});
+    currentPlayers=ranked.map(function(row){return row.player;});
+    if(window.DawriStableRank)previousTieOrder=window.DawriStableRank.orderMap(ranked);
     pageCapacity=pageRows();
     pageCount=Math.max(1,Math.ceil(currentPlayers.length/pageCapacity));
     if(pageIndex>=pageCount)pageIndex=0;
