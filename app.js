@@ -13088,6 +13088,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return false;
     }, []);
     (0, import_react30.useEffect)(() => {
+      const onPullRefresh = () => { void load(); };
+      window.addEventListener("dawri:refresh-ranking", onPullRefresh);
+      return () => window.removeEventListener("dawri:refresh-ranking", onPullRefresh);
+    }, [load]);
+    (0, import_react30.useEffect)(() => {
       let timer = 0;
       let cancelled = false;
       let retryIn = RETRY_BASE_MS;

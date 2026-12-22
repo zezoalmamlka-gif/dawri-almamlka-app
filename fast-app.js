@@ -34,6 +34,9 @@
   var waiters = [];
   var stale = true;
   var bannerEl = null;
+  var pollInFlight = false;
+  var pullRefreshQueued = false;
+  var pullRefreshPending = false;
 
   var stats = window.__dawriBridgeStats = {
     calls: 0, ok: 0, fail: 0, lastOkAt: 0, lastErr: '', startedAt: Date.now()
@@ -109,8 +112,24 @@
     for (var i = 0; i < w.length; i++) { try { w[i](); } catch (e) { } }
   }
 
+  function finishPoll() {
+    pollInFlight = false;
+    flush();
+    if (pullRefreshQueued) {
+      pullRefreshQueued = false;
+      pullRefreshPending = true;
+      poll();
+      return;
+    }
+    if (pullRefreshPending) {
+      pullRefreshPending = false;
+      try { window.dispatchEvent(new Event('dawri:refresh-ranking')); } catch (e) { }
+    }
+  }
+
   function poll() {
-    if (paused) return;
+    if (paused || pollInFlight) return;
+    pollInFlight = true;
     lastPollAt = Date.now();
     var url = BRIDGE + '?key=' + encodeURIComponent(VIEW_KEY)
       + '&action=board&_t=' + Date.now();
@@ -136,12 +155,12 @@
         }
       } catch (err) { stats.fail++; stats.lastErr = 'parse'; }
       if (ok) setStale(false);
-      flush();
+      finishPoll();
     };
     xhr.onerror = xhr.ontimeout = function () {
       stats.fail++;
       stats.lastErr = 'net';
-      flush();
+      finishPoll();
     };
     xhr.send();
   }
@@ -160,9 +179,14 @@
   function resume() {
     setPaused(false);
     lastPollAt = 0;
-    poll();
+    if (pollInFlight) pullRefreshQueued = true;
+    else {
+      pullRefreshPending = true;
+      poll();
+    }
     paintStatus();
   }
+  window.__dawriRefreshRankings = resume;
 
   function tick() {
     var cachedAt = Number(window.__dawriCachedRankingAt || 0);
