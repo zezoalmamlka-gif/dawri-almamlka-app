@@ -7390,3 +7390,9 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
     align-self: center;
   }
 }
+@media (max-width: 760px) {
+  body:has(#dawri-live-pill) #root {
+    height: calc(100% - 60px) !important;
+    min-height: 0 !important;
+  }
+}
