@@ -90,6 +90,9 @@
       + '.dg-btn2{width:100%;border:1px solid #2b3a58;border-radius:12px;background:#1b2740;color:#eaf1ff;font:800 14px/1 inherit;padding:12px;cursor:pointer;margin-top:9px}'
       + '.dg-msg{font-size:13px;font-weight:700;margin:9px 0 0;min-height:18px}'
       + '.dg-msg.err{color:#ff8f8f}.dg-msg.ok{color:#39d98a}.dg-msg.warn{color:#ffb020}'
+      + '.dg-games{display:flex;gap:6px}'
+      + '.dg-game{flex:1;border:1px solid #26314a;background:#0d1526;color:#9fb0cc;font:800 13px/1 inherit;padding:11px 4px;border-radius:10px;cursor:pointer}'
+      + '.dg-game.on{background:#ffd35c;color:#0b1220;border-color:#ffd35c}'
       + '.dg-note{margin-top:16px;border-top:1px dashed #26314a;padding-top:14px}'
       + '.dg-note h4{margin:0 0 6px;font-size:13px;color:#ffd35c}'
       + '.dg-note p{margin:0 0 10px;font-size:12.5px;color:#9fb0cc;line-height:1.7}'
@@ -146,6 +149,12 @@
       + '      <input class="dg-input" id="dg-nphone" name="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" autocomplete="tel"></div>'
       + '    <div class="dg-field"><label class="dg-label" for="dg-npass">اختار باسورد (٦ حروف أو أرقام على الأقل)</label>'
       + '      <input class="dg-input" id="dg-npass" name="password" type="password" placeholder="••••••" dir="ltr" style="text-align:right" autocomplete="new-password"></div>'
+      + '    <div class="dg-field"><label class="dg-label">بتلعب إيه؟</label>'
+      + '      <div class="dg-games">'
+      + '        <button type="button" class="dg-game on" data-game="بلايردو">بلايردو</button>'
+      + '        <button type="button" class="dg-game" data-game="بلايستيشن">بلايستيشن</button>'
+      + '        <button type="button" class="dg-game" data-game="الاثنين">الاثنين</button>'
+      + '      </div></div>'
       + '    <button class="dg-btn" type="submit" id="dg-nbtn">اعمل حساب</button>'
       + '    <div class="dg-msg" id="dg-nmsg"></div>'
       + '  </form>'
@@ -177,6 +186,14 @@
       e.preventDefault();
       submitRegister(wrap);
     });
+    var gameBtns = wrap.querySelectorAll('.dg-game');
+    wrap.__game = 'بلايردو';
+    for (var gi = 0; gi < gameBtns.length; gi++) {
+      gameBtns[gi].addEventListener('click', function () {
+        for (var gj = 0; gj < gameBtns.length; gj++) gameBtns[gj].classList.toggle('on', gameBtns[gj] === this);
+        wrap.__game = this.getAttribute('data-game');
+      });
+    }
     wrap.querySelector('#dg-skip').addEventListener('click', closeGate);
 
     setTimeout(function () {
@@ -221,7 +238,7 @@
     if (!phone) { setMsg('dg-nmsg', 'اكتب رقم الموبايل', 'err'); return; }
     if (pass.length < 6) { setMsg('dg-nmsg', 'الباسورد لازم ٦ حروف أو أرقام على الأقل', 'err'); return; }
     btn.disabled = true; btn.textContent = 'بستنى…';
-    post('/api/register', { name: name, phone: phone, password: pass }).then(function (r) {
+    post('/api/register', { name: name, phone: phone, password: pass, game: root.__game || 'بلايردو' }).then(function (r) {
       btn.disabled = false; btn.textContent = 'اعمل حساب';
       if (r && r.ok && r.token) { onAuthed(r); return; }
       setMsg('dg-nmsg', (r && r.message) || 'مش عارف أعمل الحساب دلوقتي', 'err');
@@ -232,7 +249,7 @@
   }
 
   function onAuthed(r) {
-    saveSession({ token: r.token, name: (r.profile && r.profile.name) || '', phone: (r.profile && r.profile.phone) || '', at: Date.now() });
+    saveSession({ token: r.token, name: (r.profile && r.profile.name) || '', phone: (r.profile && r.profile.phone) || '', league: !!(r.form_sent || (r.profile && r.profile.league)), at: Date.now() });
     closeGate();
     showWelcome(r.profile || {});
   }
@@ -281,7 +298,7 @@
     wrap.innerHTML = ''
       + '<div class="dg-card">'
       + '  <div class="dg-title">أهلاً ' + esc((profile.name || '').split(' ')[0]) + '</div>'
-      + '  <div class="dg-sub">حسابك جاهز</div>'
+      + '  <div class="dg-sub">' + (profile.league ? 'حسابك جاهز ومسجل في الدوري' : 'حسابك جاهز') + '</div>'
       + '  <div id="dg-wbody"><div class="dg-big">بنجيب نقطك…</div></div>'
       + '  <button class="dg-btn" id="dg-wgo">يلا نبدأ</button>'
       + '</div>';
