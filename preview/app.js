@@ -12493,7 +12493,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var RETRY_MAX_MS = 6e4;
   var TXN_EVERY_MS = 3e4;
   var ATTEMPT_TIMEOUT_MS = 12e3;
-  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 69";
+  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 70";
   var CORS_PROXIES = [
     { id: "jina", wrap: (u) => `https://r.jina.ai/${u}` }
   ];
@@ -12543,7 +12543,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-cue.png", photo: "img/photo-cue.jpg" },
     { id: "lvl-7", name: "كوتشي", points: 700, icon: "img/icon-sneaker-premium.png", photo: "img/photo-sneaker-premium.jpg" },
     { id: "lvl-9", name: "باور بانك", points: 800, icon: "img/icon-powerbank.png", photo: "img/photo-powerbank.jpg" },
-    { id: "lvl-11", name: "طقم صوت بلوتوث", points: 1000, icon: "img/icon-speaker.png", photo: "img/photo-speaker.jpg" },
+    { id: "lvl-11", name: "طقم صوت بلوتوث", points: 1500, icon: "img/icon-speaker.png", photo: "img/photo-speaker.jpg" },
     { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3500, icon: "img/icon-tv-32.png", photo: "img/photo-tv-32.jpg" },
     { id: "lvl-14", name: "عجلة", points: 4500, icon: "img/icon-bicycle.png", photo: "img/photo-bicycle.jpg" },
     { id: "lvl-15", name: "موبايل", points: 5000, icon: "img/icon-phone.png", photo: "img/photo-phone.jpg" },
