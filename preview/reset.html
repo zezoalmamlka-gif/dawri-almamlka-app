@@ -14,7 +14,7 @@
 <div id="s">بنحدّث التطبيق…</div>
 <script>
 (function () {
-  var next = '/preview/?auth=1&v=3&t=' + Date.now(); /* باراميتر متغير كل مرة */
+  var next = './?auth=1&v=3&t=' + Date.now(); /* باراميتر متغير كل مرة */
   function go() { try { location.replace(next); } catch (e) { location.href = next; } }
   var done = false;
   function finish() { if (done) return; done = true; go(); }
