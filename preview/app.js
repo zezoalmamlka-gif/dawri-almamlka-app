@@ -12535,24 +12535,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var SLIDE_TEXT_MS = 12e3;
   var IDLE_RESUME_MS = 3e4;
   var PRIZES = [
-    { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20 },
-    { id: "lvl-2", name: "كاش", points: 75 },
-    { id: "lvl-3", name: "سماعة بلوتوث", points: 208 },
-    { id: "lvl-4", name: "ساعة عادية", points: 373 },
-    { id: "lvl-5", name: "عطر", points: 573 },
-    { id: "lvl-6", name: "ساعة سمارت", points: 823 },
-    { id: "lvl-7", name: "محفظة جلد", points: 1123 },
-    { id: "lvl-8", name: "جايزة مفاجأة", points: 1300 },
-    { id: "lvl-9", name: "باور بانك", points: 1523 },
-    { id: "lvl-10", name: "جايزة مفاجأة", points: 1750 },
-    { id: "lvl-11", name: "سبيكر بلوتوث", points: 1973 },
-    { id: "lvl-12", name: "كوتشي أو شنطة", points: 2473 },
-    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3700 },
-    { id: "lvl-14", name: "عجلة", points: 5e3 },
-    { id: "lvl-15", name: "موبايل", points: 7500 },
-    { id: "lvl-16", name: "إسكوتر كهرباء", points: 15e3 },
-    { id: "lvl-17", name: "موتوسيكل", points: 2e4 },
-    { id: "lvl-18", name: "عربية", points: 1e5 }
+    { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-1.png", photo: "img/photo-1.jpg" },
+    { id: "lvl-2", name: "كاش", points: 75, icon: "img/icon-2.png", photo: "img/photo-2.jpg" },
+    { id: "lvl-3", name: "سماعة بلوتوث", points: 208, icon: "img/icon-3.png", photo: "img/photo-3.jpg" },
+    { id: "lvl-4", name: "ساعة عادية", points: 373, icon: "img/icon-4.png", photo: "img/photo-4.jpg" },
+    { id: "lvl-5", name: "عطر", points: 573, icon: "img/icon-5.png", photo: "img/photo-5.jpg" },
+    { id: "lvl-6", name: "ساعة سمارت", points: 823, icon: "img/icon-6.png", photo: "img/photo-6.jpg" },
+    { id: "lvl-7", name: "محفظة جلد", points: 1123, icon: "img/icon-7.png", photo: "img/photo-7.jpg" },
+    { id: "lvl-8", name: "جايزة مفاجأة", points: 1300, icon: "img/icon-8.png", photo: "img/photo-8.jpg" },
+    { id: "lvl-9", name: "باور بانك", points: 1523, icon: "img/icon-9.png", photo: "img/photo-9.jpg" },
+    { id: "lvl-10", name: "جايزة مفاجأة", points: 1750, icon: "img/icon-10.png", photo: "img/photo-10.jpg" },
+    { id: "lvl-11", name: "سبيكر بلوتوث", points: 1973, icon: "img/icon-11.png", photo: "img/photo-11.jpg" },
+    { id: "lvl-12", name: "كوتشي أو شنطة", points: 2473, icon: "img/icon-12.png", photo: "img/photo-12.jpg" },
+    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3700, icon: "img/icon-13.png", photo: "img/photo-13.jpg" },
+    { id: "lvl-14", name: "عجلة", points: 5e3, icon: "img/icon-14.png", photo: "img/photo-14.jpg" },
+    { id: "lvl-15", name: "موبايل", points: 7500, icon: "img/icon-15.png", photo: "img/photo-15.jpg" },
+    { id: "lvl-16", name: "إسكوتر كهرباء", points: 15e3, icon: "img/icon-16.png", photo: "img/photo-16.jpg" },
+    { id: "lvl-17", name: "موتوسيكل", points: 2e4, icon: "img/icon-17.png", photo: "img/photo-17.jpg" },
+    { id: "lvl-18", name: "عربية", points: 1e5, icon: "img/icon-18.png", photo: "img/photo-18.jpg" }
   ];
   var LADDER_PER_SLIDE = 9;
   var LADDER_CHUNKS = PRIZES.reduce((all, prize) => {
@@ -13646,8 +13646,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-ladder", "data-n": chunk.length, children: chunk.map((prize) => {
                     const level = PRIZES.indexOf(prize) + 1;
-                    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-ladder-row", "data-top": prize.points >= 7500 ? "true" : "false", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-n", "aria-hidden": "true", children: level }),
+                    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-ladder-row", "data-top": prize.points >= 7500 ? "true" : "false", role: "button", tabIndex: 0, "aria-label": prize.name, onClick: () => { if (window.__dawriOpenPrize) window.__dawriOpenPrize(prize); }, onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (window.__dawriOpenPrize) window.__dawriOpenPrize(prize); } }, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-thumb", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { src: prize.icon, alt: "", loading: "lazy", decoding: "async" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "lg-ladder-badge", children: level })
+                      ] }),
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-name", children: prize.name }),
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-pts", children: [
                         formatPoints(prize.points),

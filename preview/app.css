@@ -7857,3 +7857,6 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
   .lg-refresh svg { width: 15px; height: 15px; }
   .lg-live-hint { font-size: 12px; }
 }
+.lg-ladder-row { cursor: pointer; }
+.lg-ladder-row:active { background: rgba(255, 211, 92, 0.1); }
+.lg-ladder-row:focus-visible { outline: 2px solid rgba(255, 211, 92, 0.6); outline-offset: 2px; }

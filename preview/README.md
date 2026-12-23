@@ -22,10 +22,12 @@
 | logo.webp | preview/logo.webp |
 | icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png | preview/ |
 | font-1..13 (woff2/otf/ttf) | preview/ |
-| img/lvl-1.jpg … img/lvl-18.jpg | preview/img/ |
+| img/icon-1.png … img/icon-18.png (أيقونات السلم) | preview/img/ |
+| img/photo-1.jpg … img/photo-18.jpg (صور الجوايز الكبيرة) | preview/img/ |
 | README.md | preview/README.md |
 
 ## ملاحظات
 - `auth-gate.js` محمّل في `index.html` قبل `</body>` بسطر `<script src="auth-gate.js?v=6"></script>`.
 - السحب للتحديث متشال من نسخة المعاينة (مش محمّل `pull-refresh.js`).
-- الصور من Pexels (رخصة حرة للاستخدام التجاري)، مقصوصة مربعة ومصغّرة 200×200، من غير أسماء ماركات أو أسعار.
+- الأيقونات مرسومة (ذهبي على دايرة داكنة) وواضحة في 44 بكسل، من غير أسماء ماركات أو أسعار.
+- صور الجوايز الكبيرة (600×600) من Pexels برخصة حرة للاستخدام التجاري، وبتفتح لما اللاعب يدوس على أي مستوى في السلم.
