@@ -3,37 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحديث</title>
+<meta name="robots" content="noindex">
+<title>تحديث التطبيق</title>
 <style>
   html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 50% -10%,#16203a 0%,#0a1020 62%);}
-  body{display:flex;align-items:center;justify-content:center;color:#ffd35c;
-       font:800 18px/1.6 system-ui,"Noto Kufi Arabic",Tahoma,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+       color:#ffd35c;font:800 18px/1.7 system-ui,"Noto Kufi Arabic",Tahoma,sans-serif;text-align:center;padding:24px}
+  .sub{color:#9fb0d2;font-weight:600;font-size:14px}
+  a{color:#3dffcf;font-size:14px;text-decoration:none;border:1px solid rgba(61,255,207,.4);
+    border-radius:12px;padding:10px 16px}
 </style>
 </head>
 <body>
 <div id="s">بنحدّث التطبيق…</div>
+<div class="sub">بنمسح النسخة القديمة من الكاش</div>
+<a id="go" href="./?auth=1&v=4">لو مفيش حاجة حصلت، دوس هنا</a>
 <script>
 (function () {
-  var next = './?auth=1&v=3&t=' + Date.now(); /* باراميتر متغير كل مرة */
-  function go() { try { location.replace(next); } catch (e) { location.href = next; } }
+  var next = './?auth=1&v=4&t=' + Date.now();
+  document.getElementById('go').setAttribute('href', next);
   var done = false;
-  function finish() { if (done) return; done = true; go(); }
-  setTimeout(finish, 6000); /* never hang here */
+  function go() { if (done) return; done = true; try { location.replace(next); } catch (e) { location.href = next; } }
+  setTimeout(go, 8000);
+  var jobs = [];
   try {
-    var jobs = [];
-    if (window.caches && caches.keys) {
-      jobs.push(caches.keys().then(function (keys) {
-        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-      }).catch(function () {}));
-    }
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
       jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
         return Promise.all(rs.map(function (r) { return r.unregister(); }));
       }).catch(function () {}));
     }
-    try { localStorage.removeItem('dawri:updating'); } catch (e) {}
-    Promise.all(jobs).then(function () { setTimeout(finish, 150); }, function () { finish(); });
-  } catch (e) { finish(); }
+  } catch (e) {}
+  try {
+    if (window.caches && caches.keys) {
+      jobs.push(caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  try { localStorage.removeItem('dawri:updating'); } catch (e) {}
+  try { sessionStorage.clear(); } catch (e) {}
+  Promise.all(jobs).then(function () { setTimeout(go, 300); }, function () { setTimeout(go, 300); });
 })();
 </script>
 </body>
