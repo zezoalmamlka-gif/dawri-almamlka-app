@@ -108,10 +108,10 @@
       + '.dg-note h4{margin:0 0 6px;font-size:13px;color:#ffd35c}'
       + '.dg-note p{margin:0 0 10px;font-size:12.5px;color:#9fb0cc;line-height:1.7}'
       + '.dg-skip{width:100%;border:0;background:transparent;color:#9fb0cc;font:700 13px/1.5 inherit;padding:10px;cursor:pointer;text-decoration:underline}'
-      + '.dg-chip{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);right:10px;z-index:2147482003;'
-      + 'display:flex;align-items:center;gap:6px;background:rgba(12,18,32,.97);border:1px solid rgba(255,211,92,.45);'
-      + 'border-radius:12px;padding:8px 11px;color:#eaf1ff;font:800 12px/1.4 inherit;direction:rtl;cursor:pointer;'
-      + 'box-shadow:0 6px 20px rgba(0,0,0,.55);max-width:60vw}'
+      + '.dg-chipbar{display:flex;justify-content:flex-start;align-items:center;padding:8px 14px 0;position:relative;z-index:5}'
+      + '.dg-chip{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(12,18,32,.97);border:1px solid rgba(255,211,92,.45);'
+      + 'border-radius:12px;padding:7px 12px;color:#eaf1ff;font:800 12.5px/1.4 inherit;direction:rtl;cursor:pointer;'
+      + 'box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:60vw}'
       + '.dg-chip b{color:#ffd35c;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}'
       + '.dg-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px solid #1d2740}'
       + '.dg-row span{color:#9fb0cc}.dg-row b{font-weight:800}'
@@ -341,6 +341,35 @@
   }
 
   /* ---------- شريط الحساب ---------- */
+  function placeChip() {
+    if (!chipEl) return;
+    var head = document.querySelector('.lg-head');
+    var bar = document.getElementById('dg-chipbar');
+    if (!bar) { bar = el('div', 'dg-chipbar'); bar.id = 'dg-chipbar'; }
+    if (head && head.parentNode) {
+      if (bar.parentNode !== head.parentNode || bar.previousElementSibling !== head) {
+        head.parentNode.insertBefore(bar, head.nextSibling);
+      }
+    } else if (!bar.parentNode) {
+      document.body.appendChild(bar);
+    }
+    if (chipEl.parentNode !== bar) bar.appendChild(chipEl);
+  }
+  function watchChip() {
+    try {
+      var root = document.body;
+      if (!root || root.__dgChipWatch) return;
+      root.__dgChipWatch = true;
+      var obs = new MutationObserver(function () {
+        if (!chipEl || !session) return;
+        var bar = document.getElementById('dg-chipbar');
+        var head = document.querySelector('.lg-head');
+        if (!bar || bar.previousElementSibling !== head || chipEl.parentNode !== bar) placeChip();
+      });
+      obs.observe(root, { childList: true, subtree: true });
+    } catch (e) { }
+  }
+
   function renderChip() {
     if (!session) return;
     if (chipEl && document.body.contains(chipEl)) return;
@@ -348,7 +377,8 @@
     chipEl = el('div', 'dg-chip');
     chipEl.innerHTML = '<span aria-hidden="true">👤</span><b>' + esc((session.name || '').split(' ')[0]) + '</b>';
     chipEl.addEventListener('click', openSheet);
-    document.body.appendChild(chipEl);
+    placeChip();
+    watchChip();
   }
 
   function openSheet(focus) {
