@@ -73,6 +73,8 @@
       + "font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;color:#f4f7ff}"
       + '.dg-card{width:100%;max-width:420px;background:rgba(17,26,46,.92);border:1px solid rgba(255,211,92,.22);border-radius:18px;'
       + 'padding:22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}'
+      + '.dg-logo{display:block;width:88px;height:88px;margin:0 auto 12px;border-radius:50%;object-fit:cover;'
+      + 'box-shadow:0 0 0 1.5px rgba(255,211,92,.45),0 0 40px rgba(255,196,46,.26)}'
       + '.dg-title{font-size:24px;font-weight:800;color:#ffd35c;text-align:center;letter-spacing:.4px}'
       + '.dg-sub{font-size:13px;color:#9fb0cc;text-align:center;margin:2px 0 16px}'
       + '.dg-tabs{display:flex;gap:6px;background:#0d1526;border:1px solid #26314a;border-radius:12px;padding:4px;margin-bottom:16px}'
@@ -122,6 +124,7 @@
     wrap.id = 'dg-gate';
     wrap.innerHTML = ''
       + '<div class="dg-card">'
+      + '  <img class="dg-logo" src="logo.webp" alt="صالة المملكة" width="88" height="88">'
       + '  <div class="dg-title">دوري المملكة</div>'
       + '  <div class="dg-sub">تطبيق اللاعبين</div>'
       + '  <div class="dg-tabs">'
