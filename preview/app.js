@@ -12540,7 +12540,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "lvl-3", name: "ساعة عادية", points: 208, icon: "img/icon-3.png", photo: "img/photo-3.jpg" },
     { id: "lvl-4", name: "سماعة بلوتوث", points: 373, icon: "img/icon-4.png", photo: "img/photo-4.jpg" },
     { id: "lvl-5", name: "ساعة سمارت تاتش", points: 402, icon: "img/icon-5.png", photo: "img/photo-5.jpg" },
-    { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 1e3, icon: "img/icon-6.png", photo: "img/photo-6.jpg" },
+    { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-6.png", photo: "img/photo-6.jpg" },
     { id: "lvl-7", name: "محفظة جلد", points: 1123, icon: "img/icon-7.png", photo: "img/photo-7.jpg" },
     { id: "lvl-8", name: "جايزة مفاجأة", points: 1300, icon: "img/icon-8.png", photo: "img/photo-8.jpg" },
     { id: "lvl-9", name: "باور بانك", points: 1523, icon: "img/icon-9.png", photo: "img/photo-9.jpg" },
