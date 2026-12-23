@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>دوري المملكة</title>
+<style>
+  :root{--bg:#0a1020;--gold:#ffd35c;--ink:#f4f7ff;--dim:#9fb0cc;--line:rgba(255,211,92,.22)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#16203a 0%,var(--bg) 60%);color:var(--ink);
+       font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+       display:flex;flex-direction:column;padding:1.15vh 2vw .8vh}
+  header{display:flex;align-items:center;justify-content:space-between;gap:2vw;
+         border-bottom:1px solid var(--line);padding-bottom:.7vh;flex:0 0 auto}
+  h1{margin:0;font-size:min(4vh,3.8vw);line-height:1.1;color:var(--gold);letter-spacing:.5px;white-space:nowrap}
+  .meta{display:flex;gap:1.4vw;align-items:baseline;color:var(--dim);
+        font-size:min(1.65vh,1.5vw);text-align:left;white-space:nowrap}
+  #page-indicator{color:var(--gold);font-weight:700;min-width:7em;text-align:center}
+  #board{list-style:none;margin:0;padding:0;flex:1 1 auto;min-height:0;
+         display:flex;flex-direction:column;gap:.4vh;padding-top:.7vh}
+  #board li{flex:1 1 0;min-height:0;display:grid;
+            grid-template-columns:minmax(3em,3.8em) minmax(0,1fr) minmax(3.5em,4.3em);
+            align-items:center;gap:1vw;overflow:hidden;
+            background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+            border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:0 1.1vw}
+  #board li .r{color:var(--gold);font-weight:800;font-size:min(2.25vh,1.8vw);min-width:0;text-align:center;line-height:1.8}
+  #board li .n{font-size:min(2.25vh,1.8vw);font-weight:700;min-width:0;
+               display:flex;flex-direction:column;justify-content:center;gap:.08em;
+               text-align:right;direction:rtl;white-space:nowrap;overflow:hidden;
+               text-overflow:clip;line-height:1.1}
+  #board li .team{font-size:min(1.45vh,1.2vw);font-weight:600;line-height:1.05;
+                  color:var(--gold);opacity:.9}
+  #board li .p{color:#8fe3b0;font-weight:800;font-size:min(2.35vh,1.9vw);min-width:0;text-align:center;line-height:1.8}
+  #board li.top{border-color:rgba(255,211,92,.5);background:linear-gradient(90deg,rgba(255,211,92,.16),rgba(255,211,92,.03))}
+  #board[data-kind="teams"]{justify-content:center}
+  #board[data-kind="teams"] li{flex:0 0 auto;height:min(7.4vh,7.4vw)}
+  #board li.empty{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:min(2.4vh,2.3vw)}
+  #dawri-stale{display:none;flex:0 0 auto;margin-top:.7vh;border:1px solid rgba(255,211,92,.45);
+    background:rgba(255,211,92,.10);color:var(--gold);border-radius:10px;
+    padding:.6vh 1.2vw;font-weight:800;font-size:min(2.1vh,2vw);text-align:center;line-height:1.35}
+</style>
+<style id="dawri-hide-internal">
+#dawri-calls{display:none!important}
+#dawri-live-pill{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>دوري المملكة</h1>
+  <div class="meta">
+    <span id="updated">—</span>
+    <span id="clock"></span>
+    <span id="page-indicator" aria-live="polite"></span>
+    <span id="dawri-calls">نداءات الجسر النهاردة: 0</span>
+  </div>
+</header>
+<div id="dawri-stale"><span id="dawri-stale-main"></span></div>
+<ol id="board"><li class="empty">بيحمّل…</li></ol>
+<script src="stable-rank.js"></script>
+<script>
+(function(){
+  'use strict';
+  var BRIDGE='https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
+  var KEY='vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
+  var HOT=3000,WARM=15000,IDLE=60000,HOTW=120000,WARMW=600000,STALE=25000,NODATA=20000;
+  var timer=null,lastOk=0,started=Date.now(),lastChange=0,stale=false,calls=0,day='';
+  var currentPlayers=[],currentTeams=[],previousTieOrder=new Map(),views=[],viewIndex=0,pageCapacity=0;
+  var PAGE_TURN_MS=7000;
+  var board=document.getElementById('board'),upd=document.getElementById('updated'),
+      clock=document.getElementById('clock'),pageLabel=document.getElementById('page-indicator'),
+      bar=document.getElementById('dawri-stale'),cnt=document.getElementById('dawri-calls');
+  function two(n){return n<10?'0'+n:''+n;}
+  function dk(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function loadCalls(){day=dk();try{calls=Number(localStorage.getItem('dc_'+day)||0)||0;}catch(e){calls=0;}}
+  function paintCalls(){cnt.textContent='نداءات الجسر النهاردة: '+calls;}
+  function bump(){if(day!==dk()){loadCalls();calls=0;}calls++;try{localStorage.setItem('dc_'+day,String(calls));}catch(e){}paintCalls();}
+  function hhmm(ms){var d=new Date(ms);return two(d.getHours())+':'+two(d.getMinutes());}
+  function setStale(v){
+    if(stale===v)return;stale=v;
+    if(v){
+      var m;
+      if(lastOk){m='تحديث البيانات · '+hhmm(lastOk);}
+      else{m='مفيش أرقام وصلت لسه — بنحاول كل شوية';}
+      document.getElementById('dawri-stale-main').textContent=m;
+      if(!lastOk&&board.children.length===1&&board.firstElementChild&&board.firstElementChild.className==='empty'){
+        board.innerHTML='<li class="empty">مفيش أرقام وصلت لسه</li>';
+      }
+    }
+    bar.style.display=v?'block':'none';
+  }
+  function maybeStale(){
+    if(lastOk? (Date.now()-lastOk>STALE) : (Date.now()-started>NODATA))setStale(true);
+  }
+  function tick(){var d=new Date();clock.textContent=two(d.getHours())+':'+two(d.getMinutes());}
+  function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function pageRows(){
+    var h=board.clientHeight||Math.max(1,window.innerHeight-90);
+    var style=window.getComputedStyle(board);
+    var gap=parseFloat(style.rowGap)||0;
+    var top=parseFloat(style.paddingTop)||0;
+    var target=Math.max(48,Math.min(58,window.innerHeight*.067));
+    return Math.max(1,Math.floor((h-top+gap)/(target+gap)));
+  }
+  function teamsOf(players){
+    var map=new Map();
+    (players||[]).forEach(function(p){
+      var t=String((p&&p.team)||'').trim();
+      if(!t) return;
+      var e=map.get(t);
+      if(!e){e={name:t,total:0,members:0};map.set(t,e);}
+      e.total+=Number(p.total)||0;
+      e.members+=1;
+    });
+    var list=Array.from(map.values());
+    list.sort(function(a,b){return (b.total-a.total)||String(a.name).localeCompare(String(b.name),'ar');});
+    return list;
+  }
+  function buildViews(){
+    var cap=pageRows();
+    views=[];
+    function add(kind,len){
+      if(!len) return;
+      var count=Math.max(1,Math.ceil(len/cap));
+      var base=Math.floor(len/count),extra=len%count;
+      for(var p=0;p<count;p++){
+        var start=p*base+Math.min(p,extra);
+        var size=base+(p<extra?1:0);
+        views.push({kind:kind,start:start,end:Math.min(start+size,len),page:p+1,count:count,total:len});
+      }
+    }
+    add('players',currentPlayers.length);
+    add('teams',currentTeams.length);
+    if(viewIndex>=views.length)viewIndex=0;
+  }
+  function membersLabel(n){
+    if(n===1)return 'لاعب واحد';
+    if(n===2)return 'لاعبين';
+    return n+' لاعبين';
+  }
+  function paintPage(){
+    if(!views.length){
+      board.innerHTML='<li class="empty">مفيش لاعبين لسه</li>';
+      pageLabel.textContent='0 لاعب';
+      return;
+    }
+    var view=views[viewIndex]||views[0];
+    board.setAttribute('data-kind',view.kind);
+    var list=view.kind==='teams'?currentTeams:currentPlayers;
+    var h='';
+    for(var i=view.start;i<view.end;i++){
+      var item=list[i]||{};
+      var sub=view.kind==='teams'
+        ? '<span class="team">'+esc(membersLabel(item.members||0))+'</span>'
+        : (item.team?'<span class="team">'+esc(item.team)+'</span>':'');
+      h+='<li class="'+(i===0?'top':'')+'"><span class="r">'+(i+1)+'</span><span class="n"><span class="player-name">'+esc(item.name)+'</span>'+sub+'</span><span class="p">'+(item.total==null?0:item.total)+'</span></li>';
+    }
+    board.innerHTML=h;
+    pageLabel.textContent=(view.kind==='teams'?'ترتيب الفرق · ':'')+(view.start+1)+'–'+view.end+' من '+view.total;
+  }
+  function render(players){
+    var ranked=window.DawriStableRank
+      ? window.DawriStableRank.sort(players||[],'total',previousTieOrder)
+      : (players||[]).slice().sort(function(a,b){return (Number(b.total)||0)-(Number(a.total)||0);}).map(function(player,index){return {player:player,index:index,key:String(index)};});
+    currentPlayers=ranked.map(function(row){return row.player;});
+    if(window.DawriStableRank)previousTieOrder=window.DawriStableRank.orderMap(ranked);
+    currentTeams=teamsOf(currentPlayers);
+    pageCapacity=pageRows();
+    buildViews();
+    paintPage();
+    var d=new Date();
+    upd.textContent='آخر تحديث '+two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds());
+  }
+  function rotatePage(){
+    if(document.visibilityState==='hidden'||views.length<=1)return;
+    viewIndex=(viewIndex+1)%views.length;
+    paintPage();
+  }
+  window.addEventListener('resize',function(){
+    if(!currentPlayers.length)return;
+    var next=pageRows();
+    if(next!==pageCapacity){pageCapacity=next;buildViews();paintPage();}
+  });
+  setInterval(rotatePage,PAGE_TURN_MS);
+  function poll(){
+    if(document.visibilityState==='hidden')return;
+    var x=new XMLHttpRequest();
+    x.open('GET',BRIDGE+'?key='+encodeURIComponent(KEY)+'&action=board&_t='+Date.now(),true);
+    x.timeout=12000;bump();
+    x.onload=function(){
+      try{var r=JSON.parse(x.responseText);
+        if(r&&r.ok===true&&r.players){render(r.players);lastOk=Date.now();setStale(false);return;}
+      }catch(e){}
+      maybeStale();
+    };
+    x.onerror=x.ontimeout=function(){maybeStale();};
+    x.send();
+  }
+  function delay(){var n=Date.now();if(n-lastChange<HOTW)return HOT;if(n-started<WARMW)return WARM;return IDLE;}
+  function schedule(){if(timer)clearTimeout(timer);
+    if(document.visibilityState==='hidden'){timer=null;return;}
+    timer=setTimeout(function(){poll();schedule();},delay());}
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){started=Date.now();poll();schedule();}});
+  loadCalls();paintCalls();tick();setInterval(tick,1000);
+  poll();schedule();
+})();
+</script>
+</body>
+</html>

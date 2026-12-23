@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b16">
+<meta name="application-name" content="دوري المملكة">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دوري المملكة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>دوري المملكة</title>
+<style id="dawri-hide-internal">
+footer.file-closing{display:none!important}
+</style>
+</head>
+<body>
+<script>window.__dawriQuiet=!(navigator.serviceWorker&&navigator.serviceWorker.controller);</script>
+<script src="fast-app.js?v=16"></script>
+<script src="stable-rank.js"></script>
+
+<div id="boot-screen" aria-live="polite">
+  <div class="bs-name">دوري المملكة</div>
+  <div class="bs-sub" id="boot-label">بيحمّل…</div>
+</div>
+<style>
+html,body{background:#0a1020}
+#boot-screen{position:fixed;inset:0;z-index:2147483999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;background:radial-gradient(1200px 600px at 50% -10%,#16203a 0%,#0a1020 60%);color:#ffd35c;
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;opacity:0;animation:dawri-boot-in .18s ease .4s forwards}
+#boot-screen.bs-visible{opacity:1;animation:none}
+#boot-screen.bs-hidden{display:none}
+#boot-screen .bs-name{font-size:30px;font-weight:800;letter-spacing:.5px}
+#boot-screen .bs-sub{font-size:15px;color:#9fb0cc;font-weight:600;animation:dawri-boot-pulse 1.3s ease-in-out infinite}
+@keyframes dawri-boot-in{to{opacity:1}}
+@keyframes dawri-boot-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+</style>
+<link rel="stylesheet" href="app.css?v=4" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
+<noscript><link rel="stylesheet" href="app.css?v=4"></noscript>
+<script>
+(function(){
+  var KEY='dawri:updating';
+  var el=document.getElementById('boot-screen');
+  var label=document.getElementById('boot-label');
+  var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  var reloaded=false;
+  function show(t){ if(!el)return; if(t&&label)label.textContent=t; el.classList.remove('bs-hidden'); el.classList.add('bs-visible'); }
+  function hide(){ if(!el)return; el.classList.add('bs-hidden'); }
+  function markUpdate(){ try{sessionStorage.setItem(KEY,'1');}catch(e){} show('جاري التحديث'); }
+  try{ if(sessionStorage.getItem(KEY)==='1'){ sessionStorage.removeItem(KEY); show('جاري التحديث'); } }catch(e){}
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!hadController||reloaded)return;
+      reloaded=true; markUpdate();
+      setTimeout(function(){ location.reload(); },120);
+    });
+  }
+  window.__dawriBoot={show:show,hide:hide,markUpdate:markUpdate};
+  var t=setInterval(function(){
+    var r=document.getElementById('root');
+    if(r&&r.childElementCount>0&&(window.__cssReady||window.__cssFailed)){clearInterval(t);hide();}
+  },80);
+  setTimeout(function(){clearInterval(t);hide();},30000);
+})();
+</script>
+
+<div id="root"></div>
+<script>window.configuration={host:location.origin+'/',origin:location.origin,lease:'',documents:[],hasStyles:true};window.instinctFile={initialRoute:"/",route:function(){}};</script>
+<script src="app.js?v=66"></script>
+<script src="app-menu.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
+      .then(function (reg) { try { reg.update(); } catch (e) {} })
+      .catch(function () {});
+  });
+}
+</script>
+<!-- APK-DOWNLOAD-BUTTON: next to the register CTA in the header -->
+<style id="apk-download-style">
+.lg-status{flex-wrap:wrap;row-gap:6px}
+.lg-status > .lg-cta--head{justify-content:center;text-align:center;min-width:150px}
+.apk-row-break{display:block;flex:0 0 100%;width:100%;height:0;margin:0;padding:0}
+#apk-download-btn{gap:7px}
+#apk-download-btn .apk-ico{font-size:15px;line-height:1;display:inline-block}
+@media (min-width:761px) and (max-width:1100px){
+  .lg-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px 10px}
+  .lg-head > .file-header{grid-column:2;grid-row:1;min-width:0}
+  .lg-head .lg-map-head{grid-column:3;grid-row:1;justify-self:end}
+  .lg-status{grid-column:1/-1;grid-row:2;margin-inline-start:0;width:100%;flex-wrap:wrap;gap:6px;padding-top:0}
+}
+@media (min-width:1101px){
+  .lg-status{min-width:362px}
+}
+@media (max-width:600px){
+  .lg-status > .lg-cta--head{min-width:118px}
+  #apk-download-btn{gap:5px;padding-inline:8px}
+  #apk-download-btn .apk-ico{font-size:13px}
+}
+</style>
+<script>
+(function(){
+  var BTN_ID='apk-download-btn';
+  var standaloneMode = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var androidWebView = /\bwv\b/i.test(navigator.userAgent || '');
+  if(standaloneMode || androidWebView){
+    var existingBtn=document.getElementById(BTN_ID);
+    if(existingBtn) existingBtn.remove();
+    var existingBreak=document.querySelector('.apk-row-break');
+    if(existingBreak) existingBreak.remove();
+    return;
+  }
+  function make(){
+    var a=document.createElement('a');
+    a.id=BTN_ID;
+    a.className='lg-cta lg-cta--head';
+    a.href='https://raw.githubusercontent.com/zezoalmamlka-gif/dawri-almamlka-app/01da48962083b8b4142ec58a8f7e1eb2cc1a8d07/dawri-viewers-2.apk';
+    a.setAttribute('download','');
+    a.setAttribute('aria-label','تحميل تطبيق اللاعبين');
+    a.setAttribute('title','حمّل تطبيق اللاعبين');
+    var ico=document.createElement('span');
+    ico.className='apk-ico';
+    ico.setAttribute('aria-hidden','true');
+    ico.textContent='⬇️';
+    a.appendChild(ico);
+    a.appendChild(document.createTextNode('حمّل التطبيق'));
+    return a;
+  }
+  function makeBreak(){
+    var b=document.createElement('span');
+    b.className='apk-row-break';
+    b.setAttribute('aria-hidden','true');
+    return b;
+  }
+  function place(){
+    var reg=document.querySelector('.lg-status > .lg-cta--head:not(#'+BTN_ID+')');
+    if(!reg) return false;
+    var all=document.querySelectorAll('#'+BTN_ID);
+    for(var i=1;i<all.length;i++) all[i].remove();
+    var brk=document.querySelector('.apk-row-break');
+    if(!brk) brk=makeBreak();
+    if(brk.nextElementSibling!==reg) reg.insertAdjacentElement('beforebegin',brk);
+    var btn=document.getElementById(BTN_ID);
+    if(!btn) btn=make();
+    if(btn.previousElementSibling!==reg) reg.insertAdjacentElement('afterend',btn);
+    return true;
+  }
+  var tries=0;
+  var timer=setInterval(function(){
+    if(place()||++tries>150) clearInterval(timer);
+  },100);
+  var pending=false;
+  function watch(){
+    if(!document.body) return;
+    new MutationObserver(function(){
+      if(pending) return;
+      if(document.getElementById(BTN_ID)&&document.querySelector('.apk-row-break')) return;
+      pending=true;
+      requestAnimationFrame(function(){ pending=false; place(); });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){place();watch();});
+  else { place(); watch(); }
+  window.addEventListener('load',place);
+})();
+</script>
+<script src="app-update.js?v=2"></script>
+
+<script src="auth-gate.js?v=6"></script>
+</body>
+</html>
