@@ -1,9 +1,9 @@
 /* دوري المملكة — app shell cache. Live data (Google Sheets, raw.githubusercontent) is never intercepted.
    v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول.
    v6: كاش v26 + ملفات الصفحة بقت network-first عشان تحديثات المحتوى توصل للتطبيق المركّب على طول. */
-const CACHE = 'dawri-preview-v7';
-const SHELL = ['./', './index.html', './app.css?v=5', './app.js?v=68', './app-menu.js?v=2', './stable-rank.js?v=2', './pull-refresh.js?v=2', './app-update.js?v=3', './app-version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
-const FAST = '<script src="fast-app.js?v=17"></script>';
+const CACHE = 'dawri-preview-v3';
+const SHELL = ['./', './index.html', './app.css?v=5', './app.js?v=67', './app-menu.js', './stable-rank.js', './pull-refresh.js', './app-update.js?v=2', './app-version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const FAST = '<script src="fast-app.js?v=16"></script>';
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -67,7 +67,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(new Request(req, { cache: 'no-store' }))
+      fetch(req)
         .then((res) => withFastScript(res))
         .then((out) => {
           const copy = out.clone();
@@ -83,7 +83,7 @@ self.addEventListener('fetch', (event) => {
      للتطبيق على طول، والكاش احتياطي لو النت قطع. الصور والخطوط تفضل من الكاش. */
   if (isFreshAsset(url)) {
     event.respondWith(
-      fetch(new Request(req, { cache: 'no-store' }))
+      fetch(req)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

@@ -56,31 +56,9 @@ footer.file-closing{display:none!important}
 </style>
 </head>
 <body>
-<script>
-/* إجبار التحديث: /preview/?reset=1 بيمسح الـservice workers والكاش وبعدين يعيد التحميل */
-(function () {
-  if (!/[?&]reset=1/.test(location.search)) return;
-  var next = location.pathname + '?auth=1&v=4&t=' + Date.now();
-  var done = false;
-  function go() { if (done) return; done = true; try { location.replace(next); } catch (e) { location.href = next; } }
-  setTimeout(go, 4000);
-  var jobs = [];
-  try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-    jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
-      return Promise.all(rs.map(function (r) { return r.unregister(); }));
-    }).catch(function () {}));
-  } } catch (e) {}
-  try { if (window.caches && caches.keys) {
-    jobs.push(caches.keys().then(function (ks) {
-      return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-    }).catch(function () {}));
-  } } catch (e) {}
-  Promise.all(jobs).then(function () { setTimeout(go, 300); }, function () { setTimeout(go, 300); });
-})();
-</script>
 <script>window.__dawriQuiet=!(navigator.serviceWorker&&navigator.serviceWorker.controller);</script>
 <script src="fast-app.js?v=17"></script>
-<script src="stable-rank.js?v=2"></script>
+<script src="stable-rank.js"></script>
 
 <div id="boot-screen" aria-live="polite">
   <div class="bs-name">دوري المملكة</div>
@@ -98,8 +76,8 @@ html,body{background:#0a1020}
 @keyframes dawri-boot-in{to{opacity:1}}
 @keyframes dawri-boot-pulse{0%,100%{opacity:.45}50%{opacity:1}}
 </style>
-<link rel="stylesheet" href="app.css?v=5" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
-<noscript><link rel="stylesheet" href="app.css?v=5"></noscript>
+<link rel="stylesheet" href="app.css?v=6" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
+<noscript><link rel="stylesheet" href="app.css?v=6"></noscript>
 <script>
 (function(){
   var KEY='dawri:updating';
@@ -130,8 +108,8 @@ html,body{background:#0a1020}
 <div id="root"></div>
 <script>window.configuration={host:location.origin+'/',origin:location.origin,lease:'',documents:[],hasStyles:true};window.instinctFile={initialRoute:"/",route:function(){}};</script>
 <script src="app.js?v=68"></script>
-<script src="app-menu.js?v=2"></script>
-<script src="app-prize.js?v=2"></script>
+<script src="app-menu.js?v=1"></script>
+<script src="app-prize.js?v=1"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -229,8 +207,8 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load',place);
 })();
 </script>
-<script src="app-update.js?v=3"></script>
+<script src="app-update.js?v=2"></script>
 
-<script src="auth-gate.js?v=7"></script>
+<script src="auth-gate.js?v=6"></script>
 </body>
 </html>

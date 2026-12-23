@@ -7895,9 +7895,9 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
 }
 .lg-ladder-prog-txt {
   flex: 0 0 auto;
-  color: #9fb0d2;
-  font-size: 12px;
-  font-weight: 600;
+  color: #c6d5ec;
+  font-size: 13.5px;
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -7923,7 +7923,7 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
     min-width: 36px;
   }
   .lg-ladder-prog-txt {
-    font-size: 10.5px;
+    font-size: 12.5px;
   }
 }
 /* السلم بشريط التقدم محتاج صفوف أقصر على الشاشات المتوسطة عشان الـ9 صفوف تفضل ظاهرة */
@@ -7949,7 +7949,7 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
     bottom: 5px;
   }
   .lg-ladder-prog-txt {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 

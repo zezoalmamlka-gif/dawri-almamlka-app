@@ -1,4 +1,3 @@
-/* build 20261223175047 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -12536,24 +12535,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var SLIDE_TEXT_MS = 12e3;
   var IDLE_RESUME_MS = 3e4;
   var PRIZES = [
-    { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-1.png", photo: "img/photo-1.jpg" },
-    { id: "lvl-2", name: "كاش", points: 75, icon: "img/icon-2.png", photo: "img/photo-2.jpg" },
-    { id: "lvl-3", name: "ساعة عادية", points: 208, icon: "img/icon-3.png", photo: "img/photo-3.jpg" },
-    { id: "lvl-4", name: "سماعة بلوتوث", points: 373, icon: "img/icon-4.png", photo: "img/photo-4.jpg" },
-    { id: "lvl-5", name: "ساعة سمارت تاتش", points: 402, icon: "img/icon-5.png", photo: "img/photo-5.jpg" },
-    { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-6.png", photo: "img/photo-6.jpg" },
-    { id: "lvl-7", name: "محفظة جلد", points: 1123, icon: "img/icon-7.png", photo: "img/photo-7.jpg" },
-    { id: "lvl-8", name: "جايزة مفاجأة", points: 1300, icon: "img/icon-8.png", photo: "img/photo-8.jpg" },
-    { id: "lvl-9", name: "باور بانك", points: 1523, icon: "img/icon-9.png", photo: "img/photo-9.jpg" },
-    { id: "lvl-10", name: "جايزة مفاجأة", points: 1750, icon: "img/icon-10.png", photo: "img/photo-10.jpg" },
-    { id: "lvl-11", name: "سبيكر بلوتوث", points: 1973, icon: "img/icon-11.png", photo: "img/photo-11.jpg" },
-    { id: "lvl-12", name: "كوتشي أو شنطة", points: 2473, icon: "img/icon-12.png", photo: "img/photo-12.jpg" },
-    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3700, icon: "img/icon-13.png", photo: "img/photo-13.jpg" },
-    { id: "lvl-14", name: "عجلة", points: 5e3, icon: "img/icon-14.png", photo: "img/photo-14.jpg" },
-    { id: "lvl-15", name: "موبايل", points: 7500, icon: "img/icon-15.png", photo: "img/photo-15.jpg" },
-    { id: "lvl-16", name: "إسكوتر كهرباء", points: 15e3, icon: "img/icon-16.png", photo: "img/photo-16.jpg" },
-    { id: "lvl-17", name: "موتوسيكل", points: 2e4, icon: "img/icon-17.png", photo: "img/photo-17.jpg" },
-    { id: "lvl-18", name: "عربية", points: 1e5, icon: "img/icon-18.png", photo: "img/photo-18.jpg" }
+    { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-playstation-hour.png", photo: "img/photo-playstation-hour.jpg" },
+    { id: "lvl-2", name: "كاش", points: 75, icon: "img/icon-cash.png", photo: "img/photo-cash.jpg" },
+    { id: "lvl-3", name: "ساعة عادية", points: 208, icon: "img/icon-watch.png", photo: "img/photo-watch.jpg" },
+    { id: "lvl-4", name: "سماعة بلوتوث", points: 373, icon: "img/icon-headphones.png", photo: "img/photo-headphones.jpg" },
+    { id: "lvl-5", name: "ساعة سمارت تاتش", points: 402, icon: "img/icon-smartwatch-touch.png", photo: "img/photo-smartwatch-touch.jpg" },
+    { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-cue.png", photo: "img/photo-cue.jpg" },
+    { id: "lvl-7", name: "محفظة جلد", points: 1123, icon: "img/icon-wallet.png", photo: "img/photo-wallet.jpg" },
+    { id: "lvl-8", name: "جايزة مفاجأة", points: 1300, icon: "img/icon-surprise-1.png", photo: "img/photo-surprise-1.jpg" },
+    { id: "lvl-9", name: "باور بانك", points: 1523, icon: "img/icon-powerbank.png", photo: "img/photo-powerbank.jpg" },
+    { id: "lvl-10", name: "جايزة مفاجأة", points: 1750, icon: "img/icon-surprise-2.png", photo: "img/photo-surprise-2.jpg" },
+    { id: "lvl-11", name: "سبيكر بلوتوث", points: 1973, icon: "img/icon-speaker.png", photo: "img/photo-speaker.jpg" },
+    { id: "lvl-12", name: "كوتشي أو شنطة", points: 2473, icon: "img/icon-shoes-bag.png", photo: "img/photo-shoes-bag.jpg" },
+    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3700, icon: "img/icon-tv-32.png", photo: "img/photo-tv-32.jpg" },
+    { id: "lvl-14", name: "عجلة", points: 5e3, icon: "img/icon-bicycle.png", photo: "img/photo-bicycle.jpg" },
+    { id: "lvl-15", name: "موبايل", points: 7500, icon: "img/icon-phone.png", photo: "img/photo-phone.jpg" },
+    { id: "lvl-16", name: "إسكوتر كهرباء", points: 15e3, icon: "img/icon-scooter.png", photo: "img/photo-scooter.jpg" },
+    { id: "lvl-17", name: "موتوسيكل", points: 2e4, icon: "img/icon-motorcycle.png", photo: "img/photo-motorcycle.jpg" },
+    { id: "lvl-18", name: "عربية", points: 1e5, icon: "img/icon-car.png", photo: "img/photo-car.jpg" }
   ];
   var LADDER_PER_SLIDE = 9;
   var LADDER_CHUNKS = PRIZES.reduce((all, prize) => {
@@ -13518,9 +13517,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                         " نقطة"
                       ] }) : "سجل دخولك عشان تشوف تقدمك" }),
                       mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-left", children: nextPrize ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-                        "فاضلك ",
+                        "محتاج ",
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(toNext) }),
-                        " نقطة"
+                        " كمان"
                       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "وصل لأكبر جايزة" }) }) : null
                     ] }),
                     mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-progress-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { style: { width: `${prizeProgress}%` } }) }) : null,
@@ -13676,7 +13675,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "نقطة" })
                       ] }),
                       mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-prog", "data-done": mePoints >= prize.points ? "true" : "false", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-txt", children: mePoints >= prize.points ? "وصلت ✓" : `معاك ${formatPoints(mePoints)} من ${formatPoints(prize.points)} · فاضلك ${formatPoints(Math.max(0, prize.points - mePoints))}` }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-txt", children: mePoints >= prize.points ? "وصلت ✓" : `معاك ${formatPoints(mePoints)} نقطة · محتاج ${formatPoints(Math.max(0, prize.points - mePoints))} كمان` }),
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-track", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.min(100, Math.max(0, mePoints / prize.points * 100))}%` } }) })
                       ] }) : null
                     ] }, prize.id);
