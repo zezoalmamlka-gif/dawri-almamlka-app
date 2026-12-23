@@ -12537,10 +12537,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var PRIZES = [
     { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-1.png", photo: "img/photo-1.jpg" },
     { id: "lvl-2", name: "كاش", points: 75, icon: "img/icon-2.png", photo: "img/photo-2.jpg" },
-    { id: "lvl-3", name: "سماعة بلوتوث", points: 208, icon: "img/icon-3.png", photo: "img/photo-3.jpg" },
-    { id: "lvl-4", name: "ساعة عادية", points: 373, icon: "img/icon-4.png", photo: "img/photo-4.jpg" },
-    { id: "lvl-5", name: "عطر", points: 573, icon: "img/icon-5.png", photo: "img/photo-5.jpg" },
-    { id: "lvl-6", name: "ساعة سمارت", points: 823, icon: "img/icon-6.png", photo: "img/photo-6.jpg" },
+    { id: "lvl-3", name: "ساعة عادية", points: 208, icon: "img/icon-3.png", photo: "img/photo-3.jpg" },
+    { id: "lvl-4", name: "سماعة بلوتوث", points: 373, icon: "img/icon-4.png", photo: "img/photo-4.jpg" },
+    { id: "lvl-5", name: "ساعة سمارت تاتش", points: 402, icon: "img/icon-5.png", photo: "img/photo-5.jpg" },
+    { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 1e3, icon: "img/icon-6.png", photo: "img/photo-6.jpg" },
     { id: "lvl-7", name: "محفظة جلد", points: 1123, icon: "img/icon-7.png", photo: "img/photo-7.jpg" },
     { id: "lvl-8", name: "جايزة مفاجأة", points: 1300, icon: "img/icon-8.png", photo: "img/photo-8.jpg" },
     { id: "lvl-9", name: "باور بانك", points: 1523, icon: "img/icon-9.png", photo: "img/photo-9.jpg" },
@@ -13296,6 +13296,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const isUnavailable = board.mode === "unavailable";
     const leader = ranking[0]?.name ?? null;
     const topPoints = ranking[0]?.points ?? 0;
+    const meName = (() => {
+      try {
+        const raw = localStorage.getItem("dawri:account:v1");
+        const saved = raw ? JSON.parse(raw) : null;
+        return saved && saved.name ? String(saved.name) : "";
+      } catch (e) {
+        return "";
+      }
+    })();
+    const mePlayer = (0, import_react30.useMemo)(() => {
+      const norm = (value) => String(value || "").replace(/[\u0640\u064B-\u0652]/g, "").replace(/\s+/g, " ").trim();
+      const target = norm(meName);
+      if (!target) return null;
+      const hits = board.players.filter((player) => norm(player.name) === target);
+      return hits.length === 1 ? hits[0] : null;
+    }, [meName, board.players]);
+    const mePoints = mePlayer ? Math.max(0, Number(mePlayer.points) || 0) : null;
+    const progressPoints = mePoints != null ? mePoints : topPoints;
     const podium = (0, import_react30.useMemo)(() => {
       const spots = [1, 0, 2];
       const cards = [];
@@ -13346,11 +13364,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const weeklyRestSize = weeklyRest.length <= 9 ? 30 : weeklyRest.length <= 11 ? 26 : 23;
     const restSize = rest.length <= 9 ? 30 : rest.length <= 11 ? 26 : 23;
     const nextPrize = (0, import_react30.useMemo)(() => {
-      const ahead = PRIZES.filter((prize) => prize.points > topPoints).sort((a, b) => a.points - b.points);
+      const ahead = PRIZES.filter((prize) => prize.points > progressPoints).sort((a, b) => a.points - b.points);
       return ahead[0] ?? null;
-    }, [topPoints]);
-    const toNext = nextPrize ? Math.max(0, nextPrize.points - topPoints) : 0;
-    const prizeProgress = nextPrize ? Math.min(100, Math.max(2, topPoints / nextPrize.points * 100)) : 100;
+    }, [progressPoints]);
+    const toNext = nextPrize ? Math.max(0, nextPrize.points - progressPoints) : 0;
+    const prizeProgress = nextPrize ? Math.min(100, Math.max(2, progressPoints / nextPrize.points * 100)) : 100;
     const leftMs = Math.max(0, LEAGUE_END_MS - clock);
     const daysLeft = Math.floor(leftMs / 864e5);
     const hoursLeft = Math.floor(leftMs % 864e5 / 36e5);
@@ -13489,22 +13507,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       player.name
                     );
                   }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress", "data-me": mePoints != null ? "true" : "false", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress-row", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-progress-who", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-who", children: mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
                         "معاك ",
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(topPoints) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(progressPoints) }),
                         " من ",
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(nextPrize ? nextPrize.points : topPoints) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(nextPrize ? nextPrize.points : progressPoints) }),
                         " نقطة"
-                      ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-left", children: nextPrize ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+                      ] }) : "سجل دخولك عشان تشوف تقدمك" }),
+                      mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-left", children: nextPrize ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
                         "فاضلك ",
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(toNext) }),
                         " نقطة"
-                      ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "وصل لأكبر جايزة" }) })
+                      ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "وصل لأكبر جايزة" }) }) : null
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-progress-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { style: { width: `${prizeProgress}%` } }) }),
+                    mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-progress-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { style: { width: `${prizeProgress}%` } }) }) : null,
                     /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress-prize", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
                         "الجايزة الجاية: ",
@@ -13655,7 +13673,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-pts", children: [
                         formatPoints(prize.points),
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "نقطة" })
-                      ] })
+                      ] }),
+                      mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-prog", "data-done": mePoints >= prize.points ? "true" : "false", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-txt", children: mePoints >= prize.points ? "وصلت ✓" : `معاك ${formatPoints(mePoints)} من ${formatPoints(prize.points)} · فاضلك ${formatPoints(Math.max(0, prize.points - mePoints))}` }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-track", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.min(100, Math.max(0, mePoints / prize.points * 100))}%` } }) })
+                      ] }) : null
                     ] }, prize.id);
                   }) })
                 ] }) }, `ladder-${chunkIndex}`)),
