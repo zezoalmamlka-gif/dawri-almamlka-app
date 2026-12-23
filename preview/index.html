@@ -14,43 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>دوري المملكة</title>
-<script>
-/* تحديث تلقائي: بيقارن build id من version.json باللي متخزن، ولو اتغير بيمسح الكاش والـSW ويعيد التحميل مرة واحدة */
-(function () {
-  var KEY = 'dawri:build', GUARD = 'dawri:buildguard';
-  function read(st, k) { try { return st.getItem(k); } catch (e) { return null; } }
-  function write(st, k, v) { try { st.setItem(k, v); } catch (e) {} }
-  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
-    var id = String((v && v.build) || '');
-    if (!id) return;
-    var have = read(localStorage, KEY);
-    if (have === id) return;
-    if (read(sessionStorage, GUARD) === id) { write(localStorage, KEY, id); return; }
-    write(sessionStorage, GUARD, id);
-    var jobs = [];
-    try {
-      if (window.caches && caches.keys) {
-        jobs.push(caches.keys().then(function (ks) {
-          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-        }).catch(function () {}));
-      }
-    } catch (e) {}
-    try {
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-        jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
-          return Promise.all(rs.map(function (r) { return r.unregister(); }));
-        }).catch(function () {}));
-      }
-    } catch (e) {}
-    Promise.all(jobs).then(function () {
-      write(localStorage, KEY, id);
-      var q = location.search.replace(/([?&])b=\d+&?/, '$1').replace(/[?&]$/, '');
-      var u = location.pathname + (q || '') + (q ? '&' : '?') + 'b=' + Date.now() + location.hash;
-      try { location.replace(u); } catch (e) { location.reload(); }
-    });
-  }).catch(function () {});
-})();
-</script>
 <style id="dawri-hide-internal">
 footer.file-closing{display:none!important}
 </style>
@@ -76,8 +39,8 @@ html,body{background:#0a1020}
 @keyframes dawri-boot-in{to{opacity:1}}
 @keyframes dawri-boot-pulse{0%,100%{opacity:.45}50%{opacity:1}}
 </style>
-<link rel="stylesheet" href="app.css?v=6" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
-<noscript><link rel="stylesheet" href="app.css?v=6"></noscript>
+<link rel="stylesheet" href="app.css?v=14" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
+<noscript><link rel="stylesheet" href="app.css?v=14"></noscript>
 <script>
 (function(){
   var KEY='dawri:updating';
@@ -107,7 +70,7 @@ html,body{background:#0a1020}
 
 <div id="root"></div>
 <script>window.configuration={host:location.origin+'/',origin:location.origin,lease:'',documents:[],hasStyles:true};window.instinctFile={initialRoute:"/",route:function(){}};</script>
-<script src="app.js?v=68"></script>
+<script src="app.js?v=88"></script>
 <script src="app-menu.js?v=1"></script>
 <script src="app-prize.js?v=1"></script>
 <script>
@@ -209,6 +172,6 @@ if ('serviceWorker' in navigator) {
 </script>
 <script src="app-update.js?v=2"></script>
 
-<script src="auth-gate.js?v=7"></script>
+<script src="auth-gate.js?v=9"></script>
 </body>
 </html>

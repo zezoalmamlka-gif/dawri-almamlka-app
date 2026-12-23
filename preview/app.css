@@ -7909,6 +7909,34 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
   color: var(--lg-gold);
   font-weight: 800;
 }
+.lg-ladder-prog[data-taken="true"] .lg-ladder-prog-txt {
+  color: rgba(198, 213, 236, 0.66);
+  font-weight: 700;
+}
+.lg-ladder-prog[data-skip="true"] .lg-ladder-prog-txt {
+  color: rgba(198, 213, 236, 0.6);
+  font-weight: 700;
+}
+.lg-skip-btn {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: #dbe6f7;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-skip-btn[data-on="true"] {
+  border-color: rgba(255, 211, 92, 0.55);
+  color: var(--lg-gold);
+  background: rgba(255, 211, 92, 0.1);
+}
 @media (max-width: 1000px) {
   .lg-ladder-row {
     padding: 4px 12px 18px;
@@ -8016,4 +8044,197 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
   .lg-ladder-prog-txt {
     font-size: 9.5px;
   }
+}
+
+/* v68 — كل قسم صفحة واحدة: المحتوى بيتنزل لتحت بدل ما يتقسم على سلايدات */
+.lg-ladder,
+.lg-rules,
+.lg-list,
+.lg-join-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  justify-content: flex-start;
+  scrollbar-width: thin;
+  scroll-padding-block: 6px;
+}
+.lg-ladder-row {
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 8px 20px 22px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 86px;
+}
+.lg-ladder-thumb {
+  width: 58px;
+  height: 58px;
+}
+.lg-ladder-thumb img.lg-ladder-photo {
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px rgba(255, 211, 92, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35);
+  background: #101a30;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-row {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 7px 12px 20px;
+  }
+  .lg-ladder-thumb {
+    width: 52px;
+    height: 52px;
+  }
+  .lg-rules {
+    gap: 12px;
+  }
+}
+/* زر التسجيل + شيب الحساب جوه بلوك الثلاث شروط */
+.lg-rules-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 10px 4px 2px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(124, 160, 255, 0.14);
+}
+.lg-rules-cta .lg-cta {
+  flex: 0 0 auto;
+}
+.lg-rules-cta .dg-chip {
+  margin: 0;
+}
+.lg-rules-cta {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.lg-rules-cta .dg-chip {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+.lg-ladder-thumb img.lg-ladder-photo {
+  width: 100%;
+  height: 100%;
+}
+/* مجموع اللاعب الكلي فوق سلم الجوايز */
+.lg-ladder-total {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 4px 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 211, 92, 0.35);
+  background: linear-gradient(180deg, rgba(255, 211, 92, 0.14), rgba(255, 211, 92, 0.05));
+  color: #ffe6a6;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.lg-ladder-total b {
+  color: #ffd35c;
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-total { font-size: 15px; padding: 9px 12px; }
+  .lg-ladder-total b { font-size: 23px; }
+}
+/* الرصيد + المجموع الكلي */
+.lg-ladder-total {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.lg-ladder-total-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.lg-ladder-total-lbl {
+  color: #b9c8e2;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.lg-ladder-total b {
+  color: #ffd35c;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.lg-ladder-total small {
+  color: #9fb0d2;
+  font-size: 11px;
+  font-weight: 600;
+}
+.lg-ladder-total-sep {
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 211, 92, 0.28);
+}
+@media (max-width: 1000px) {
+  .lg-ladder-total b { font-size: 23px; }
+  .lg-ladder-total-lbl { font-size: 12px; }
+}
+.lg-ladder-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  grid-template-columns: none;
+}
+.lg-ladder-total-lbl {
+  color: #c8d5ea;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.lg-ladder-total-val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.lg-ladder-total-val b {
+  color: #ffd35c;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.lg-ladder-total-val small {
+  color: #9fb0d2;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lg-ladder-prog-txt b {
+  color: #ffd35c;
+  font-weight: 800;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-total-val b { font-size: 27px; }
+}
+/* اسم الجايزة ينزل سطرين بدل ما يتقص */
+.lg-ladder-name {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: clip;
+  line-height: 1.18;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-name { font-size: 19px; }
 }

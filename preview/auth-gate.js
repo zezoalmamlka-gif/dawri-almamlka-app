@@ -108,10 +108,11 @@
       + '.dg-note h4{margin:0 0 6px;font-size:13px;color:#ffd35c}'
       + '.dg-note p{margin:0 0 10px;font-size:12.5px;color:#9fb0cc;line-height:1.7}'
       + '.dg-skip{width:100%;border:0;background:transparent;color:#9fb0cc;font:700 13px/1.5 inherit;padding:10px;cursor:pointer;text-decoration:underline}'
-      + '.dg-chipbar{display:flex;justify-content:flex-start;align-items:center;padding:8px 14px 0;position:relative;z-index:5}'
-      + '.dg-chip{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(12,18,32,.97);border:1px solid rgba(255,211,92,.45);'
-      + 'border-radius:12px;padding:7px 12px;color:#eaf1ff;font:800 12.5px/1.4 inherit;direction:rtl;cursor:pointer;'
-      + 'box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:60vw}'
+      + '.dg-chipbar{display:flex;justify-content:flex-start;align-items:center;padding:6px 12px 0;position:relative;z-index:5}'
+      + '.dg-chip{position:relative;display:inline-flex;align-items:center;gap:5px;background:rgba(12,18,32,.92);border:1px solid rgba(255,211,92,.42);'
+      + 'border-radius:99px;padding:5px 10px 5px 9px;color:#eaf1ff;font:800 12px/1.35 inherit;direction:rtl;cursor:pointer;'
+      + 'box-shadow:0 4px 14px rgba(0,0,0,.4);max-width:52vw}'
+      + '.dg-chip-ic{width:15px;height:15px;flex:0 0 auto;color:#ffd35c;display:block}'
       + '.dg-chip b{color:#ffd35c;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}'
       + '.dg-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px solid #1d2740}'
       + '.dg-row span{color:#9fb0cc}.dg-row b{font-weight:800}'
@@ -343,8 +344,15 @@
   /* ---------- شريط الحساب ---------- */
   function placeChip() {
     if (!chipEl) return;
-    var head = document.querySelector('.lg-head');
+    var dock = document.querySelector('.lg-slide[data-slide="rules"] .lg-rules-cta');
+    if (!dock) dock = document.querySelector('.lg-rules-cta');
     var bar = document.getElementById('dg-chipbar');
+    if (dock) {
+      if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+      if (chipEl.parentNode !== dock) dock.appendChild(chipEl);
+      return;
+    }
+    var head = document.querySelector('.lg-head');
     if (!bar) { bar = el('div', 'dg-chipbar'); bar.id = 'dg-chipbar'; }
     if (head && head.parentNode) {
       if (bar.parentNode !== head.parentNode || bar.previousElementSibling !== head) {
@@ -362,6 +370,8 @@
       root.__dgChipWatch = true;
       var obs = new MutationObserver(function () {
         if (!chipEl || !session) return;
+        var dock = document.querySelector('.lg-rules-cta');
+        if (dock) { if (chipEl.parentNode !== dock) placeChip(); return; }
         var bar = document.getElementById('dg-chipbar');
         var head = document.querySelector('.lg-head');
         if (!bar || bar.previousElementSibling !== head || chipEl.parentNode !== bar) placeChip();
@@ -375,7 +385,7 @@
     if (chipEl && document.body.contains(chipEl)) return;
     injectCss();
     chipEl = el('div', 'dg-chip');
-    chipEl.innerHTML = '<span aria-hidden="true">👤</span><b>' + esc((session.name || '').split(' ')[0]) + '</b>';
+    chipEl.innerHTML = '<svg class="dg-chip-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.6 20.4c0-3.7 3.3-6 7.4-6s7.4 2.3 7.4 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><b>' + esc((session.name || '').split(' ')[0]) + '</b>';
     chipEl.addEventListener('click', openSheet);
     placeChip();
     watchChip();

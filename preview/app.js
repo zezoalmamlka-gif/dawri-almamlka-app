@@ -12493,7 +12493,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var RETRY_MAX_MS = 6e4;
   var TXN_EVERY_MS = 3e4;
   var ATTEMPT_TIMEOUT_MS = 12e3;
-  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 61";
+  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 68";
   var CORS_PROXIES = [
     { id: "jina", wrap: (u) => `https://r.jina.ai/${u}` }
   ];
@@ -12536,25 +12536,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var IDLE_RESUME_MS = 3e4;
   var PRIZES = [
     { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-playstation-hour.png", photo: "img/photo-playstation-hour.jpg" },
-    { id: "lvl-2", name: "كاش", points: 75, icon: "img/icon-cash.png", photo: "img/photo-cash.jpg" },
-    { id: "lvl-3", name: "ساعة عادية", points: 208, icon: "img/icon-watch.png", photo: "img/photo-watch.jpg" },
-    { id: "lvl-4", name: "سماعة بلوتوث", points: 373, icon: "img/icon-headphones.png", photo: "img/photo-headphones.jpg" },
-    { id: "lvl-5", name: "ساعة سمارت تاتش", points: 402, icon: "img/icon-smartwatch-touch.png", photo: "img/photo-smartwatch-touch.jpg" },
+    { id: "lvl-2", name: "100 جنيه مصري", points: 75, icon: "img/icon-cash.png", photo: "img/photo-cash.jpg" },
+    { id: "lvl-5", name: "ساعة تاتش", points: 365, icon: "img/icon-smartwatch-touch.png", photo: "img/photo-smartwatch-touch.jpg" },
+    { id: "lvl-4", name: "سماعة بلوتوث", points: 500, icon: "img/icon-headphones.png", photo: "img/photo-headphones.jpg" },
     { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-cue.png", photo: "img/photo-cue.jpg" },
-    { id: "lvl-7", name: "محفظة جلد", points: 1123, icon: "img/icon-wallet.png", photo: "img/photo-wallet.jpg" },
-    { id: "lvl-8", name: "جايزة مفاجأة", points: 1300, icon: "img/icon-surprise-1.png", photo: "img/photo-surprise-1.jpg" },
-    { id: "lvl-9", name: "باور بانك", points: 1523, icon: "img/icon-powerbank.png", photo: "img/photo-powerbank.jpg" },
-    { id: "lvl-10", name: "جايزة مفاجأة", points: 1750, icon: "img/icon-surprise-2.png", photo: "img/photo-surprise-2.jpg" },
-    { id: "lvl-11", name: "سبيكر بلوتوث", points: 1973, icon: "img/icon-speaker.png", photo: "img/photo-speaker.jpg" },
-    { id: "lvl-12", name: "كوتشي أو شنطة", points: 2473, icon: "img/icon-shoes-bag.png", photo: "img/photo-shoes-bag.jpg" },
-    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3700, icon: "img/icon-tv-32.png", photo: "img/photo-tv-32.jpg" },
-    { id: "lvl-14", name: "عجلة", points: 5e3, icon: "img/icon-bicycle.png", photo: "img/photo-bicycle.jpg" },
-    { id: "lvl-15", name: "موبايل", points: 7500, icon: "img/icon-phone.png", photo: "img/photo-phone.jpg" },
-    { id: "lvl-16", name: "إسكوتر كهرباء", points: 15e3, icon: "img/icon-scooter.png", photo: "img/photo-scooter.jpg" },
-    { id: "lvl-17", name: "موتوسيكل", points: 2e4, icon: "img/icon-motorcycle.png", photo: "img/photo-motorcycle.jpg" },
-    { id: "lvl-18", name: "عربية", points: 1e5, icon: "img/icon-car.png", photo: "img/photo-car.jpg" }
+    { id: "lvl-7", name: "كوتشي", points: 700, icon: "img/icon-sneaker-premium.png", photo: "img/photo-sneaker-premium.jpg" },
+    { id: "lvl-9", name: "باور بانك", points: 800, icon: "img/icon-powerbank.png", photo: "img/photo-powerbank.jpg" },
+    { id: "lvl-11", name: "طقم صوت بلوتوث", points: 1000, icon: "img/icon-speaker.png", photo: "img/photo-speaker.jpg" },
+    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3500, icon: "img/icon-tv-32.png", photo: "img/photo-tv-32.jpg" },
+    { id: "lvl-14", name: "عجلة", points: 4500, icon: "img/icon-bicycle.png", photo: "img/photo-bicycle.jpg" },
+    { id: "lvl-15", name: "موبايل", points: 5000, icon: "img/icon-phone.png", photo: "img/photo-phone.jpg" },
+    { id: "lvl-16", name: "إسكوتر كهرباء", points: 10000, icon: "img/icon-scooter.png", photo: "img/photo-scooter.jpg" },
+    { id: "lvl-17", name: "موتوسيكل", points: 20000, icon: "img/icon-motorcycle.png", photo: "img/photo-motorcycle.jpg" },
+    { id: "lvl-18", name: "عربية", points: 100000, icon: "img/icon-car.png", photo: "img/photo-car.jpg" }
   ];
-  var LADDER_PER_SLIDE = 9;
+  var LADDER_PER_SLIDE = 18;
   var LADDER_CHUNKS = PRIZES.reduce((all, prize) => {
     const last = all[all.length - 1];
     if (last && last.length < LADDER_PER_SLIDE) last.push(prize);
@@ -12599,7 +12595,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       text: "\u0627\u0644\u0644\u0627\u0639\u0628 \u064A\u0633\u062C\u0644 \u0627\u0633\u0645\u0647 \u0648\u0631\u0642\u0645\u0647 \u0642\u0628\u0644 \u0623\u0648\u0644 \u0645\u0627\u062A\u0634\u060C \u0648\u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062A\u062A\u062D\u0633\u0628 \u0645\u0646 \u064A\u0648\u0645 \u062A\u0633\u062C\u064A\u0644\u0647."
     }
   ];
-  var RULES_PER_SLIDE = 3;
+  var RULES_PER_SLIDE = RULES.length;
   var RULE_CHUNKS = RULES.reduce((all, rule) => {
     const last = all[all.length - 1];
     if (last && last.length < RULES_PER_SLIDE) last.push(rule);
@@ -12652,7 +12648,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       text: "2 \u0646\u0642\u0637"
     }
   ];
-  var POINTS_PER_SLIDE = 4;
+  var POINTS_PER_SLIDE = POINTS.length;
   var POINT_CHUNKS = POINTS.reduce((all, item) => {
     const last = all[all.length - 1];
     if (last && last.length < POINTS_PER_SLIDE) last.push(item);
@@ -12788,6 +12784,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     let nameColumn = -1;
     let pointsColumn = -1;
     let teamColumn = -1;
+    let spentColumn = -1;
+    let takenColumn = -1;
     let headerRow = -1;
     for (let index = 0; index < Math.min(table.length, 10); index += 1) {
       const cells = table[index].map((cell) => cell.trim());
@@ -12800,6 +12798,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         nameColumn = name;
         pointsColumn = chosenPoints;
         teamColumn = cells.findIndex((cell) => /فريق|team/i.test(cell));
+        takenColumn = cells.findIndex((cell) => /جوايز\s*مستلمة|جوايز\s*مسلمة|taken|prizes\s*taken/i.test(cell));
+        spentColumn = cells.findIndex((cell, cellIndex) => cellIndex !== takenColumn && /مخصوم|مستلم|spent|deduct/i.test(cell));
         break;
       }
     }
@@ -12810,7 +12810,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const points = toNumber(table[index][pointsColumn] ?? "");
       if (name === "" || Number.isNaN(points)) continue;
       const team = teamColumn >= 0 ? (table[index][teamColumn] ?? "").trim() : "";
-      players.push(team ? { name, points, team } : { name, points });
+      const spentRaw = spentColumn >= 0 ? toNumber(table[index][spentColumn] ?? "") : 0;
+      const spent = Number.isNaN(spentRaw) ? 0 : Math.max(0, spentRaw);
+      const takenRaw = takenColumn >= 0 ? String(table[index][takenColumn] ?? "").trim() : "";
+      const taken = takenRaw ? takenRaw.split(/[،,|]/).map((part) => part.trim()).filter(Boolean) : [];
+      const player = team ? { name, points, team } : { name, points };
+      if (spent > 0) player.spent = spent;
+      if (taken.length) player.taken = taken;
+      players.push(player);
     }
     return players;
   }
@@ -13313,7 +13320,64 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return hits.length === 1 ? hits[0] : null;
     }, [meName, board.players]);
     const mePoints = mePlayer ? Math.max(0, Number(mePlayer.points) || 0) : null;
-    const progressPoints = mePoints != null ? mePoints : topPoints;
+    const meSpent = mePlayer ? Math.max(0, Number(mePlayer.spent || mePlayer.spentPoints || 0) || 0) : 0;
+    const meTaken = mePlayer ? Math.max(0, Number(mePlayer.takenPoints || mePlayer.lastPrizePoints || 0) || 0) : 0;
+    const meTotalPoints = mePoints;
+    const meSpentTotal = mePoints != null ? Math.min(mePoints, meSpent || meTaken || 0) : 0;
+    const meBalance = mePoints != null ? Math.max(0, mePoints - meSpentTotal) : null;
+    const meTakenIds = (0, import_react30.useMemo)(() => {
+      const set = /* @__PURE__ */ new Set();
+      if (mePoints == null) return set;
+      const listed = mePlayer && Array.isArray(mePlayer.taken) ? mePlayer.taken : [];
+      if (listed.length) {
+        listed.forEach((key) => {
+          const raw = String(key || "").trim();
+          if (!raw) return;
+          const hit = PRIZES.find((prize) => prize.name === raw || prize.id === raw || String(prize.points) === raw);
+          if (hit) set.add(hit.id);
+        });
+        return set;
+      }
+      let budget = meSpentTotal;
+      PRIZES.forEach((prize) => {
+        if (budget >= prize.points) {
+          set.add(prize.id);
+          budget -= prize.points;
+        }
+      });
+      return set;
+    }, [mePlayer, mePoints, meSpentTotal]);
+    const [skippedIds, setSkippedIds] = (0, import_react30.useState)(() => {
+      const set = /* @__PURE__ */ new Set();
+      try {
+        const raw = localStorage.getItem("dawri:skipped:v1");
+        const saved = raw ? JSON.parse(raw) : null;
+        const key = String(meName || "").trim();
+        const list = saved && key && Array.isArray(saved[key]) ? saved[key] : [];
+        list.forEach((id2) => { if (id2) set.add(String(id2)); });
+      } catch (e) {
+      }
+      return set;
+    });
+    const toggleSkip = (prizeId) => {
+      setSkippedIds((previous) => {
+        const next = new Set(previous);
+        if (next.has(prizeId)) next.delete(prizeId);
+        else next.add(prizeId);
+        try {
+          const key = String(meName || "").trim();
+          if (key) {
+            const raw = localStorage.getItem("dawri:skipped:v1");
+            const saved = raw ? JSON.parse(raw) || {} : {};
+            saved[key] = Array.from(next);
+            localStorage.setItem("dawri:skipped:v1", JSON.stringify(saved));
+          }
+        } catch (e) {
+        }
+        return next;
+      });
+    };
+    const progressPoints = mePoints != null ? meBalance : topPoints;
     const podium = (0, import_react30.useMemo)(() => {
       const spots = [1, 0, 2];
       const cards = [];
@@ -13364,9 +13428,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const weeklyRestSize = weeklyRest.length <= 9 ? 30 : weeklyRest.length <= 11 ? 26 : 23;
     const restSize = rest.length <= 9 ? 30 : rest.length <= 11 ? 26 : 23;
     const nextPrize = (0, import_react30.useMemo)(() => {
-      const ahead = PRIZES.filter((prize) => prize.points > progressPoints).sort((a, b) => a.points - b.points);
+      const ahead = PRIZES.filter((prize) => prize.points > progressPoints && !skippedIds.has(prize.id)).sort((a, b) => a.points - b.points);
       return ahead[0] ?? null;
-    }, [progressPoints]);
+    }, [progressPoints, skippedIds]);
     const toNext = nextPrize ? Math.max(0, nextPrize.points - progressPoints) : 0;
     const prizeProgress = nextPrize ? Math.min(100, Math.max(2, progressPoints / nextPrize.points * 100)) : 100;
     const leftMs = Math.max(0, LEAGUE_END_MS - clock);
@@ -13426,10 +13490,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               " \u0633\u0627\u0639\u0629"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "lg-cta lg-cta--head", href: SIGNUP_URL, target: "_blank", rel: "noopener noreferrer", children: [
-            "\u0633\u062C\u0644 \u0627\u0644\u0622\u0646",
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
-          ] })
+          null
         ] }),
       ] }),
       beforeStart ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-startband", role: "status", children: [
@@ -13660,13 +13721,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 ...LADDER_CHUNKS.map((chunk, chunkIndex) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "ladder", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel-head", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: "سلم الجوايز" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: `${chunkIndex + 1} من ${LADDER_CHUNKS.length}` })
+                    /* @__PURE__ */ LADDER_CHUNKS.length > 1 && (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: `${chunkIndex + 1} من ${LADDER_CHUNKS.length}` })
                   ] }),
+                  mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-ladder-total", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-total-lbl", children: "مجموعك من أول الموسم" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-total-val", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(meTotalPoints) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "نقطة" })
+                    ] })
+                  ] }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-ladder", "data-n": chunk.length, children: chunk.map((prize) => {
                     const level = PRIZES.indexOf(prize) + 1;
+                    const nextTargetPoints = meBalance == null ? null : (PRIZES.filter((p) => p.points > meBalance && !skippedIds.has(p.id)).sort((a, b) => a.points - b.points)[0] || {}).points || null;
+                    const isTaken = meBalance != null && meTakenIds.has(prize.id);
+                    const isReached = meBalance != null && meBalance >= prize.points;
+                    const isSkipped = meBalance != null && skippedIds.has(prize.id);
+                    const topReachedPoints = meBalance == null ? null : (PRIZES.filter((p) => p.points <= meBalance && !meTakenIds.has(p.id) && !skippedIds.has(p.id)).sort((a, b) => b.points - a.points)[0] || {}).points || null;
+                    const showSkip = meBalance != null && (isSkipped || isReached && !isTaken && prize.points === topReachedPoints);
                     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-ladder-row", "data-top": prize.points >= 7500 ? "true" : "false", role: "button", tabIndex: 0, "aria-label": prize.name, onClick: () => { if (window.__dawriOpenPrize) window.__dawriOpenPrize(prize); }, onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (window.__dawriOpenPrize) window.__dawriOpenPrize(prize); } }, children: [
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-thumb", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { src: prize.icon, alt: "", loading: "lazy", decoding: "async" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "lg-ladder-photo", src: prize.photo.replace("photo-", "thumb-"), alt: "", loading: "lazy", decoding: "async", width: 58, height: 58 }),
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "lg-ladder-badge", children: level })
                       ] }),
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-name", children: prize.name }),
@@ -13674,9 +13748,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                         formatPoints(prize.points),
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "نقطة" })
                       ] }),
-                      mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-prog", "data-done": mePoints >= prize.points ? "true" : "false", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-txt", children: mePoints >= prize.points ? "وصلت ✓" : `معاك ${formatPoints(mePoints)} نقطة · محتاج ${formatPoints(Math.max(0, prize.points - mePoints))} كمان` }),
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-track", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.min(100, Math.max(0, mePoints / prize.points * 100))}%` } }) })
+                      meBalance != null && (isTaken || isSkipped || isReached || prize.points === nextTargetPoints) ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-prog", "data-done": isReached && !isTaken && !isSkipped ? "true" : "false", "data-taken": isTaken ? "true" : "false", "data-skip": isSkipped ? "true" : "false", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-txt", children: isTaken ? "اتلمت ✓" : isSkipped ? "مش عايزها — كمّل" : isReached ? "وصلت ✓" : `فاضلك ${formatPoints(Math.max(0, prize.points - meBalance))} نقطة` }),
+                        showSkip ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "lg-skip-btn", "data-on": isSkipped ? "true" : "false", onClick: (event) => { event.stopPropagation(); toggleSkip(prize.id); }, onKeyDown: (event) => { event.stopPropagation(); }, children: isSkipped ? "رجّعها" : "مش عايزها" }) : null,
+                        isReached || isTaken || isSkipped ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-track", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.min(100, Math.max(0, meBalance / prize.points * 100))}%` } }) })
                       ] }) : null
                     ] }, prize.id);
                   }) })
@@ -13712,7 +13787,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       ] })
                     ] }, rule.title);
                   }) })
-                ] }) }, `rules-${chunkIndex}`)),
+                , /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-rules-cta", children: [ /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "lg-cta", href: SIGNUP_URL, target: "_blank", rel: "noopener noreferrer", children: [ "\u0633\u062C\u0644 \u0627\u0644\u0622\u0646", /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", children: "\u2197" }) ] }) ] })] }) }, `rules-${chunkIndex}`)),
                 /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "join", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-panel-head", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: "\u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0648\u0627\u0644\u0645\u0634\u0627\u0631\u064A\u0628" }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-join-body", children: [

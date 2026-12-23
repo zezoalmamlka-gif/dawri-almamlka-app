@@ -45,10 +45,13 @@
   function q(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
 
   function buildCsv(players) {
-    var out = ['"المركز","اسم اللاعب","النقاط","الفريق"'];
+    var out = ['"المركز","اسم اللاعب","النقاط","الفريق","مخصوم","جوايز مستلمة"'];
     for (var i = 0; i < players.length; i++) {
       var p = players[i] || {};
-      out.push([q(i + 1), q(p.name), q(p.total), q(p.team)].join(','));
+      var spent = Number(p.spent || p.spentPoints || 0) || 0;
+      var taken = p.taken || p.takenPrizes || '';
+      if (Object.prototype.toString.call(taken) === '[object Array]') taken = taken.join('، ');
+      out.push([q(i + 1), q(p.name), q(p.total), q(p.team), q(spent > 0 ? spent : ''), q(taken)].join(','));
     }
     return out.join('\n') + '\n';
   }
