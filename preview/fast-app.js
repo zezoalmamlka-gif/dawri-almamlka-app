@@ -130,42 +130,50 @@
     }
   }
 
+  /* ---------- قراءة من ملف ثابت أولاً، والجسر بديل ---------- */
+  var STATIC_URL = 'board.json';
+  var STATIC_MAX_AGE_MS = 180000;   /* أقدم من ٣ دقايق = نرجع للجسر */
+
+  function applyBoard(res) {
+    if (!res || res.ok !== true || !res.players) return false;
+    var gen = Number(res.generatedAt || res.serverTime || 0);
+    if (gen && (Date.now() - gen) > STATIC_MAX_AGE_MS) return false;
+    csv = buildCsv(res.players);
+    csvAt = Date.now();
+    saveCache();
+    stats.ok++;
+    stats.lastOkAt = csvAt;
+    setStale(false);
+    return true;
+  }
+
+  function getJson(url, timeout, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = timeout;
+    xhr.onload = function () {
+      try { cb(JSON.parse(xhr.responseText)); } catch (e) { cb(null); }
+    };
+    xhr.onerror = xhr.ontimeout = function () { cb(null); };
+    try { xhr.send(); } catch (e) { cb(null); }
+  }
+
   function poll() {
     if (paused || pollInFlight) return;
     pollInFlight = true;
     lastPollAt = Date.now();
-    var url = BRIDGE + '?key=' + encodeURIComponent(VIEW_KEY)
-      + '&action=board&_t=' + Date.now();
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', url, true);
-    xhr.timeout = 12000;
     stats.calls++;
-    xhr.onload = function () {
-      var ok = false;
-      try {
-        var res = JSON.parse(xhr.responseText);
-        if (res && res.ok === true && res.players) {
-          csv = buildCsv(res.players);
-          csvAt = Date.now();
-          saveCache();
-          stats.ok++;
-          stats.lastOkAt = csvAt;
-          setStale(false);
-          ok = true;
-        } else {
-          stats.fail++;
-          stats.lastErr = 'bad response';
-        }
-      } catch (err) { stats.fail++; stats.lastErr = 'parse'; }
-      if (ok) setStale(false);
-      finishPoll();
-    };
-    xhr.onerror = xhr.ontimeout = function () {
-      stats.fail++;
-      stats.lastErr = 'net';
-      finishPoll();
-    };
-    xhr.send();
+    var staticUrl = STATIC_URL + '?v=' + Math.floor(Date.now() / 20000);
+    getJson(staticUrl, 8000, function (res) {
+      if (applyBoard(res)) { stats.route = 'static'; finishPoll(); return; }
+      stats.route = 'bridge';
+      var bridgeUrl = BRIDGE + '?key=' + encodeURIComponent(VIEW_KEY)
+        + '&action=board&_t=' + Date.now();
+      getJson(bridgeUrl, 12000, function (r2) {
+        if (!applyBoard(r2)) { stats.fail++; stats.lastErr = 'net'; }
+        finishPoll();
+      });
+    });
   }
 
   function intervalNow() {
