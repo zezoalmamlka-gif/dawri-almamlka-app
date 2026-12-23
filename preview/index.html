@@ -14,6 +14,43 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>دوري المملكة</title>
+<script>
+/* تحديث تلقائي: بيقارن build id من version.json باللي متخزن، ولو اتغير بيمسح الكاش والـSW ويعيد التحميل مرة واحدة */
+(function () {
+  var KEY = 'dawri:build', GUARD = 'dawri:buildguard';
+  function read(st, k) { try { return st.getItem(k); } catch (e) { return null; } }
+  function write(st, k, v) { try { st.setItem(k, v); } catch (e) {} }
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    var id = String((v && v.build) || '');
+    if (!id) return;
+    var have = read(localStorage, KEY);
+    if (have === id) return;
+    if (read(sessionStorage, GUARD) === id) { write(localStorage, KEY, id); return; }
+    write(sessionStorage, GUARD, id);
+    var jobs = [];
+    try {
+      if (window.caches && caches.keys) {
+        jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }).catch(function () {}));
+      }
+    } catch (e) {}
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }).catch(function () {}));
+      }
+    } catch (e) {}
+    Promise.all(jobs).then(function () {
+      write(localStorage, KEY, id);
+      var q = location.search.replace(/([?&])b=\d+&?/, '$1').replace(/[?&]$/, '');
+      var u = location.pathname + (q || '') + (q ? '&' : '?') + 'b=' + Date.now() + location.hash;
+      try { location.replace(u); } catch (e) { location.reload(); }
+    });
+  }).catch(function () {});
+})();
+</script>
 <style id="dawri-hide-internal">
 footer.file-closing{display:none!important}
 </style>
