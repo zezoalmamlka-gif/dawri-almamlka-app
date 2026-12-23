@@ -12493,7 +12493,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var RETRY_MAX_MS = 6e4;
   var TXN_EVERY_MS = 3e4;
   var ATTEMPT_TIMEOUT_MS = 12e3;
-  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 68";
+  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 69";
   var CORS_PROXIES = [
     { id: "jina", wrap: (u) => `https://r.jina.ai/${u}` }
   ];
@@ -12537,6 +12537,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var PRIZES = [
     { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-playstation-hour.png", photo: "img/photo-playstation-hour.jpg" },
     { id: "lvl-2", name: "100 جنيه مصري", points: 75, icon: "img/icon-cash.png", photo: "img/photo-cash.jpg" },
+    { id: "lvl-3", name: "ساعة عادية", points: 150, icon: "img/icon-watch.png", photo: "img/photo-watch.jpg" },
     { id: "lvl-5", name: "ساعة تاتش", points: 365, icon: "img/icon-smartwatch-touch.png", photo: "img/photo-smartwatch-touch.jpg" },
     { id: "lvl-4", name: "سماعة بلوتوث", points: 500, icon: "img/icon-headphones.png", photo: "img/photo-headphones.jpg" },
     { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-cue.png", photo: "img/photo-cue.jpg" },
