@@ -342,7 +342,8 @@
   }
 
   function openSheet(focus) {
-    if (sheetEl) return;
+    if (sheetEl && document.body.contains(sheetEl)) return;
+    sheetEl = null;
     injectCss();
     var wrap = el('div', 'dg-overlay');
     wrap.innerHTML = ''
