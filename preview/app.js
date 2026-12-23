@@ -13388,13 +13388,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-status", children: [
-          board.mode === "sheet" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-live", "data-mode": board.mode, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "lg-live-dot", "aria-hidden": "true" }),
-            "\u0645\u0628\u0627\u0634\u0631"
-          ] }, `live-${live.seq}`) : null,
+          board.mode === "sheet" || isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-live-group", "data-off": isUnavailable ? "true" : "false", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-live", "data-mode": board.mode, "data-off": isUnavailable ? "true" : "false", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "lg-live-dot", "aria-hidden": "true" }),
+              "\u0645\u0628\u0627\u0634\u0631"
+            ] }, `live-${live.seq}`),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "lg-refresh", "aria-label": "\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0623\u0631\u0642\u0627\u0645", title: "\u062A\u062D\u062F\u064A\u062B", onClick: () => { void load(); }, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5", fill: "none", stroke: "currentColor", strokeWidth: "2.1", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+            isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-live-hint", children: "\u0627\u0636\u063A\u0637 \u0644\u0644\u062A\u062D\u062F\u064A\u062B" }) : null
+          ] }) : null,
           isDemo ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "demo", children: "\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629" }) : null,
           isSnapshot ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "snapshot", children: "\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0642\u062F\u064A\u0645\u0629 \u2014 \u0622\u062E\u0631 \u062A\u062D\u062F\u064A\u062B " + (function(v){var d=new Date(v||Date.now());return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)})(board.updatedAt) }) : null,
-          isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "offline", children: "\u0645\u0634 \u0645\u062A\u0627\u062D" }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-countdown", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { children: "\u0622\u062E\u0631 \u0627\u0644\u062F\u0648\u0631\u064A" }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [

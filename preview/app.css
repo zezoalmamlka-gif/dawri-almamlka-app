@@ -7796,3 +7796,64 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
 @media (min-width: 1001px) and (max-height: 1000px) {
   .lg-ladder-row { padding-block: 3px; }
 }
+
+/* v65 — «مباشر» + زرار تحديث دايرة + حالة التوقف */
+.lg-live-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-live[data-off="true"] {
+  border-color: rgba(255, 196, 46, 0.62);
+  background: rgba(255, 196, 46, 0.14);
+  color: #ffd35c;
+  animation: none;
+}
+.lg-live[data-off="true"] .lg-live-dot {
+  background: #ffc42e;
+  box-shadow: 0 0 10px rgba(255, 196, 46, 0.7);
+}
+.lg-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid rgba(61, 255, 207, 0.42);
+  background: rgba(61, 255, 207, 0.1);
+  color: var(--lg-mint);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.lg-refresh svg {
+  width: 17px;
+  height: 17px;
+}
+.lg-refresh:hover,
+.lg-refresh:focus-visible {
+  background: rgba(61, 255, 207, 0.2);
+  border-color: rgba(61, 255, 207, 0.7);
+  outline: none;
+}
+.lg-refresh:active {
+  transform: rotate(-90deg);
+}
+.lg-live-group[data-off="true"] .lg-refresh {
+  border-color: rgba(255, 196, 46, 0.6);
+  background: rgba(255, 196, 46, 0.14);
+  color: #ffd35c;
+}
+.lg-live-hint {
+  color: #ffc42e;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  .lg-refresh { width: 30px; height: 30px; }
+  .lg-refresh svg { width: 15px; height: 15px; }
+  .lg-live-hint { font-size: 12px; }
+}

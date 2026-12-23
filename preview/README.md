@@ -22,7 +22,7 @@
 | logo.webp | preview/logo.webp |
 | icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png | preview/ |
 | font-1..13 (woff2/otf/ttf) | preview/ |
-| (بدون صور في النسخة دي) | — |
+| img/lvl-1.jpg … img/lvl-18.jpg | preview/img/ |
 | README.md | preview/README.md |
 
 ## ملاحظات

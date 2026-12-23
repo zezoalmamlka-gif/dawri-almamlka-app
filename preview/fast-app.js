@@ -250,13 +250,12 @@
       if (!dot || !st || !age) return;
       if (paused) {
         dot.style.background = '#ffb020';
-        st.textContent = 'متوقف';
+        st.textContent = 'مباشر';
       } else {
-        var fast = (Date.now() - openedAt < FAST_WINDOW_MS);
         dot.style.background = '#39d98a';
-        st.textContent = 'مباشر · كل ' + (fast ? '٣' : '٢٠') + ' ثانية';
+        st.textContent = 'مباشر';
       }
-      age.textContent = '';
+      age.textContent = paused ? 'اضغط للتحديث' : '';
     } catch (e) { }
   }
 
