@@ -6,7 +6,8 @@
 
   var LIVE = false;                       /* ← بتتحول true لما زياد يقول «انشر» */
   var preview = /[?&]auth=1(?:&|$)/.test(location.search);
-  if (!LIVE && !preview) return;
+  var wantPanel = (location.search.match(/[?&]panel=(account|password)/) || [])[1] || '';
+  if (!LIVE && !preview && !wantPanel) return;
 
   var API = 'https://dawri-auth.zezoalmamlka.workers.dev';
   var BRIDGE = 'https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
@@ -104,7 +105,8 @@
       + '.dg-chip b{color:#ffd35c;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}'
       + '.dg-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px solid #1d2740}'
       + '.dg-row span{color:#9fb0cc}.dg-row b{font-weight:800}'
-      + '.dg-big{font-size:15px;font-weight:800;color:#ffd35c;text-align:center;margin:6px 0 14px}';
+      + '.dg-big{font-size:15px;font-weight:800;color:#ffd35c;text-align:center;margin:6px 0 14px}'
+      + '.dg-hintline{font-size:12px;color:#9fb0cc;line-height:1.7;margin:10px 0 0}';
     var st = document.createElement('style');
     st.id = 'dg-css';
     st.textContent = css;
@@ -249,8 +251,9 @@
   }
 
   function onAuthed(r) {
-    saveSession({ token: r.token, name: (r.profile && r.profile.name) || '', phone: (r.profile && r.profile.phone) || '', league: !!(r.form_sent || (r.profile && r.profile.league)), at: Date.now() });
+    saveSession({ token: r.token, name: (r.profile && r.profile.name) || '', phone: (r.profile && r.profile.phone) || '', league: !!(r.form_sent || (r.profile && r.profile.league)), joined: (r.profile && r.profile.joined) || Date.now(), at: Date.now() });
     closeGate();
+    if (wantPanel) { openSheet(wantPanel); return; }
     showWelcome(r.profile || {});
   }
 
@@ -262,6 +265,13 @@
   }
 
   /* ---------- نقاط اللاعب ---------- */
+  function joinedText(ts) {
+    var n = Number(ts || 0);
+    if (!n) return '—';
+    var d = new Date(n);
+    var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
   function normName(s) {
     return String(s || '').replace(/[\u0640\u064B-\u0652]/g, '').replace(/\s+/g, ' ').trim();
   }
@@ -331,7 +341,7 @@
     document.body.appendChild(chipEl);
   }
 
-  function openSheet() {
+  function openSheet(focus) {
     if (sheetEl) return;
     injectCss();
     var wrap = el('div', 'dg-overlay');
@@ -340,7 +350,14 @@
       + '  <div class="dg-title">حسابي</div>'
       + '  <div class="dg-sub">' + esc(session.name || '') + ' · <span dir="ltr">' + esc(session.phone || '') + '</span></div>'
       + '  <div id="dg-sbody"><div class="dg-big">بنجيب نقطك…</div></div>'
-      + '  <div class="dg-note">'
+      + '  <div class="dg-note" id="dg-settings">'
+      + '    <h4>إعدادات حسابي</h4>'
+      + '    <div class="dg-row"><span>الاسم في الدوري</span><b>' + esc(session.name || '') + '</b></div>'
+      + '    <div class="dg-row"><span>رقم الموبايل</span><b dir="ltr">' + esc(session.phone || '') + '</b></div>'
+      + '    <div class="dg-row"><span>مسجل من</span><b>' + esc(joinedText(session.joined)) + '</b></div>'
+      + '    <p class="dg-hintline">لو الاسم غلط أو عايز تغيّره، كلّم الإدارة في الصالة — الاسم هو اللي بيوصلك بنقطك في الترتيب.</p>'
+      + '  </div>'
+      + '  <div class="dg-note" id="dg-password">'
       + '    <h4>تغيير الباسورد</h4>'
       + '    <div class="dg-field"><input class="dg-input" id="dg-opass" type="password" placeholder="الباسورد القديم" dir="ltr" style="text-align:right"></div>'
       + '    <div class="dg-field"><input class="dg-input" id="dg-npass2" type="password" placeholder="الباسورد الجديد" dir="ltr" style="text-align:right"></div>'
@@ -360,6 +377,14 @@
       lockScroll(false);
     }
     wrap.querySelector('#dg-close').addEventListener('click', close);
+    if (focus === 'password') {
+      setTimeout(function () {
+        var el = wrap.querySelector('#dg-opass');
+        var box = wrap.querySelector('#dg-password');
+        if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+        if (el) { try { el.focus(); } catch (e) { } }
+      }, 120);
+    }
     wrap.querySelector('#dg-out').addEventListener('click', function () {
       clearSession();
       if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
@@ -395,6 +420,7 @@
     session = readSession();
     if (session) {
       renderChip();
+      if (wantPanel) { openSheet(wantPanel); return; }
       get('/api/me?token=' + encodeURIComponent(session.token)).then(function (r) {
         if (!r || !r.ok) {
           clearSession();
@@ -410,6 +436,19 @@
     }
     renderGate();
   }
+
+  /* API for the app's own menu: window.__dawriAccount.open('account' | 'password') */
+  window.__dawriAccount = {
+    open: function (panel) {
+      if (!session) { renderGate(); return; }
+      openSheet(panel === 'password' ? 'password' : 'account');
+    },
+    logout: function () {
+      clearSession();
+      if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
+      chipEl = null;
+    }
+  };
 
   try {
     boot();
