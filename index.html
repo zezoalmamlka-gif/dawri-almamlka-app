@@ -19,10 +19,15 @@ footer.file-closing{display:none!important}
 </style>
 </head>
 <body>
+<style id="dawri-shell">
+  /* التمرير الرأسي جوه الشرائح الطويلة */
+  .lg-ladder,.lg-rules,.lg-list,.lg-join-body{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
+  .lg-ladder-row,.lg-rule,.lg-item{overscroll-behavior:auto}
+</style>
 <script>window.__dawriQuiet=!(navigator.serviceWorker&&navigator.serviceWorker.controller);</script>
-<script src="fast-app.js?v=16"></script>
+<script src="config.js"></script>
 <script src="stable-rank.js"></script>
-<script src="pull-refresh.js"></script>
+
 <div id="boot-screen" aria-live="polite">
   <div class="bs-name">دوري المملكة</div>
   <div class="bs-sub" id="boot-label">بيحمّل…</div>
@@ -39,8 +44,8 @@ html,body{background:#0a1020}
 @keyframes dawri-boot-in{to{opacity:1}}
 @keyframes dawri-boot-pulse{0%,100%{opacity:.45}50%{opacity:1}}
 </style>
-<link rel="stylesheet" href="app.css?v=2" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
-<noscript><link rel="stylesheet" href="app.css?v=2"></noscript>
+<link rel="stylesheet" href="app.css?v=21" media="print" onload="this.media='all';window.__cssReady=1" onerror="window.__cssFailed=1">
+<noscript><link rel="stylesheet" href="app.css?v=21"></noscript>
 <script>
 (function(){
   var KEY='dawri:updating';
@@ -70,16 +75,10 @@ html,body{background:#0a1020}
 
 <div id="root"></div>
 <script>window.configuration={host:location.origin+'/',origin:location.origin,lease:'',documents:[],hasStyles:true};window.instinctFile={initialRoute:"/",route:function(){}};</script>
-<script src="app.js?v=64"></script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
-      .then(function (reg) { try { reg.update(); } catch (e) {} })
-      .catch(function () {});
-  });
-}
-</script>
+<script src="app.js?v=92"></script>
+<script src="app-layout.js" defer></script>
+<script src="app-menu.js?v=1"></script>
+<script src="app-prize.js?v=1"></script>
 <!-- APK-DOWNLOAD-BUTTON: next to the register CTA in the header -->
 <style id="apk-download-style">
 .lg-status{flex-wrap:wrap;row-gap:6px}
@@ -102,73 +101,8 @@ if ('serviceWorker' in navigator) {
   #apk-download-btn .apk-ico{font-size:13px}
 }
 </style>
-<script>
-(function(){
-  var BTN_ID='apk-download-btn';
-  var standaloneMode = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  var androidWebView = /\bwv\b/i.test(navigator.userAgent || '');
-  if(standaloneMode || androidWebView){
-    var existingBtn=document.getElementById(BTN_ID);
-    if(existingBtn) existingBtn.remove();
-    var existingBreak=document.querySelector('.apk-row-break');
-    if(existingBreak) existingBreak.remove();
-    return;
-  }
-  function make(){
-    var a=document.createElement('a');
-    a.id=BTN_ID;
-    a.className='lg-cta lg-cta--head';
-    a.href='https://raw.githubusercontent.com/zezoalmamlka-gif/dawri-almamlka-app/01da48962083b8b4142ec58a8f7e1eb2cc1a8d07/dawri-viewers-2.apk';
-    a.setAttribute('download','');
-    a.setAttribute('aria-label','تحميل تطبيق اللاعبين');
-    a.setAttribute('title','حمّل تطبيق اللاعبين');
-    var ico=document.createElement('span');
-    ico.className='apk-ico';
-    ico.setAttribute('aria-hidden','true');
-    ico.textContent='⬇️';
-    a.appendChild(ico);
-    a.appendChild(document.createTextNode('حمّل التطبيق'));
-    return a;
-  }
-  function makeBreak(){
-    var b=document.createElement('span');
-    b.className='apk-row-break';
-    b.setAttribute('aria-hidden','true');
-    return b;
-  }
-  function place(){
-    var reg=document.querySelector('.lg-status > .lg-cta--head:not(#'+BTN_ID+')');
-    if(!reg) return false;
-    var all=document.querySelectorAll('#'+BTN_ID);
-    for(var i=1;i<all.length;i++) all[i].remove();
-    var brk=document.querySelector('.apk-row-break');
-    if(!brk) brk=makeBreak();
-    if(brk.nextElementSibling!==reg) reg.insertAdjacentElement('beforebegin',brk);
-    var btn=document.getElementById(BTN_ID);
-    if(!btn) btn=make();
-    if(btn.previousElementSibling!==reg) reg.insertAdjacentElement('afterend',btn);
-    return true;
-  }
-  var tries=0;
-  var timer=setInterval(function(){
-    if(place()||++tries>150) clearInterval(timer);
-  },100);
-  var pending=false;
-  function watch(){
-    if(!document.body) return;
-    new MutationObserver(function(){
-      if(pending) return;
-      if(document.getElementById(BTN_ID)&&document.querySelector('.apk-row-break')) return;
-      pending=true;
-      requestAnimationFrame(function(){ pending=false; place(); });
-    }).observe(document.body,{childList:true,subtree:true});
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){place();watch();});
-  else { place(); watch(); }
-  window.addEventListener('load',place);
-})();
-</script>
 <script src="app-update.js?v=2"></script>
-<script src="auth-gate.js?v=6"></script>
+
+<script src="auth-gate.js?v=9"></script>
 </body>
 </html>

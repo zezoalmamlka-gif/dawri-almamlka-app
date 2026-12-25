@@ -12458,48 +12458,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   } catch (error) {
   }
 
-  // src/photos/car.jpg
-  var car_default = "./prize-car.webp";
-
-  // src/photos/moto_dayun.jpg
-  var moto_dayun_default = "./prize-moto_dayun.webp";
-
-  // src/photos/phone.jpg
-  var phone_default = "./prize-phone.webp";
-
-  // src/photos/smartwatch.jpg
-  var smartwatch_default = "./prize-smartwatch.webp";
-
-  // src/photos/watch.jpg
-  var watch_default = "./prize-watch.webp";
-
-  // src/photos/prize-small.jpg
-  var prize_small_default = "./prize-prize_small.webp";
-
-  // src/photos/prize-medium.jpg
-  var prize_medium_default = "./prize-prize_medium.webp";
-
-  // src/photos/prize-tiny.jpg
-  var prize_tiny_default = "./prize-prize_tiny.webp";
-
   // src/photos/logo.jpg
   var logo_default = "./logo.webp";
 
   // src/App.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
-  var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1qJbi6SEXOH7k8F7Wxo4xzPufZZrBzuSbnfRLD3fFypw/gviz/tq?tqx=out:csv&sheet=%D8%A7%D9%84%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8";
-  var WEEKLY_FEED_CSV_URL = "https://docs.google.com/spreadsheets/d/1qJbi6SEXOH7k8F7Wxo4xzPufZZrBzuSbnfRLD3fFypw/gviz/tq?tqx=out:csv&sheet=%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9";
+  var SHEET_CSV_URL = (window.__DAWRI_API || "") + "/board";
+  var API_ROOT = SHEET_CSV_URL.replace(/\/board$/, "");
+  var WEEKLY_FEED_CSV_URL = (window.__DAWRI_API || "") + "/board/week";
   var LOCAL_FEEDS = {};
-  LOCAL_FEEDS[SHEET_CSV_URL] = "./ranking.csv";
-  LOCAL_FEEDS[WEEKLY_FEED_CSV_URL] = "./ranking-week.csv";
-  var RAW_FEEDS = {};
-  RAW_FEEDS[SHEET_CSV_URL] = "https://raw.githubusercontent.com/zezoalmamlka-gif/dawri-almamlka/main/ranking.csv";
-  RAW_FEEDS[WEEKLY_FEED_CSV_URL] = "https://raw.githubusercontent.com/zezoalmamlka-gif/dawri-almamlka/main/ranking-week.csv";
-  var TRANSACTIONS_CSV_URL = "";
+      var RAW_FEEDS = {};
+      var TRANSACTIONS_CSV_URL = "";
   var SIGNUP_URL = "https://forms.gle/x7DuaHYH9utTEUci9";
   var CONTACT_PHONE_DISPLAY = "01061767876";
   var CONTACT_PHONE_TEL = "tel:+201061767876";
   var VENUE_MAP_URL = "https://maps.app.goo.gl/ovana5vh1jZFWrfj6";
+  var IS_APP = (function () {
+    try {
+      var ua = String(navigator.userAgent || "");
+      if (/\bwv\b/i.test(ua) || /DawriViewersApp\//i.test(ua)) return true;
+      if (navigator.standalone === true) return true;
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    return false;
+  })();
   var SIGNUP_QR_MODULES = 37;
   var SIGNUP_QR_PATH = "M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z";
   var REFRESH_MS = 15e3;
@@ -12508,10 +12490,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var RETRY_MAX_MS = 6e4;
   var TXN_EVERY_MS = 3e4;
   var ATTEMPT_TIMEOUT_MS = 12e3;
-  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 60";
-  var CORS_PROXIES = [
-    { id: "jina", wrap: (u) => `https://r.jina.ai/${u}` }
-  ];
+  var BUILD_STAMP = "\u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629";
+  var CORS_PROXIES = [];
   var routeStats = {};
   var boardStats = { cycles: 0, cycleOk: 0, routes: routeStats };
   window.__lgStats = boardStats;
@@ -12550,15 +12530,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var SLIDE_TEXT_MS = 12e3;
   var IDLE_RESUME_MS = 3e4;
   var PRIZES = [
-    { id: "car", name: "\u0633\u064A\u0627\u0631\u0629 \u0641\u064A\u0631\u0646\u0627", points: 1e5, photo: car_default, note: "\u0647\u064A\u0648\u0646\u062F\u0627\u064A \u0641\u064A\u0631\u0646\u0627" },
-    { id: "moto", name: "\u0645\u0648\u062A\u0648\u0633\u064A\u0643\u0644 \u062F\u0627\u064A\u0648 4", points: 2e4, photo: moto_dayun_default, note: "\u0645\u0648\u062A\u0648\u0633\u064A\u0643\u0644 \u0635\u063A\u064A\u0631" },
-    { id: "phone", name: "\u0645\u0648\u0628\u0627\u064A\u0644 \u0623\u0648\u0628\u0648", points: 7500, photo: phone_default, note: "OPPO" },
-    { id: "smartwatch", name: "\u0633\u0627\u0639\u0629 \u0633\u0645\u0627\u0631\u062A", points: 375, photo: smartwatch_default, note: "\u0633\u0627\u0639\u0629 \u0630\u0643\u064A\u0629" },
-    { id: "watch", name: "\u0633\u0627\u0639\u0629 \u0639\u0627\u062F\u064A\u0629", points: 165, photo: watch_default, note: "\u0633\u0627\u0639\u0629 \u064A\u062F" },
-    { id: "random-113", name: "\u062C\u0627\u064A\u0632\u0629 \u0648\u0633\u0637", points: 113, photo: prize_medium_default, note: "\u0627\u062E\u062A\u064A\u0627\u0631 \u0639\u0634\u0648\u0627\u0626\u064A \u0645\u0646 \u0627\u0644\u062C\u0648\u0627\u064A\u0632" },
-    { id: "random-75", name: "\u062C\u0627\u064A\u0632\u0629 \u0635\u063A\u064A\u0631\u0629", points: 75, photo: prize_small_default, note: "\u0627\u062E\u062A\u064A\u0627\u0631 \u0639\u0634\u0648\u0627\u0626\u064A \u0645\u0646 \u0627\u0644\u062C\u0648\u0627\u064A\u0632" },
-    { id: "random-20", name: "\u062C\u0627\u064A\u0632\u0629 \u0635\u063A\u064A\u0631\u0629", points: 20, photo: prize_tiny_default, note: "\u0627\u062E\u062A\u064A\u0627\u0631 \u0639\u0634\u0648\u0627\u0626\u064A \u0645\u0646 \u0627\u0644\u062C\u0648\u0627\u064A\u0632" }
+    { id: "lvl-1", name: "ساعة بلايستيشن مجانًا", points: 20, icon: "img/icon-playstation-hour.png", photo: "img/photo-playstation-hour.jpg" },
+    { id: "lvl-2", name: "100 جنيه مصري", points: 75, icon: "img/icon-cash.png", photo: "img/photo-cash.jpg" },
+    { id: "lvl-3", name: "ساعة عادية", points: 150, icon: "img/icon-watch.png", photo: "img/photo-watch.jpg" },
+    { id: "lvl-5", name: "ساعة تاتش", points: 365, icon: "img/icon-smartwatch-touch.png", photo: "img/photo-smartwatch-touch.jpg" },
+    { id: "lvl-4", name: "سماعة بلوتوث", points: 500, icon: "img/icon-headphones.png", photo: "img/photo-headphones.jpg" },
+    { id: "lvl-6", name: "ستيك بلياردو ٣ قطع", points: 600, icon: "img/icon-cue.png", photo: "img/photo-cue.jpg" },
+    { id: "lvl-7", name: "كوتشي", points: 700, icon: "img/icon-sneaker-premium.png", photo: "img/photo-sneaker-premium.jpg" },
+    { id: "lvl-9", name: "باور بانك", points: 800, icon: "img/icon-powerbank.png", photo: "img/photo-powerbank.jpg" },
+    { id: "lvl-11", name: "طقم صوت بلوتوث", points: 1500, icon: "img/icon-speaker.png", photo: "img/photo-speaker.jpg" },
+    { id: "lvl-13", name: "شاشة سمارت 32 بوصة", points: 3500, icon: "img/icon-tv-32.png", photo: "img/photo-tv-32.jpg" },
+    { id: "lvl-14", name: "عجلة", points: 4500, icon: "img/icon-bicycle.png", photo: "img/photo-bicycle.jpg" },
+    { id: "lvl-15", name: "موبايل", points: 5000, icon: "img/icon-phone.png", photo: "img/photo-phone.jpg" },
+    { id: "lvl-16", name: "إسكوتر كهرباء", points: 10000, icon: "img/icon-scooter.png", photo: "img/photo-scooter.jpg" },
+    { id: "lvl-17", name: "موتوسيكل", points: 20000, icon: "img/icon-motorcycle.png", photo: "img/photo-motorcycle.jpg" },
+    { id: "lvl-18", name: "عربية", points: 100000, icon: "img/icon-car.png", photo: "img/photo-car.jpg" }
   ];
+  var LADDER_PER_SLIDE = 18;
+  var LADDER_CHUNKS = PRIZES.reduce((all, prize) => {
+    const last = all[all.length - 1];
+    if (last && last.length < LADDER_PER_SLIDE) last.push(prize);
+    else all.push([prize]);
+    return all;
+  }, []);
   var RULES = [
     {
       title: "\u0627\u0644\u062C\u062F\u0627\u0644 \u0639\u0644\u0649 \u0645\u064A\u0646 \u0627\u0644\u0641\u0627\u0626\u0632",
@@ -12597,7 +12591,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       text: "\u0627\u0644\u0644\u0627\u0639\u0628 \u064A\u0633\u062C\u0644 \u0627\u0633\u0645\u0647 \u0648\u0631\u0642\u0645\u0647 \u0642\u0628\u0644 \u0623\u0648\u0644 \u0645\u0627\u062A\u0634\u060C \u0648\u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062A\u062A\u062D\u0633\u0628 \u0645\u0646 \u064A\u0648\u0645 \u062A\u0633\u062C\u064A\u0644\u0647."
     }
   ];
-  var RULES_PER_SLIDE = 4;
+  var RULES_PER_SLIDE = RULES.length;
   var RULE_CHUNKS = RULES.reduce((all, rule) => {
     const last = all[all.length - 1];
     if (last && last.length < RULES_PER_SLIDE) last.push(rule);
@@ -12650,7 +12644,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       text: "2 \u0646\u0642\u0637"
     }
   ];
-  var POINTS_PER_SLIDE = 4;
+  var POINTS_PER_SLIDE = POINTS.length;
   var POINT_CHUNKS = POINTS.reduce((all, item) => {
     const last = all[all.length - 1];
     if (last && last.length < POINTS_PER_SLIDE) last.push(item);
@@ -12659,16 +12653,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }, []);
   var SLIDES = [
     { id: "rank", ms: SLIDE_RANK_MS },
+    { id: "teams", ms: SLIDE_RANK_MS },
     { id: "weekly", ms: SLIDE_RANK_MS },
-    ...PRIZES.map((prize) => ({ id: `prize:${prize.id}`, ms: SLIDE_PRIZE_MS })),
+    ...LADDER_CHUNKS.map((_2, index) => ({ id: `ladder:${index + 1}`, ms: SLIDE_TEXT_MS })),
     ...POINT_CHUNKS.map((_2, index) => ({ id: `points:${index + 1}`, ms: SLIDE_TEXT_MS })),
     ...RULE_CHUNKS.map((_2, index) => ({ id: `rules:${index + 1}`, ms: SLIDE_TEXT_MS })),
     { id: "join", ms: SLIDE_TEXT_MS }
   ];
   var SLIDE_ORDER = [
     SLIDES.findIndex((item) => item.id === "rank"),
+    SLIDES.findIndex((item) => item.id === "teams"),
     SLIDES.findIndex((item) => item.id === "weekly"),
-    ...SLIDES.map((item, index) => index).filter((index) => SLIDES[index].id !== "rank" && SLIDES[index].id !== "weekly")
+    ...SLIDES.map((item, index) => index).filter((index) => SLIDES[index].id !== "rank" && SLIDES[index].id !== "weekly" && SLIDES[index].id !== "teams")
   ];
   var arSlideNumber = new Intl.NumberFormat("ar-EG-u-nu-arab");
   function neighbourSlide(current, direction) {
@@ -12784,6 +12780,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     let nameColumn = -1;
     let pointsColumn = -1;
     let teamColumn = -1;
+    let spentColumn = -1;
+    let takenColumn = -1;
+    let balanceColumn = -1;
+    let idColumn = -1;
     let headerRow = -1;
     for (let index = 0; index < Math.min(table.length, 10); index += 1) {
       const cells = table[index].map((cell) => cell.trim());
@@ -12796,6 +12796,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         nameColumn = name;
         pointsColumn = chosenPoints;
         teamColumn = cells.findIndex((cell) => /فريق|team/i.test(cell));
+        takenColumn = cells.findIndex((cell) => /جوايز\s*مستلمة|جوايز\s*مسلمة|taken|prizes\s*taken/i.test(cell));
+        spentColumn = cells.findIndex((cell, cellIndex) => cellIndex !== takenColumn && /مخصوم|مستلم|spent|deduct/i.test(cell));
+        balanceColumn = cells.findIndex((cell, cellIndex) => cellIndex !== takenColumn && cellIndex !== spentColumn && /رصيد|balance/i.test(cell));
+        idColumn = cells.findIndex((cell) => /^id$|player.?id/i.test(cell));
         break;
       }
     }
@@ -12806,7 +12810,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const points = toNumber(table[index][pointsColumn] ?? "");
       if (name === "" || Number.isNaN(points)) continue;
       const team = teamColumn >= 0 ? (table[index][teamColumn] ?? "").trim() : "";
-      players.push(team ? { name, points, team } : { name, points });
+      const spentRaw = spentColumn >= 0 ? toNumber(table[index][spentColumn] ?? "") : 0;
+      const spent = Number.isNaN(spentRaw) ? 0 : Math.max(0, spentRaw);
+      const takenRaw = takenColumn >= 0 ? String(table[index][takenColumn] ?? "").trim() : "";
+      const taken = takenRaw ? takenRaw.split(/[،,|]/).map((part) => part.trim()).filter(Boolean) : [];
+      const player = team ? { name, points, team } : { name, points };
+      if (spent > 0) player.spent = spent;
+      if (taken.length) player.taken = taken;
+      const balanceRaw = balanceColumn >= 0 ? toNumber(table[index][balanceColumn] ?? "") : NaN;
+      if (!Number.isNaN(balanceRaw)) player.balance = Math.max(0, balanceRaw);
+      const idRaw = idColumn >= 0 ? toNumber(table[index][idColumn] ?? "") : NaN;
+      if (!Number.isNaN(idRaw)) player.id = idRaw;
+      players.push(player);
     }
     return players;
   }
@@ -12868,9 +12883,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var csvCell = (value) => `"${String(value).replace(/"/g, '""')}"`;
   function csvFromJsonRows(text) {
     const trimmed = text.trim();
-    if (!trimmed.startsWith("[")) throw new Error("not json rows");
-    const rows = JSON.parse(trimmed);
+    if (!trimmed.startsWith("[") && !trimmed.startsWith("{")) throw new Error("not json rows");
+    let rows = JSON.parse(trimmed);
+    if (rows && !Array.isArray(rows) && Array.isArray(rows.players)) rows = rows.players;
     if (!Array.isArray(rows) || rows.length === 0) throw new Error("empty rows");
+    rows = rows.map((row) => {
+      const total = Number(row.total != null ? row.total : row.points) || 0;
+      const lifetime = row.lifetime != null && Number.isFinite(Number(row.lifetime)) ? Number(row.lifetime) : total;
+      const takenNum = Number(row.taken) || 0;
+      const spentNum = Number(row.spent) || 0;
+      const out = { name: row.name, points: total, team: row.team };
+      if (row.id != null) out.playerId = row.id;
+      if (spentNum > 0) out.spent = spentNum;
+      if (typeof row.taken === "string" && row.taken.trim() !== "") out.taken = row.taken.trim();
+      out.takenPoints = takenNum;
+      out.balance = row.balance != null && Number.isFinite(Number(row.balance))
+        ? Math.max(0, Number(row.balance))
+        : Math.max(0, lifetime - takenNum - spentNum);
+      return out;
+    });
     const keys = Object.keys(rows[0]);
     const lines = [keys.map((key) => csvCell(key)).join(",")];
     for (const row of rows) {
@@ -13112,10 +13143,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, [load]);
     (0, import_react30.useEffect)(() => {
+      window.__dawriGoSlide = function (id) {
+        const index = SLIDES.findIndex((item) => item.id === id);
+        if (index >= 0) setSlide(index);
+      };
       const hash = window.location.hash.replace(/^#/, "").trim().toLowerCase();
-      if (hash !== "prizes" && hash !== "jawaez" && hash !== "\u062C\u0648\u0627\u0626\u0632") return;
-      const index = SLIDES.findIndex((item) => item.id.startsWith("prize:"));
-      if (index >= 0) setSlide(index);
+      if (hash === "rank" || hash === "ranking" || hash === "\u0627\u0644\u062A\u0631\u062A\u064A\u0628") {
+        window.__dawriGoSlide("rank");
+      } else if (hash === "prizes" || hash === "jawaez" || hash === "\u062C\u0648\u0627\u0626\u0632") {
+        const index = SLIDES.findIndex((item) => item.id.startsWith("ladder:"));
+        if (index >= 0) setSlide(index);
+      }
+      return () => { try { delete window.__dawriGoSlide; } catch (e) { window.__dawriGoSlide = void 0; } };
     }, []);
     (0, import_react30.useEffect)(() => {
       if (!autoPlay) return void 0;
@@ -13284,6 +13323,237 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const isUnavailable = board.mode === "unavailable";
     const leader = ranking[0]?.name ?? null;
     const topPoints = ranking[0]?.points ?? 0;
+    const topBalance = ranking[0] && ranking[0].balance != null && Number.isFinite(Number(ranking[0].balance))
+      ? Math.max(0, Number(ranking[0].balance))
+      : topPoints;
+    const meToken = (() => {
+      try {
+        const raw = localStorage.getItem("dawri:account:v1");
+        const saved = raw ? JSON.parse(raw) : null;
+        return saved && saved.token ? String(saved.token) : "";
+      } catch (e) {
+        return "";
+      }
+    })();
+    const meName = (() => {
+      try {
+        const raw = localStorage.getItem("dawri:account:v1");
+        const saved = raw ? JSON.parse(raw) : null;
+        return saved && saved.name ? String(saved.name) : "";
+      } catch (e) {
+        return "";
+      }
+    })();
+    const mePlayer = (0, import_react30.useMemo)(() => {
+      const norm = (value) => String(value || "").replace(/[\u0640\u064B-\u0652]/g, "").replace(/\s+/g, " ").trim();
+      const target = norm(meName);
+      if (!target) return null;
+      const hits = board.players.filter((player) => norm(player.name) === target);
+      return hits.length === 1 ? hits[0] : null;
+    }, [meName, board.players]);
+    const [meApi, setMeApi] = (0, import_react30.useState)(null);
+    const mePoints = mePlayer ? Math.max(0, Number(mePlayer.points) || 0) : null;
+    const meSpent = mePlayer ? Math.max(0, Number(mePlayer.spent || mePlayer.spentPoints || 0) || 0) : 0;
+    const meTaken = mePlayer ? Math.max(0, Number(mePlayer.takenPoints || mePlayer.lastPrizePoints || 0) || 0) : 0;
+    const meTotalPoints = mePoints;
+    let meSpentTotal = mePoints != null ? Math.min(mePoints, meSpent || meTaken || 0) : 0;
+    const meBalance = meApi && meApi.balance != null && Number.isFinite(Number(meApi.balance))
+      ? Math.max(0, Number(meApi.balance))
+      : mePlayer && mePlayer.balance != null && Number.isFinite(Number(mePlayer.balance))
+        ? Math.max(0, Number(mePlayer.balance))
+        : (mePoints != null ? Math.max(0, mePoints - meSpentTotal) : null);
+    if (mePoints != null && meBalance != null) meSpentTotal = Math.max(0, mePoints - meBalance);
+    const [takenIds, setTakenIds] = (0, import_react30.useState)(() => /* @__PURE__ */ new Set());
+    const [requestedIds, setRequestedIds] = (0, import_react30.useState)(() => /* @__PURE__ */ new Set());
+    const [reqBusy, setReqBusy] = (0, import_react30.useState)("");
+    const meTakenIds = (0, import_react30.useMemo)(() => {
+      const set = /* @__PURE__ */ new Set();
+      if (takenIds && takenIds.size > 0) return takenIds;
+      if (mePoints == null) return set;
+      const listed = mePlayer && Array.isArray(mePlayer.taken) ? mePlayer.taken : [];
+      if (listed.length) {
+        listed.forEach((key) => {
+          const raw = String(key || "").trim();
+          if (!raw) return;
+          const hit = PRIZES.find((prize) => prize.name === raw || prize.id === raw || String(prize.points) === raw);
+          if (hit) set.add(hit.id);
+        });
+        return set;
+      }
+      let budget = meSpentTotal;
+      PRIZES.forEach((prize) => {
+        if (budget >= prize.points) {
+          set.add(prize.id);
+          budget -= prize.points;
+        }
+      });
+      return set;
+    }, [mePlayer, mePoints, meSpentTotal, takenIds]);
+    const [skippedIds, setSkippedIds] = (0, import_react30.useState)(() => /* @__PURE__ */ new Set());
+    const [skipBusy, setSkipBusy] = (0, import_react30.useState)("");
+    const skipToast = (text, kind) => {
+      try {
+        var el = document.getElementById("dawri-skip-toast");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "dawri-skip-toast";
+          el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:2147483400;"
+            + "max-width:min(92vw,360px);padding:11px 16px;border-radius:12px;text-align:center;direction:rtl;"
+            + "font:800 13.5px/1.5 system-ui,'Noto Kufi Arabic',Tahoma,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.55);"
+            + "transition:opacity .2s ease";
+          document.body.appendChild(el);
+        }
+        el.textContent = text;
+        el.style.background = kind === "err" ? "rgba(120,26,26,.97)" : "rgba(12,18,32,.97)";
+        el.style.color = kind === "err" ? "#ffd6d6" : "#eaf1ff";
+        el.style.border = kind === "err" ? "1px solid rgba(255,120,120,.6)" : "1px solid rgba(255,211,92,.5)";
+        el.style.opacity = "1";
+        if (el.__t) clearTimeout(el.__t);
+        el.__t = setTimeout(function () { try { el.style.opacity = "0"; } catch (e) { } }, 3600);
+      } catch (e) { }
+    };
+    const persistSkip = (set) => {
+      try {
+        localStorage.removeItem("dawri:skipped:v1");
+      } catch (e) { }
+    };
+    const mePlayerId = meApi && meApi.playerId != null ? Number(meApi.playerId) : mePlayer && mePlayer.id != null ? Number(mePlayer.id) : null;
+    (0, import_react30.useEffect)(() => {
+      if (!meToken) return;
+      let cancelled = false;
+      fetch(API_ROOT + "/api/prize-requests?token=" + encodeURIComponent(meToken), { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (cancelled || !j || !j.ok) return;
+          const list = Array.isArray(j.requests) ? j.requests : Array.isArray(j.items) ? j.items : Array.isArray(j.claims) ? j.claims : [];
+          const pend = new Set();
+          const appr = new Set();
+          list.forEach((row) => {
+            const st = String(row && row.status || "").toLowerCase();
+            const key = row && (row.prize != null ? row.prize : row.name);
+            PRIZES.forEach((p) => {
+              if (!(p.name === key || p.id === key || String(p.points) === String(row && row.cost))) return;
+              if (st === "pending" || st === "requested" || st === "waiting" || st === "new" || st === "") pend.add(p.id);
+              else if (st === "approved" || st === "accepted" || st === "taken" || st === "done") appr.add(p.id);
+            });
+          });
+          setRequestedIds(pend);
+          if (appr.size) setTakenIds((prev) => { const n = new Set(prev); appr.forEach((x) => n.add(x)); return n; });
+        })
+        .catch(() => { });
+      return () => { cancelled = true; };
+    }, [meToken]);
+    (0, import_react30.useEffect)(() => {
+      if (!meToken) return;
+      let cancelled = false;
+      fetch(API_ROOT + "/api/me?token=" + encodeURIComponent(meToken), { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (cancelled || !j || !j.ok) return;
+          const prof = j.profile || j.player || {};
+          const pidRaw = prof.playerId != null ? prof.playerId : j.playerId != null ? j.playerId : prof.id;
+          const balRaw = prof.balance != null ? prof.balance : j.balance;
+          setMeApi({ playerId: pidRaw != null && Number.isFinite(Number(pidRaw)) ? Number(pidRaw) : null, balance: balRaw != null && Number.isFinite(Number(balRaw)) ? Number(balRaw) : null });
+        })
+        .catch(() => { });
+      return () => { cancelled = true; };
+    }, [meToken]);
+    (0, import_react30.useEffect)(() => {
+      if (!meToken && mePlayerId == null) return;
+      let cancelled = false;
+      const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 10000) : null;
+      const qs = "token=" + encodeURIComponent(meToken || "") + (mePlayerId != null ? "&playerId=" + encodeURIComponent(mePlayerId) : "");
+      const getClaims = (path) => fetch(API_ROOT + path, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+      getClaims("/api/claims?" + qs)
+        .then((r) => (r.status === 401 || r.status === 404 ? getClaims("/claims?" + qs) : r))
+        .then((r) => { if (timer) clearTimeout(timer); return r.json(); })
+        .then((j) => {
+          if (cancelled || !j || !j.ok || !Array.isArray(j.claims)) return;
+          const skipped = new Set();
+          const taken = new Set();
+          j.claims.slice().sort((a, b) => Number(a.id || 0) - Number(b.id || 0)).forEach((c) => {
+            if (c.playerId != null && mePlayerId != null && Number(c.playerId) !== mePlayerId) return;
+            const status = String(c.status || "");
+            const isSkip = c.skipped === true || status === "declined";
+            const isTake = status === "taken" || status === "collected" || status === "received";
+            if (!isSkip && !isTake) return;
+            PRIZES.forEach((p) => {
+              if (p.name === c.prize || p.id === c.prize || String(p.points) === String(c.cost)) {
+                if (isTake) { taken.add(p.id); skipped.delete(p.id); }
+                else { skipped.add(p.id); taken.delete(p.id); }
+              }
+            });
+          });
+          setSkippedIds(skipped);
+          setTakenIds(taken);
+          persistSkip(skipped);
+        })
+        .catch(() => { });
+      return () => { cancelled = true; };
+    }, [mePlayerId, meToken]);
+    const requestPrize = (prize) => {
+      if (reqBusy || !meToken) return;
+      setReqBusy(prize.id);
+      const day = (() => { const d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
+      const body = JSON.stringify({ token: meToken, prize: prize.id, day });
+      const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 12000) : null;
+      fetch(API_ROOT + "/api/prize-request", { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: ctl ? ctl.signal : undefined })
+        .then((res) => res.json().catch(() => null).then((j) => ({ res, j })))
+        .then(({ res, j }) => {
+          if (timer) clearTimeout(timer);
+          if (!res.ok || !j || !j.ok) {
+            if (j && j.balance != null && Number.isFinite(Number(j.balance))) setMeApi((prev) => Object.assign({}, prev || {}, { balance: Number(j.balance) }));
+            const raw = j && (j.message || j.error) ? String(j.message || j.error) : "";
+            throw new Error(/[\u0600-\u06FF]/.test(raw) ? raw : "fail");
+          }
+          if (j.balance != null && Number.isFinite(Number(j.balance))) setMeApi((prev) => Object.assign({}, prev || {}, { balance: Number(j.balance) }));
+          const next = new Set(requestedIds);
+          next.add(prize.id);
+          setRequestedIds(next);
+          skipToast("تم — طلب «" + prize.name + "» وصل للإدارة", "ok");
+        })
+        .catch((e) => {
+          if (timer) clearTimeout(timer);
+          const m = String(e && e.message || "");
+          skipToast(m && m !== "fail" ? m : "مش قادر أبعت الطلب دلوقتي — اتأكد من النت وجرّب تاني", "err");
+        })
+        .then(() => { setReqBusy(""); });
+    };
+    const declinePrize = (prize) => {
+      if (skipBusy) return;
+      if (!meToken && mePlayerId == null) return;
+      setSkipBusy(prize.id);
+      const optimistic = new Set(skippedIds);
+      optimistic.add(prize.id);
+      setSkippedIds(optimistic);
+      const day = (() => { const d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
+      const body = JSON.stringify({ token: meToken || "", uid: meToken || meName || "", playerId: mePlayerId, prize: prize.id, cost: prize.points, day });
+      const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 12000) : null;
+      const send = (path) => fetch(API_ROOT + path, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: ctl ? ctl.signal : undefined });
+      send("/api/decline")
+        .then((res) => (res.status === 401 || res.status === 404 ? send("/decline") : res))
+        .then((res) => res.json().catch(() => null).then((j) => ({ res, j })))
+        .then(({ res, j }) => {
+          if (timer) clearTimeout(timer);
+          if (!res.ok || !j || !j.ok) {
+            if (res.status === 401 || res.status === 403) throw new Error("unauth");
+            throw new Error("fail");
+          }
+          if (j.balance != null && Number.isFinite(Number(j.balance))) setMeApi((prev) => Object.assign({}, prev || {}, { balance: Number(j.balance) }));
+          skipToast("تم — «" + prize.name + "» اتسجلت مش عايزها", "ok");
+        })
+        .catch((e) => {
+          if (timer) clearTimeout(timer);
+          const m = String(e && e.message || "");
+          if (m === "unauth") skipToast("«" + prize.name + "» لسه مش متسجلة على السيرفر — سجّل دخول تاني وجرّب", "err");
+          else skipToast("«" + prize.name + "» لسه مش متسجلة على السيرفر — جرّب تدوس عليها تاني", "err");
+        })
+        .then(() => { setSkipBusy(""); });
+    };
+    const progressPoints = mePoints != null ? meBalance : topBalance;
     const podium = (0, import_react30.useMemo)(() => {
       const spots = [1, 0, 2];
       const cards = [];
@@ -13294,6 +13564,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return cards;
     }, [ranking]);
     const rest = (0, import_react30.useMemo)(() => ranking.slice(3), [ranking]);
+    const teams = (0, import_react30.useMemo)(() => {
+      const map = /* @__PURE__ */ new Map();
+      (board.players || []).forEach((player) => {
+        const name = String(player?.team ?? "").trim();
+        if (!name) return;
+        const entry = map.get(name) ?? { name, points: 0, members: 0 };
+        entry.points += Number(player.points) || 0;
+        entry.members += 1;
+        map.set(name, entry);
+      });
+      return [...map.values()].sort((a, b) => b.points - a.points || a.name.localeCompare(b.name, "ar"));
+    }, [board.players]);
     const [query, setQuery] = (0, import_react30.useState)("");
     const rankedAll = (0, import_react30.useMemo)(() => ranking.map((player, index) => ({ player, rank: index + 1 })), [ranking]);
     const restView = (0, import_react30.useMemo)(() => {
@@ -13322,11 +13604,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const weeklyRestSize = weeklyRest.length <= 9 ? 30 : weeklyRest.length <= 11 ? 26 : 23;
     const restSize = rest.length <= 9 ? 30 : rest.length <= 11 ? 26 : 23;
     const nextPrize = (0, import_react30.useMemo)(() => {
-      const ahead = PRIZES.filter((prize) => prize.points > topPoints).sort((a, b) => a.points - b.points);
+      const ahead = PRIZES.filter((prize) => prize.points > progressPoints && !skippedIds.has(prize.id)).sort((a, b) => a.points - b.points);
       return ahead[0] ?? null;
-    }, [topPoints]);
-    const toNext = nextPrize ? Math.max(0, nextPrize.points - topPoints) : 0;
-    const prizeProgress = nextPrize ? Math.min(100, Math.max(2, topPoints / nextPrize.points * 100)) : 100;
+    }, [progressPoints, skippedIds]);
+    const toNext = nextPrize ? Math.max(0, nextPrize.points - progressPoints) : 0;
+    const prizeProgress = nextPrize ? Math.min(100, Math.max(2, progressPoints / nextPrize.points * 100)) : 100;
     const leftMs = Math.max(0, LEAGUE_END_MS - clock);
     const daysLeft = Math.floor(leftMs / 864e5);
     const hoursLeft = Math.floor(leftMs % 864e5 / 36e5);
@@ -13341,14 +13623,39 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "lg-logo", src: logo_default, alt: "", "aria-hidden": "true" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u062F\u0648\u0631\u064A \u0627\u0644\u0645\u0645\u0644\u0643\u0629", fact: "6 \u0634\u0647\u0648\u0631 - \u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u062A\u062A\u062C\u0645\u0639" }),
+        IS_APP ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", {
+          type: "button",
+          className: "lg-menu-head",
+          "aria-label": "\u0627\u0644\u0642\u0627\u0626\u0645\u0629",
+          "aria-haspopup": "menu",
+          onClick: function () { if (window.__dawriOpenMenu) window.__dawriOpenMenu(); },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true" })
+          ]
+        }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", {
+          className: "lg-map-head",
+          href: VENUE_MAP_URL,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          "aria-label": "\u0627\u0641\u062A\u062D \u0645\u0648\u0642\u0639 \u0627\u0644\u0635\u0627\u0644\u0629 \u0639\u0644\u0649 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z", fill: "currentColor" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0644\u0649 \u0627\u0644\u062E\u0631\u064A\u0637\u0629" })
+          ]
+        }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-status", children: [
-          board.mode === "sheet" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-live", "data-mode": board.mode, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "lg-live-dot", "aria-hidden": "true" }),
-            "\u0645\u0628\u0627\u0634\u0631"
-          ] }, `live-${live.seq}`) : null,
+          board.mode === "sheet" || isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-live-group", "data-off": isUnavailable ? "true" : "false", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-live", "data-mode": board.mode, "data-off": isUnavailable ? "true" : "false", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { className: "lg-live-dot", "aria-hidden": "true" }),
+              "\u0645\u0628\u0627\u0634\u0631"
+            ] }, `live-${live.seq}`),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "lg-refresh", "aria-label": "\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0623\u0631\u0642\u0627\u0645", title: "\u062A\u062D\u062F\u064A\u062B", onClick: () => { void load(); }, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5", fill: "none", stroke: "currentColor", strokeWidth: "2.1", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+            isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-live-hint", children: "\u0627\u0636\u063A\u0637 \u0644\u0644\u062A\u062D\u062F\u064A\u062B" }) : null
+          ] }) : null,
           isDemo ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "demo", children: "\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629" }) : null,
           isSnapshot ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "snapshot", children: "\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0642\u062F\u064A\u0645\u0629 \u2014 \u0622\u062E\u0631 \u062A\u062D\u062F\u064A\u062B " + (function(v){var d=new Date(v||Date.now());return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)})(board.updatedAt) }) : null,
-          isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-badge", "data-mode": "offline", children: "\u0645\u0634 \u0645\u062A\u0627\u062D" }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-countdown", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { children: "\u0622\u062E\u0631 \u0627\u0644\u062F\u0648\u0631\u064A" }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
@@ -13359,31 +13666,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               " \u0633\u0627\u0639\u0629"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "lg-cta lg-cta--head", href: SIGNUP_URL, target: "_blank", rel: "noopener noreferrer", children: [
-            "\u0633\u062C\u0644 \u0627\u0644\u0622\u0646",
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
-          ] })
+          null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
-          "a",
-          {
-            className: "lg-map-head",
-            href: VENUE_MAP_URL,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            "aria-label": "\u0627\u0641\u062A\u062D \u0645\u0648\u0642\u0639 \u0627\u0644\u0635\u0627\u0644\u0629 \u0639\u0644\u0649 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-                "path",
-                {
-                  d: "M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z",
-                  fill: "currentColor"
-                }
-              ) }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0644\u0649 \u0627\u0644\u062E\u0631\u064A\u0637\u0629" })
-            ]
-          }
-        )
       ] }),
       beforeStart ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-startband", role: "status", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-startband-label", children: "\u0628\u062F\u0627\u064A\u0629 \u0627\u0644\u062F\u0648\u0631\u064A \u0628\u0639\u062F" }),
@@ -13460,27 +13744,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       player.name
                     );
                   }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress", "data-me": mePoints != null ? "true" : "false", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress-row", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-progress-who", children: [
-                        "\u0627\u0644\u0645\u062A\u0635\u062F\u0631 ",
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: leader ?? "\u2014" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-progress-pts", children: [
-                          formatPoints(topPoints),
-                          " \u0646\u0642\u0637\u0629"
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-left", children: nextPrize ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-                        "\u0641\u0627\u0636\u0644 ",
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-who", children: mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+                        "معاك ",
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(progressPoints) }),
+                        " من ",
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(nextPrize ? nextPrize.points : progressPoints) }),
+                        " نقطة"
+                      ] }) : "سجل دخولك عشان تشوف تقدمك" }),
+                      mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-progress-left", children: nextPrize ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+                        "محتاج ",
                         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(toNext) }),
-                        " \u0646\u0642\u0637\u0629 \u0639\u0644\u0649 ",
-                        nextPrize.name,
-                        " (",
-                        formatPoints(nextPrize.points),
-                        ")"
-                      ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "\u0648\u0635\u0644 \u0644\u0623\u0643\u0628\u0631 \u062C\u0627\u064A\u0632\u0629" }) })
+                        " كمان"
+                      ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: "وصل لأكبر جايزة" }) }) : null
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-progress-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { style: { width: `${prizeProgress}%` } }) })
+                    mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-progress-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { style: { width: `${prizeProgress}%` } }) }) : null,
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-progress-prize", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+                        "الجايزة الجاية: ",
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: nextPrize ? nextPrize.name : "أكبر جايزة في السلم" })
+                      ] }),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-progress-leader", children: [
+                        "المتصدر ",
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: leader ?? "—" })
+                      ] })
+                    ] })
                   ] }),
                   board.players.length > 12 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "lg-search", type: "search", value: query, placeholder: "\u062F\u0648\u0651\u0631 \u0639\u0644\u0649 \u0627\u0633\u0645 \u0644\u0627\u0639\u0628", "aria-label": "\u0628\u062D\u062B \u0628\u0627\u0644\u0627\u0633\u0645", onChange: (event) => setQuery(event.target.value), style: { width: "100%", boxSizing: "border-box", margin: "0 0 10px", padding: "10px 14px", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.06)", color: "inherit", font: "inherit", fontSize: "18px", direction: "rtl" } }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-list", ref: listRef, "data-size": restSize, style: { maxHeight: "46vh", overflowY: "auto", overscrollBehavior: "contain", justifyContent: "flex-start" }, children: restView.map(({ player, rank }) => {
@@ -13526,6 +13815,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       player.name
                     );
                   }) })
+                ] }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "teams", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel lg-panel-rank", "data-empty": teams.length === 0 ? "true" : "false", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel-head", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: "ترتيب الفرق" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: teams.length === 0 ? "لسه مفيش فرق" : `${teams.length} فريق` })
+                  ] }),
+                  teams.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-empty", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-empty-title", children: "لسه مفيش فرق مسجلة" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-empty-sub", children: "أول ما يتكتب اسم الفريق في الشيت، ترتيب الفرق هيظهر هنا." })
+                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-list", "data-size": teams.length <= 9 ? 30 : teams.length <= 11 ? 26 : 23, style: { maxHeight: "46vh", overflowY: "auto", overscrollBehavior: "contain", justifyContent: "flex-start" }, children: teams.map((team, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+                    "div",
+                    {
+                      className: "lg-entry",
+                      "data-rank": index + 1,
+                      style: { "--lg-hue": hueOf(team.name) },
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-rank", "aria-label": `المركز ${index + 1}`, children: index + 1 }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-avatar", "aria-hidden": "true", children: initialOf(team.name) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-name-wrap", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-name", children: team.name }),
+                          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-team-members", children: team.members === 1 ? "لاعب واحد" : team.members === 2 ? "لاعبين" : `${team.members} لاعبين` })
+                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-points", children: formatPoints(team.points) })
+                      ]
+                    },
+                    team.name
+                  )) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "lg-teams-note", children: "الترتيب بمجموع نقاط لاعيبة كل فريق. اللي ملهوش فريق مش بيظهر هنا." })
                 ] }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "weekly", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel lg-panel-rank", "data-empty": weeklyRanking.length === 0 ? "true" : "false", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel-head", children: [
@@ -13577,32 +13894,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     )) })
                   ] })
                 ] }) }),
-                ...PRIZES.map((prize) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "prize", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel", children: [
+                ...LADDER_CHUNKS.map((chunk, chunkIndex) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "ladder", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel-head", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: prize.name }),
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: prize.note })
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: "سلم الجوايز" }),
+                    /* @__PURE__ */ LADDER_CHUNKS.length > 1 && (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: `${chunkIndex + 1} من ${LADDER_CHUNKS.length}` })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-prize-hero", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-prize-facts", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-prize-big", children: [
-                        formatPoints(prize.points),
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "\u0646\u0642\u0637\u0629" })
+                  mePoints != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-ladder-total", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-total-lbl", children: "مجموعك من أول الموسم" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-total-val", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: formatPoints(meTotalPoints) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "نقطة" })
+                    ] })
+                  ] }) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-ladder", "data-n": chunk.length, children: chunk.map((prize) => {
+                    const level = PRIZES.indexOf(prize) + 1;
+                    const nextTargetPoints = meBalance == null ? null : (PRIZES.filter((p) => p.points > meBalance && !skippedIds.has(p.id)).sort((a, b) => a.points - b.points)[0] || {}).points || null;
+                    const isTaken = meBalance != null && meTakenIds.has(prize.id);
+                    const isReached = meBalance != null && meBalance >= prize.points;
+                    const isSkipped = meBalance != null && skippedIds.has(prize.id);
+                    const isRequested = requestedIds.has(prize.id);
+                    const canRequest = meBalance != null && isReached && !isTaken && !isSkipped && !isRequested && mePlayerId != null && !!meToken;
+                    const showSkip = meBalance != null && (isSkipped || isReached && !isTaken && !isRequested);
+                    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-ladder-row", "data-top": prize.points >= 7500 ? "true" : "false", role: "button", tabIndex: 0, "aria-label": prize.name, onClick: () => { if (window.__dawriOpenPrize) window.__dawriOpenPrize(prize); }, onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (window.__dawriOpenPrize) window.__dawriOpenPrize(prize); } }, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-thumb", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "lg-ladder-photo", src: prize.photo.replace("photo-", "thumb-"), alt: "", loading: "lazy", decoding: "async", width: 58, height: 58 }),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "lg-ladder-badge", children: level })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-prize-teaser", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { "aria-hidden": "true", children: "\u2726" }),
-                        "\u0648\u062C\u0648\u0627\u064A\u0632 \u062A\u0627\u0646\u064A\u0629 \u0643\u062A\u064A\u0631",
-                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { "aria-hidden": "true", children: "\u2726" })
-                      ] })
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("figure", { className: "lg-prize-shot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { src: prize.photo, alt: prize.name, loading: "lazy", decoding: "async" }) })
-                  ] })
-                ] }) }, prize.id)),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-name", children: prize.name }),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-pts", children: [
+                        formatPoints(prize.points),
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: "نقطة" })
+                      ] }),
+                      meBalance != null && (isTaken || isRequested || isSkipped || isReached || prize.points === nextTargetPoints) ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "lg-ladder-prog", "data-done": isReached && !isTaken && !isSkipped && !isRequested ? "true" : "false", "data-taken": isTaken ? "true" : "false", "data-skip": isSkipped ? "true" : "false", "data-req": isRequested ? "true" : "false", "data-near": meBalance != null && !isReached && prize.points > 0 && meBalance / prize.points >= 0.8 ? "true" : "false", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-txt", children: isTaken ? "استلمت ✓" : isRequested ? "طلبك عند الإدارة" : isSkipped ? "مش عايزها — كمّل" : isReached ? "وصلت ✓" : `فاضلك ${formatPoints(Math.max(0, prize.points - meBalance))} نقطة` }),
+                        canRequest ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "lg-req-btn", disabled: reqBusy === prize.id, onClick: (event) => { event.stopPropagation(); if (reqBusy !== prize.id) requestPrize(prize); }, onKeyDown: (event) => { event.stopPropagation(); }, children: reqBusy === prize.id ? "ببعت…" : "اطلبها" }) : null,
+                        showSkip && mePlayerId != null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "lg-skip-btn", "data-on": isSkipped ? "true" : "false", disabled: isSkipped || skipBusy === prize.id, onClick: (event) => { event.stopPropagation(); if (!isSkipped && skipBusy !== prize.id) declinePrize(prize); }, onKeyDown: (event) => { event.stopPropagation(); }, children: isSkipped ? "مش عايزها ✓" : skipBusy === prize.id ? "بسجّل…" : "مش عايزها" }) : null,
+                        isReached || isTaken || isSkipped || isRequested ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-ladder-prog-track", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.min(100, Math.max(0, meBalance / prize.points * 100))}%` } }) })
+                      ] }) : null
+                    ] }, prize.id);
+                  }) })
+                ] }) }, `ladder-${chunkIndex}`)),
                 ...POINT_CHUNKS.map((chunk, chunkIndex) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "lg-slide", "data-slide": "points", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lg-panel-head", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: "\u0627\u0644\u0646\u0642\u0637" }),
                     POINT_CHUNKS.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: `${chunkIndex + 1} \u0645\u0646 ${POINT_CHUNKS.length}` })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-rules", children: chunk.map((rule, index) => {
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-rules", "data-n": chunk.length, children: chunk.map((rule, index) => {
                     const n = chunkIndex * POINTS_PER_SLIDE + index + 1;
                     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("article", { className: "lg-rule", "data-n": n, children: [
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-rule-n", children: n }),
@@ -13618,7 +13955,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "lg-panel-title", children: "\u0627\u0644\u0642\u0648\u0627\u0646\u064A\u0646" }),
                     RULE_CHUNKS.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-panel-note", children: `${chunkIndex + 1} \u0645\u0646 ${RULE_CHUNKS.length}` })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-rules", children: chunk.map((rule, index) => {
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-rules", "data-n": chunk.length, children: chunk.map((rule, index) => {
                     const n = chunkIndex * RULES_PER_SLIDE + index + 1;
                     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("article", { className: "lg-rule", "data-n": n, children: [
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-rule-n", children: n }),
@@ -13653,10 +13990,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "lg-qr-hint", children: "\u0635\u0648\u0651\u0628 \u0643\u0627\u0645\u064A\u0631\u0627 \u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0639\u0644\u0649 \u0627\u0644\u0643\u0648\u062F" })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "lg-cta-row", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "lg-cta", href: SIGNUP_URL, target: "_blank", rel: "noopener noreferrer", children: [
-                    "\u0633\u062C\u0644 \u0627\u0644\u0622\u0646",
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
-                  ] }) })
                 ] }) })
               ])
             }

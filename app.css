@@ -5021,7 +5021,8 @@ body .file-card {
   position: relative;
   box-sizing: border-box;
   max-width: none;
-  min-height: 980px;
+  min-height: min(980px, 100vh);
+  min-height: min(980px, 100dvh);
   padding: 18px 44px 12px;
   gap: 14px;
   background:
@@ -7399,5 +7400,1491 @@ body .file-card > *:not(.lg-bg):not(.lg-veil) {
   body:has(#dawri-live-pill) #root {
     height: calc(100% - 60px) !important;
     min-height: 0 !important;
+  }
+}
+
+/* ===== v65: سلم الجوايز + ترتيب الفرق + تظبيط الشاشات ===== */
+/* سلم الجوايز: صفوف نضيفة بدل صور الجوايز القديمة */
+.lg-ladder {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 0;
+  padding: 2px 4px 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.lg-ladder-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  flex: 0 0 auto;
+  min-height: 56px;
+  padding: 8px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(124, 160, 255, 0.14);
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+  overflow: hidden;
+}
+.lg-ladder-n {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(61, 255, 207, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(61, 255, 207, 0.32);
+  color: var(--lg-mint);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.lg-ladder-name {
+  font-family: var(--file-font-display);
+  font-size: 27px;
+  line-height: 1.2;
+  color: #f4f8ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lg-ladder-pts {
+  color: var(--lg-gold);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lg-ladder-pts small {
+  margin-inline-start: 7px;
+  color: #9fb0d2;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lg-ladder-row[data-top="true"] {
+  border-color: rgba(255, 211, 92, 0.45);
+  background: linear-gradient(to left, rgba(255, 211, 92, 0.16), rgba(255, 211, 92, 0.03));
+}
+.lg-ladder-row[data-top="true"] .lg-ladder-n {
+  background: rgba(255, 211, 92, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 211, 92, 0.42);
+  color: var(--lg-gold);
+}
+
+/* ترتيب الفرق: عدد اللاعبين جنب اسم الفريق */
+.lg-team-members {
+  color: #8ea3c8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* شاشة النقط: أربع صفوف كانت بتتقص من تحت */
+.lg-rules[data-n="4"] {
+  gap: 12px;
+}
+.lg-rules[data-n="4"] .lg-rule {
+  padding: 12px 24px;
+  gap: 18px;
+}
+.lg-rules[data-n="4"] .lg-rule-title {
+  margin-bottom: 4px;
+  font-size: 34px;
+}
+.lg-rules[data-n="4"] .lg-rule-text {
+  font-size: 21px;
+  line-height: 1.4;
+}
+.lg-rules[data-n="4"] .lg-rule-n {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+}
+.lg-rules[data-n="4"] .lg-rule::after {
+  font-size: 120px;
+}
+
+/* شريط «اسحب» كان ثابت فوق المحتوى — بقى في صف التنقل تحت */
+.lg-swipe-hint {
+  position: static;
+  transform: none;
+}
+
+@media (max-width: 1000px) {
+  .lg-ladder {
+    gap: 6px;
+  }
+  .lg-ladder-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 7px 12px;
+  }
+  .lg-ladder-n {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .lg-ladder-name {
+    font-size: 19px;
+  }
+  .lg-ladder-pts {
+    font-size: 21px;
+  }
+  .lg-ladder-pts small {
+    margin-inline-start: 4px;
+    font-size: 11px;
+  }
+  .lg-team-members {
+    font-size: 12px;
+  }
+  .lg-rules[data-n="4"] .lg-rule-title {
+    font-size: 24px;
+  }
+  .lg-rules[data-n="4"] .lg-rule-text {
+    font-size: 17px;
+  }
+}
+.lg-teams-note {
+  margin: 10px 4px 0;
+  color: #8ea3c8;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .lg-teams-note {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+.lg-slide[data-slide="teams"] .lg-list {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+}
+
+/* v65 — خلي الشاشة كلها تدخل في ارتفاع الشاشة عشان شريط التنقل ما ينزلش تحت */
+@media (min-width: 1001px) {
+  body .file-card {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100vh;
+    max-height: 100dvh;
+  }
+}
+@media (min-width: 1001px) and (min-height: 861px) and (max-height: 1000px) {
+  body .file-card { padding: 12px 34px 10px; gap: 10px; }
+  .lg-ladder-thumb { width: 38px; height: 38px; }
+  .lg-ladder-badge { min-width: 17px; height: 17px; font-size: 10px; }
+  body .file-title { font-size: 40px; }
+  body .file-fact { font-size: 17px; }
+  .lg-panel { padding: 10px 18px 12px; gap: 8px; }
+  .lg-ladder-row { min-height: 46px; }
+  .lg-ladder-name { font-size: 18px; }
+  .lg-ladder-pts { font-size: 19px; }
+  .lg-podium { height: 165px; }
+  .lg-navbar { min-height: 48px; }
+}
+@media (min-width: 1001px) and (max-height: 860px) {
+  body .file-card { padding: 10px 26px 8px; gap: 8px; }
+  .lg-ladder-thumb { width: 34px; height: 34px; }
+  .lg-ladder-badge { min-width: 16px; height: 16px; font-size: 9.5px; }
+  body .file-title { font-size: 33px; }
+  body .file-fact { font-size: 15px; }
+  .lg-panel { padding: 8px 16px 10px; gap: 6px; }
+  .lg-ladder-row { min-height: 39px; }
+  .lg-ladder-name { font-size: 16px; }
+  .lg-ladder-pts { font-size: 17px; }
+  .lg-ladder-n { width: 32px; height: 32px; font-size: 14px; }
+  .lg-podium { height: 145px; }
+  .lg-navbar { min-height: 40px; }
+  .lg-bottom { padding: 4px 12px; }
+}
+@media (min-width: 1001px) and (max-height: 740px) {
+  body .file-card { padding: 8px 20px 6px; gap: 6px; }
+  body .file-title { font-size: 27px; }
+  body .file-fact { font-size: 13px; }
+  .lg-ladder-row { min-height: 34px; }
+  .lg-ladder-name { font-size: 15px; }
+  .lg-ladder-pts { font-size: 16px; }
+  .lg-ladder-n { width: 28px; height: 28px; font-size: 13px; }
+  .lg-podium { height: 120px; }
+  .lg-navbar { min-height: 34px; }
+}
+
+/* v65 — زرار قائمة التطبيق (بيظهر جوه التطبيق بدل زرار الخريطة) */
+.lg-menu-head {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid #3a3f6e;
+  background: rgba(124, 160, 255, 0.06);
+  color: #cfc8e6;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.lg-menu-head span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.lg-menu-head:hover,
+.lg-menu-head:focus-visible {
+  border-color: #5b62a8;
+  color: #fff;
+  background: rgba(124, 160, 255, 0.12);
+  outline: none;
+}
+@media (max-width: 760px) {
+  .lg-menu-head {
+    width: 42px;
+    height: 42px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+}
+
+/* v65 — تنضيف شكل صفحة الترتيب */
+.lg-slide[data-slide="rank"] .lg-list {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), rgba(0, 0, 0, 0.15) 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), rgba(0, 0, 0, 0.15) 100%);
+  padding-bottom: 6px;
+}
+.lg-slide[data-slide="rank"] .lg-search {
+  margin: 0 0 8px !important;
+  padding: 8px 14px !important;
+  font-size: 15px !important;
+  border-radius: 999px !important;
+  background: rgba(124, 160, 255, 0.07) !important;
+  border: 1px solid rgba(124, 160, 255, 0.16) !important;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+.lg-slide[data-slide="rank"] .lg-search::placeholder {
+  color: #8ea3c8;
+}
+.lg-slide[data-slide="rank"] .lg-search:focus {
+  border-color: rgba(255, 211, 92, 0.55) !important;
+}
+.lg-slide[data-slide="rank"] .lg-progress {
+  padding: 8px 14px 9px;
+  gap: 6px;
+}
+.lg-slide[data-slide="rank"] .lg-entry {
+  gap: 12px;
+  padding-inline: 12px;
+}
+
+/* v65 — شعار المملكة أوضح في الهيدر والخلفية */
+.lg-logo {
+  filter: drop-shadow(0 0 16px rgba(255, 196, 46, 0.42)) brightness(1.05) contrast(1.03);
+  box-shadow: 0 0 0 2px rgba(255, 211, 92, 0.5), 0 0 52px rgba(255, 196, 46, 0.3);
+}
+@media (min-width: 1001px) {
+  .lg-logo {
+    width: 112px;
+    height: 112px;
+  }
+}
+.lg-bg {
+  opacity: 0.36;
+  filter: contrast(1.05) saturate(1.05);
+}
+
+/* v65 — شريط تقدم اللاعب على الجايزة الجاية */
+.lg-progress-prize {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+  font-size: 15px;
+  color: #9fb0d2;
+}
+.lg-progress-prize b {
+  color: var(--lg-gold);
+  font-weight: 800;
+}
+.lg-progress-leader {
+  color: #7d8dae;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.lg-progress-leader b {
+  color: #cfdcf5;
+  font-weight: 700;
+}
+.lg-progress-who b {
+  color: var(--lg-mint);
+}
+@media (max-width: 1000px) {
+  .lg-progress-prize {
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .lg-progress-leader {
+    font-size: 12.5px;
+  }
+}
+
+/* v65 — صورة مصغّرة جوه دايرة كل جايزة */
+.lg-ladder-thumb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  display: block;
+}
+.lg-ladder-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #101a30;
+  box-shadow: 0 0 0 2px rgba(255, 211, 92, 0.5), 0 0 12px rgba(255, 196, 46, 0.18);
+}
+.lg-ladder-badge {
+  position: absolute;
+  inset-inline-start: -5px;
+  bottom: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #0b1424;
+  border: 1px solid rgba(255, 211, 92, 0.6);
+  color: #ffd35c;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 1001px) and (max-height: 860px) {
+  .lg-ladder-thumb { width: 38px; height: 38px; }
+  .lg-ladder-badge { min-width: 17px; height: 17px; font-size: 10px; }
+}
+@media (min-width: 1001px) and (max-height: 740px) {
+  .lg-ladder-thumb { width: 34px; height: 34px; }
+  .lg-ladder-badge { min-width: 16px; height: 16px; font-size: 9.5px; }
+}
+@media (max-width: 1000px) {
+  .lg-ladder-thumb { width: 40px; height: 40px; }
+}
+.lg-ladder-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.lg-ladder-row {
+  min-height: 0;
+  padding-block: 5px;
+}
+@media (min-width: 1001px) and (max-height: 1000px) {
+  .lg-ladder-row { padding-block: 3px; }
+}
+
+/* v65 — «مباشر» + زرار تحديث دايرة + حالة التوقف */
+.lg-live-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-live[data-off="true"] {
+  border-color: rgba(255, 196, 46, 0.62);
+  background: rgba(255, 196, 46, 0.14);
+  color: #ffd35c;
+  animation: none;
+}
+.lg-live[data-off="true"] .lg-live-dot {
+  background: #ffc42e;
+  box-shadow: 0 0 10px rgba(255, 196, 46, 0.7);
+}
+.lg-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid rgba(61, 255, 207, 0.42);
+  background: rgba(61, 255, 207, 0.1);
+  color: var(--lg-mint);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.lg-refresh svg {
+  width: 17px;
+  height: 17px;
+}
+.lg-refresh:hover,
+.lg-refresh:focus-visible {
+  background: rgba(61, 255, 207, 0.2);
+  border-color: rgba(61, 255, 207, 0.7);
+  outline: none;
+}
+.lg-refresh:active {
+  transform: rotate(-90deg);
+}
+.lg-live-group[data-off="true"] .lg-refresh {
+  border-color: rgba(255, 196, 46, 0.6);
+  background: rgba(255, 196, 46, 0.14);
+  color: #ffd35c;
+}
+.lg-live-hint {
+  color: #ffc42e;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  .lg-refresh { width: 30px; height: 30px; }
+  .lg-refresh svg { width: 15px; height: 15px; }
+  .lg-live-hint { font-size: 12px; }
+}
+.lg-ladder-row { cursor: pointer; }
+.lg-ladder-row:active { background: rgba(255, 211, 92, 0.1); }
+.lg-ladder-row:focus-visible { outline: 2px solid rgba(255, 211, 92, 0.6); outline-offset: 2px; }
+
+/* شريط تقدم صغير تحت كل جايزة في السلم — بنقاط اللاعب نفسه */
+.lg-ladder-row {
+  position: relative;
+  min-height: 0;
+  padding: 5px 20px 21px;
+}
+.lg-ladder-prog {
+  position: absolute;
+  inset-inline: 20px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.lg-ladder-prog-track {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.13);
+  overflow: hidden;
+}
+.lg-ladder-prog-track > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3dffcf, #9bf7e6);
+}
+.lg-ladder-prog-txt {
+  flex: 0 0 auto;
+  color: #c6d5ec;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lg-ladder-prog[data-done="true"] .lg-ladder-prog-track > i {
+  background: linear-gradient(90deg, #ffd35c, #ffb52e);
+}
+.lg-ladder-prog[data-done="true"] .lg-ladder-prog-txt {
+  color: var(--lg-gold);
+  font-weight: 800;
+}
+.lg-ladder-prog[data-taken="true"] .lg-ladder-prog-txt {
+  color: rgba(198, 213, 236, 0.66);
+  font-weight: 700;
+}
+.lg-ladder-prog[data-skip="true"] .lg-ladder-prog-txt {
+  color: rgba(198, 213, 236, 0.6);
+  font-weight: 700;
+}
+.lg-skip-btn {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: #dbe6f7;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-skip-btn[data-on="true"] {
+  border-color: rgba(255, 211, 92, 0.55);
+  color: var(--lg-gold);
+  background: rgba(255, 211, 92, 0.1);
+}
+@media (max-width: 1000px) {
+  .lg-ladder-row {
+    padding: 4px 12px 18px;
+  }
+  .lg-ladder-prog {
+    inset-inline: 12px;
+    bottom: 4px;
+    gap: 7px;
+  }
+  .lg-ladder-prog-track {
+    height: 4px;
+    min-width: 36px;
+  }
+  .lg-ladder-prog-txt {
+    font-size: 12.5px;
+  }
+}
+/* السلم بشريط التقدم محتاج صفوف أقصر على الشاشات المتوسطة عشان الـ9 صفوف تفضل ظاهرة */
+@media (min-width: 1001px) and (max-height: 1000px) {
+  .lg-ladder {
+    gap: 6px;
+  }
+  .lg-ladder-row {
+    padding: 4px 18px 19px;
+  }
+  .lg-ladder-thumb {
+    width: 36px;
+    height: 36px;
+  }
+  .lg-ladder-name {
+    font-size: 21px;
+  }
+  .lg-ladder-pts {
+    font-size: 23px;
+  }
+  .lg-ladder-prog {
+    inset-inline: 18px;
+    bottom: 5px;
+  }
+  .lg-ladder-prog-txt {
+    font-size: 13px;
+  }
+}
+
+/* شاشات اللابتوب القصيرة: صفوف أقصر عشان الـ9 صفوف تفضل ظاهرة مع شريط التقدم */
+@media (min-width: 1001px) and (max-height: 860px) {
+  .lg-ladder {
+    gap: 4px;
+  }
+  .lg-ladder-row {
+    padding: 3px 16px 16px;
+  }
+  .lg-ladder-thumb {
+    width: 30px;
+    height: 30px;
+  }
+  .lg-ladder-badge {
+    min-width: 15px;
+    height: 15px;
+    font-size: 9px;
+  }
+  .lg-ladder-name {
+    font-size: 16px;
+  }
+  .lg-ladder-pts {
+    font-size: 18px;
+  }
+  .lg-ladder-prog {
+    inset-inline: 16px;
+    bottom: 3px;
+    gap: 8px;
+  }
+  .lg-ladder-prog-track {
+    height: 4px;
+  }
+  .lg-ladder-prog-txt {
+    font-size: 10px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  .lg-ladder {
+    gap: 3px;
+  }
+  .lg-ladder-row {
+    padding: 2px 14px 15px;
+  }
+  .lg-ladder-thumb {
+    width: 26px;
+    height: 26px;
+  }
+  .lg-ladder-name {
+    font-size: 15px;
+  }
+  .lg-ladder-pts {
+    font-size: 16px;
+  }
+  .lg-ladder-prog {
+    inset-inline: 14px;
+    bottom: 2px;
+    gap: 6px;
+  }
+  .lg-ladder-prog-track {
+    height: 3px;
+  }
+  .lg-ladder-prog-txt {
+    font-size: 9.5px;
+  }
+}
+
+/* v68 — كل قسم صفحة واحدة: المحتوى بيتنزل لتحت بدل ما يتقسم على سلايدات */
+.lg-ladder,
+.lg-rules,
+.lg-list,
+.lg-join-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  justify-content: flex-start;
+  scrollbar-width: thin;
+  scroll-padding-block: 6px;
+}
+.lg-ladder-row {
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 8px 20px 22px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 86px;
+}
+.lg-ladder-thumb {
+  width: 58px;
+  height: 58px;
+}
+.lg-ladder-thumb img.lg-ladder-photo {
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px rgba(255, 211, 92, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35);
+  background: #101a30;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-row {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 7px 12px 20px;
+  }
+  .lg-ladder-thumb {
+    width: 52px;
+    height: 52px;
+  }
+  .lg-rules {
+    gap: 12px;
+  }
+}
+/* زر التسجيل + شيب الحساب جوه بلوك الثلاث شروط */
+.lg-rules-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 10px 4px 2px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(124, 160, 255, 0.14);
+}
+.lg-rules-cta .lg-cta {
+  flex: 0 0 auto;
+}
+.lg-rules-cta .dg-chip {
+  margin: 0;
+}
+.lg-rules-cta {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.lg-rules-cta .dg-chip {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+.lg-ladder-thumb img.lg-ladder-photo {
+  width: 100%;
+  height: 100%;
+}
+/* مجموع اللاعب الكلي فوق سلم الجوايز */
+.lg-ladder-total {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 4px 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 211, 92, 0.35);
+  background: linear-gradient(180deg, rgba(255, 211, 92, 0.14), rgba(255, 211, 92, 0.05));
+  color: #ffe6a6;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.lg-ladder-total b {
+  color: #ffd35c;
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-total { font-size: 15px; padding: 9px 12px; }
+  .lg-ladder-total b { font-size: 23px; }
+}
+/* الرصيد + المجموع الكلي */
+.lg-ladder-total {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.lg-ladder-total-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.lg-ladder-total-lbl {
+  color: #b9c8e2;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.lg-ladder-total b {
+  color: #ffd35c;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.lg-ladder-total small {
+  color: #9fb0d2;
+  font-size: 11px;
+  font-weight: 600;
+}
+.lg-ladder-total-sep {
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 211, 92, 0.28);
+}
+@media (max-width: 1000px) {
+  .lg-ladder-total b { font-size: 23px; }
+  .lg-ladder-total-lbl { font-size: 12px; }
+}
+.lg-ladder-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  grid-template-columns: none;
+}
+.lg-ladder-total-lbl {
+  color: #c8d5ea;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.lg-ladder-total-val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.lg-ladder-total-val b {
+  color: #ffd35c;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.lg-ladder-total-val small {
+  color: #9fb0d2;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lg-ladder-prog-txt b {
+  color: #ffd35c;
+  font-weight: 800;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-total-val b { font-size: 27px; }
+}
+/* اسم الجايزة ينزل سطرين بدل ما يتقص */
+.lg-ladder-name {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: clip;
+  line-height: 1.18;
+}
+@media (max-width: 1000px) {
+  .lg-ladder-name { font-size: 19px; }
+}
+
+/* زر «اطلبها» — طلب الجايزة من الإدارة */
+.lg-req-btn {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 4px 11px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 211, 92, 0.6);
+  background: rgba(255, 211, 92, 0.16);
+  color: #ffd35c;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-req-btn[disabled] { opacity: 0.55; }
+.lg-req-btn + .lg-skip-btn { margin-inline-start: 6px; }
+.lg-skip-btn + .lg-req-btn { margin-inline-start: 6px; }
+.lg-ladder-prog[data-req="true"] .lg-ladder-prog-txt { color: var(--lg-gold); font-weight: 800; }
+
+/* سطر الحالة مع زرين: لازم يبعد عن صورة الجايزة */
+.lg-ladder-prog { inset-inline-start: 78px; gap: 7px; }
+.lg-req-btn, .lg-skip-btn { font-size: 11.5px; padding: 3px 9px; }
+@media (min-width: 1001px) {
+  .lg-ladder-prog { inset-inline-start: 62px; }
+  .lg-req-btn, .lg-skip-btn { font-size: 12px; padding: 3px 10px; }
+}
+
+/* شريط تقدم الجايزة: أوضح وأكبر + حالة «قربت» */
+.lg-ladder-prog-track {
+  height: 8px;
+  min-width: 96px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.lg-ladder-prog-track > i {
+  border-radius: 99px;
+}
+.lg-ladder-prog-txt {
+  font-size: 14px;
+  font-weight: 800;
+  color: #dbe7fb;
+}
+.lg-ladder-prog[data-near="true"] .lg-ladder-prog-txt {
+  color: #ffd35c;
+}
+.lg-ladder-prog[data-near="true"] .lg-ladder-prog-track {
+  box-shadow: inset 0 0 0 1px rgba(255, 211, 92, 0.4);
+}
+.lg-ladder-prog[data-near="true"] .lg-ladder-prog-track > i {
+  background: linear-gradient(90deg, #ffd35c, #ffb52e);
+  box-shadow: 0 0 12px rgba(255, 211, 92, 0.75);
+}
+@media (max-width: 1000px) {
+  .lg-ladder-prog-track {
+    height: 7px;
+    min-width: 72px;
+  }
+  .lg-ladder-prog-txt {
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+}
+
+/* سلايد القوانين بعد شيل شريط الحساب: مفيش فراغ في الآخر والشكل مليان */
+.lg-slide[data-slide="rules"] {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.lg-slide[data-slide="rules"] .lg-rules {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 4px 4px 14px;
+}
+.lg-slide[data-slide="rules"] .lg-rule {
+  padding-block: 18px;
+}
+
+/* كل شريحة تاخد طول محتواها بالظبط — مفيش فراغ في آخر سلايد القوانين */
+.lg-track {
+  align-items: flex-start;
+}
+.lg-slide {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.lg-slide[data-slide="rules"] .lg-rules {
+  flex: 0 0 auto;
+}
+
+/* كروت القوانين أوضح فوق صورة الخلفية */
+.lg-slide[data-slide="rules"] .lg-rule {
+  background: linear-gradient(to left, rgba(24, 36, 60, 0.94), rgba(17, 26, 45, 0.9));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ============ v18 — تنظيم واحترافية (بدون تغيير وظائف) ============ */
+:root {
+  --v18-sp-12: 12px;
+  --v18-sp-16: 16px;
+  --v18-sp-20: 20px;
+  --v18-sp-24: 24px;
+  --v18-radius: 16px;
+  --v18-gold: #ffd35c;
+  --v18-ink: #0b1220;
+}
+
+/* كل شاشة تاخد طول الشاشة — مفيش فراغ تحت المحتوى */
+.lg-slide {
+  min-height: calc(100vh - 28px) !important;
+  box-sizing: border-box;
+  padding-bottom: var(--v18-sp-24) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--v18-sp-16);
+}
+.lg-slide > .lg-panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.lg-slide > .lg-panel > .lg-list {
+  flex: 1 1 auto;
+  justify-content: safe center;
+  padding-block: 4px;
+}
+.lg-slide > .lg-rules,
+.lg-slide > .lg-list,
+.lg-slide > .lg-join-body,
+.lg-slide > .lg-ladder {
+  flex: 1 1 auto;
+}
+
+/* عناوين الأقسام */
+.lg-panel-title {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+}
+.lg-panel-note {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #9fb0cc !important;
+}
+.lg-panel-head {
+  margin-bottom: var(--v18-sp-12) !important;
+  align-items: center !important;
+}
+
+/* الحالات: تحميل / فاضي / خطأ */
+.lg-empty {
+  padding: var(--v18-sp-24) var(--v18-sp-16) !important;
+  border-radius: var(--v18-radius) !important;
+  background: rgba(18, 28, 48, 0.6) !important;
+  border: 1px solid rgba(124, 160, 255, 0.16) !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.lg-empty-title {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #eef3ff !important;
+}
+.lg-empty-sub {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.7 !important;
+  color: #9fb0cc !important;
+  max-width: 34ch;
+}
+
+/* الأزرار: أساسي ذهبي + ثانوي مخطط، نفس المقاس */
+.lg-req-btn,
+.lg-skip-btn {
+  min-height: 30px;
+  padding: 7px 14px !important;
+  border-radius: 99px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+.lg-req-btn {
+  background: var(--v18-gold) !important;
+  border-color: var(--v18-gold) !important;
+  color: var(--v18-ink) !important;
+}
+.lg-req-btn[disabled] {
+  opacity: 0.55 !important;
+}
+.lg-skip-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #d7e2f4 !important;
+}
+.lg-refresh {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+}
+.lg-status {
+  gap: var(--v18-sp-12) !important;
+  align-items: center !important;
+}
+
+/* أيقونات بنفس الحجم والستايل */
+.lg-status svg,
+.lg-live svg,
+.lg-refresh svg,
+.lg-panel-head svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 1.9 !important;
+}
+
+/* كروت موحّدة */
+.lg-ladder-row,
+.lg-rule,
+.lg-team,
+.lg-join-card {
+  border-radius: var(--v18-radius) !important;
+}
+
+/* v18b — السلايدر بارتفاع الشاشة بالظبط، والمحتوى الطويل بيتحرك جواه (مفيش فراغ) */
+#root {
+  overflow: hidden !important;
+}
+.lg-stage,
+.lg-track {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+}
+.lg-slide {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  padding-bottom: 18px !important;
+  box-sizing: border-box !important;
+}
+.lg-slide > .lg-panel {
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex;
+  flex-direction: column;
+}
+.lg-slide > .lg-panel > .lg-list,
+.lg-slide > .lg-rules,
+.lg-slide > .lg-join-body,
+.lg-slide > .lg-ladder {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* v18c — الهيكل بارتفاع الشاشة: الهيدر فوق والسلايدر بياخد الباقي، مفيش فراغ تحت */
+main.file-card {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+/* ===== v18 — الهيدر: سطر واحد منظم ===== */
+.lg-head {
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) auto auto auto !important;
+  grid-template-areas:
+    "logo title live user menu"
+    "logo count count refresh map" !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 8px 10px !important;
+  padding: 4px 2px 10px !important;
+  border-bottom: 1px solid rgba(120, 160, 220, 0.14);
+  margin-bottom: 2px;
+}
+.lg-head > .lg-logo {
+  grid-area: logo;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  align-self: center;
+  box-shadow: 0 0 0 1.5px rgba(255, 211, 92, 0.4), 0 0 18px rgba(255, 196, 46, 0.18);
+}
+.lg-head > header.file-header,
+.lg-head > .file-header {
+  grid-area: title;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lg-head .file-title {
+  margin: 0 !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0;
+  color: #f2f7ff !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: none !important;
+}
+.lg-head .file-fact {
+  margin: 0 !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: #8ea3c6 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: none !important;
+}
+.lg-head > .lg-status {
+  display: contents !important;
+}
+.lg-head > .lg-status > .lg-live {
+  grid-area: live;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  gap: 5px !important;
+  border-radius: 999px !important;
+}
+.lg-head > .lg-status .lg-live-dot {
+  width: 6px !important;
+  height: 6px !important;
+}
+.lg-head > .lg-status > .lg-countdown {
+  grid-area: count;
+  padding: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #93a7c8 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-self: start;
+}
+.lg-head > .lg-status > .lg-refresh {
+  grid-area: refresh;
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  justify-self: end;
+}
+.lg-head > .lg-map-head {
+  grid-area: map;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  justify-self: end;
+  border-radius: 50% !important;
+}
+.lg-head > .lg-map-head span {
+  display: none !important;
+}
+.lg-head > .lg-menu-head {
+  grid-area: menu;
+  justify-self: end;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+}
+.lg-user {
+  grid-area: user;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 104px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 160, 220, 0.28);
+  background: rgba(120, 160, 220, 0.1);
+  color: #e8f1ff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+.lg-user svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #8fb0dd;
+}
+.lg-user-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lg-user.is-guest {
+  color: #ffd35c;
+  border-color: rgba(255, 211, 92, 0.34);
+  background: rgba(255, 211, 92, 0.1);
+  font-weight: 800;
+}
+@media (max-width: 420px) {
+  .lg-user { max-width: 92px; }
+  .lg-head { gap: 6px 8px !important; }
+}
+
+/* ===== v18 — ضبط مقاسات الهيدر + شيل الفراغ تحت ===== */
+body .file-card {
+  padding-bottom: 10px !important;
+}
+.lg-bottom {
+  display: none !important;
+}
+.lg-head {
+  grid-template-columns: 34px minmax(0, 1fr) auto auto auto !important;
+  gap: 4px 7px !important;
+  padding: 2px 0 8px !important;
+}
+.lg-head > .lg-logo {
+  width: 34px !important;
+  height: 34px !important;
+}
+.lg-head .file-title {
+  font-size: 15px !important;
+}
+.lg-head .file-fact {
+  font-size: 10px !important;
+}
+.lg-head > .lg-status > .lg-live {
+  font-size: 10px !important;
+  padding: 3px 7px !important;
+  gap: 4px !important;
+}
+.lg-head > .lg-status > .lg-refresh {
+  width: 24px !important;
+  height: 24px !important;
+}
+.lg-head > .lg-status > .lg-countdown {
+  font-size: 10.5px !important;
+}
+.lg-head > .lg-menu-head {
+  width: 30px !important;
+  height: 30px !important;
+}
+.lg-user {
+  max-width: 86px !important;
+  min-height: 26px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+  gap: 4px !important;
+}
+.lg-user svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+@media (max-width: 480px) {
+  .lg-head .file-fact {
+    display: none !important;
+  }
+  .lg-head .file-title {
+    font-size: 14.5px !important;
+  }
+  .lg-user {
+    max-width: 80px !important;
+  }
+}
+
+/* ===== v18 — توسيط محتوى الشريحة القصيرة + ضبط شريط الأسفل ===== */
+.lg-panel[data-short="true"] > .lg-list,
+.lg-panel[data-short="true"] > .lg-ladder,
+.lg-panel[data-short="true"] > .lg-rules,
+.lg-panel[data-short="true"] > .lg-join-body,
+.lg-panel[data-short="true"] > .lg-progress {
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  overflow-y: visible !important;
+}
+.lg-panel[data-short="true"] > .lg-teams-note {
+  margin-top: 6px !important;
+  margin-bottom: auto !important;
+}
+.lg-navbar {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 6px 0 0 !important;
+  align-items: center !important;
+}
+
+/* ===== v18 — تنظيم القوايم (من غير توزيع) ===== */
+.lg-list {
+  justify-content: flex-start !important;
+}
+.lg-progress {
+  padding-block: 10px !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* ===== v18 — أجسام الشرائح جوه الكارت بتملا وتتحرك (مهم) ===== */
+.lg-slide > .lg-panel > .lg-rules,
+.lg-slide > .lg-panel > .lg-ladder,
+.lg-slide > .lg-panel > .lg-join-body,
+.lg-slide > .lg-panel > .lg-list {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* ===== v18 — أولوية أخيرة: الشريحة القصيرة بتتوسّط (مش بتتمدّد) ===== */
+.lg-panel[data-short="true"] > .lg-list,
+.lg-panel[data-short="true"] > .lg-rules,
+.lg-panel[data-short="true"] > .lg-ladder,
+.lg-panel[data-short="true"] > .lg-join-body,
+.lg-panel[data-short="true"] > .lg-progress {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  overflow-y: visible !important;
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+/* ===== v19 — هيدر سطرين مرتّبين ===== */
+.lg-head {
+  grid-template-columns: 34px minmax(0, 1fr) auto auto auto !important;
+  grid-template-areas:
+    "logo title live user menu"
+    "logo count count count refresh" !important;
+  gap: 6px 8px !important;
+  padding: 2px 0 8px !important;
+}
+.lg-head > .lg-map-head {
+  grid-area: menu !important;
+  width: 30px !important;
+  height: 30px !important;
+  justify-self: end !important;
+}
+.lg-head > .lg-status > .lg-countdown {
+  grid-area: count !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #8fa3c4 !important;
+  justify-self: start !important;
+  white-space: nowrap !important;
+}
+.lg-head > .lg-status > .lg-refresh {
+  grid-area: refresh !important;
+  width: 24px !important;
+  height: 24px !important;
+  justify-self: end !important;
+}
+.lg-user {
+  max-width: 96px !important;
+}
+@media (max-width: 400px) {
+  .lg-user { max-width: 88px !important; }
+}
+
+/* ===== v21 — صفوف الترتيب أطول وأوضح على الموبايل ===== */
+@media (max-width: 760px) {
+  .lg-list[data-size] {
+    --lg-row: 46px !important;
+  }
+  .lg-list {
+    gap: 9px !important;
+  }
+  .lg-entry {
+    grid-template-columns: 24px 40px minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+    padding: 13px 12px !important;
+    min-height: 78px !important;
+    border-radius: 16px !important;
+    align-items: center !important;
+  }
+  .lg-entry .lg-rank {
+    font-size: 14px !important;
+    color: #a9bcdd !important;
+  }
+  .lg-entry .lg-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 15px !important;
+    justify-self: center !important;
+  }
+  .lg-entry .lg-name {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+  .lg-entry .lg-points {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+  }
+}
+
+/* v21b — شيب الفريق جنب الاسم في سطر واحد، كل الصفوف بنفس الطول */
+@media (max-width: 760px) {
+  .lg-entry .lg-name-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+  .lg-entry .lg-name {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .lg-entry .lg-team {
+    flex: 0 0 auto !important;
+    max-width: 50% !important;
+    padding: 2px 8px 2px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+  .lg-entry .lg-team-name {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .lg-entry .lg-team-icon {
+    width: 11px !important;
+    height: 11px !important;
   }
 }

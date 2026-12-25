@@ -51,7 +51,7 @@
     <span id="updated">—</span>
     <span id="clock"></span>
     <span id="page-indicator" aria-live="polite"></span>
-    <span id="dawri-calls">نداءات الجسر النهاردة: 0</span>
+    <span id="dawri-calls">نداءات الترتيب النهاردة: 0</span>
   </div>
 </header>
 <div id="dawri-stale"><span id="dawri-stale-main"></span></div>
@@ -60,6 +60,8 @@
 <script>
 (function(){
   'use strict';
+  // المصدر الأساسي بقى سيرفر دوري المملكة، والجسر (الشيت) بقى خطة بديلة بس.
+  var API='https://dawri-live-api.zezoalmamlka.workers.dev';
   var BRIDGE='https://script.google.com/macros/s/AKfycbyghHTkuQNbF8zvvsMuxWC9RDUQcL67ggMyOdWF3qXolCh9YuZMzweZepa9aPmzEmA35Q/exec';
   var KEY='vw-5Qm2nR8tZ1yL7cK4bX9aD3hJ';
   var HOT=3000,WARM=15000,IDLE=60000,HOTW=120000,WARMW=600000,STALE=25000,NODATA=20000;
@@ -72,7 +74,7 @@
   function two(n){return n<10?'0'+n:''+n;}
   function dk(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   function loadCalls(){day=dk();try{calls=Number(localStorage.getItem('dc_'+day)||0)||0;}catch(e){calls=0;}}
-  function paintCalls(){cnt.textContent='نداءات الجسر النهاردة: '+calls;}
+  function paintCalls(){cnt.textContent='نداءات الترتيب النهاردة: '+calls;}
   function bump(){if(day!==dk()){loadCalls();calls=0;}calls++;try{localStorage.setItem('dc_'+day,String(calls));}catch(e){}paintCalls();}
   function hhmm(ms){var d=new Date(ms);return two(d.getHours())+':'+two(d.getMinutes());}
   function setStale(v){
@@ -144,18 +146,31 @@
     if(next!==pageCapacity){pageCapacity=next;pageCount=Math.max(1,Math.ceil(currentPlayers.length/pageCapacity));pageIndex=0;paintPage();}
   });
   setInterval(rotatePage,PAGE_TURN_MS);
-  function poll(){
-    if(document.visibilityState==='hidden')return;
-    var x=new XMLHttpRequest();
-    x.open('GET',BRIDGE+'?key='+encodeURIComponent(KEY)+'&action=board&_t='+Date.now(),true);
-    x.timeout=12000;bump();
-    x.onload=function(){
-      try{var r=JSON.parse(x.responseText);
+  function pollBridge(){
+    var b=new XMLHttpRequest();
+    b.open('GET',BRIDGE+'?key='+encodeURIComponent(KEY)+'&action=board&_t='+Date.now(),true);
+    b.timeout=12000;
+    b.onload=function(){
+      try{var r=JSON.parse(b.responseText);
         if(r&&r.ok===true&&r.players){render(r.players);lastOk=Date.now();setStale(false);return;}
       }catch(e){}
       maybeStale();
     };
-    x.onerror=x.ontimeout=function(){maybeStale();};
+    b.onerror=b.ontimeout=function(){maybeStale();};
+    b.send();
+  }
+  function poll(){
+    if(document.visibilityState==='hidden')return;
+    var x=new XMLHttpRequest();
+    x.open('GET',API+'/board?_t='+Date.now(),true);
+    x.timeout=12000;bump();
+    x.onload=function(){
+      try{var r=JSON.parse(x.responseText);
+        if(r&&r.ok===true&&r.players&&r.players.length){render(r.players);lastOk=Date.now();setStale(false);return;}
+      }catch(e){}
+      pollBridge();
+    };
+    x.onerror=x.ontimeout=function(){pollBridge();};
     x.send();
   }
   function delay(){var n=Date.now();if(n-lastChange<HOTW)return HOT;if(n-started<WARMW)return WARM;return IDLE;}

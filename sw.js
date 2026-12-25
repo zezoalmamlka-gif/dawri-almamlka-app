@@ -1,111 +1,20 @@
-/* دوري المملكة — app shell cache. Live data (Google Sheets, raw.githubusercontent) is never intercepted.
-   v5: بيضيف fast-app.js لصفحة التطبيق وقت التحميل، عشان التطبيق يقرا النقط من الجسر على طول.
-   v6: كاش v26 + ملفات الصفحة بقت network-first عشان تحديثات المحتوى توصل للتطبيق المركّب على طول. */
-const CACHE = 'dawri-almamlka-app-v33';
-const SHELL = ['./', './index.html', './app.css?v=2', './app.js', './stable-rank.js', './pull-refresh.js', './app-update.js?v=2', './app-version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
-const FAST = '<script src="fast-app.js?v=16"></script>';
+/* دوري المملكة — service worker انتقالي.
+   بيشيل الكاش القديم (v33) ويسجّل نفسه للخروج، عشان كل الأجهزة المركّبة
+   تجيب الملفات الجديدة من الشبكة على طول من غير كاش قديم. */
+self.addEventListener('install', function () {
+  self.skipWaiting();
+});
 
-self.addEventListener('install', (event) => {
-  event.waitUntil((async () => {
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
     try {
-      const cache = await caches.open(CACHE);
-      await cache.addAll(SHELL);
-    } catch (err) {
-      /* Do not activate a partial shell or remove the previous working cache. */
-      await caches.delete(CACHE).catch(() => {});
-      throw err;
-    }
-    await self.skipWaiting();
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    } catch (e) { }
+    try { await self.clients.claim(); } catch (e) { }
+    try { await self.registration.unregister(); } catch (e) { }
   })());
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-/* بنحط سكربت القراءة السريعة جوه الصفحة وقت التحميل. لو أي حاجة غلط، الصفحة بترجع زي ما هي. */
-async function withFastScript(res) {
-  try {
-    const type = (res.headers.get('content-type') || '').toLowerCase();
-    if (res.status !== 200 || type.indexOf('text/html') < 0) return res;
-    let html = await res.clone().text();
-    if (html.indexOf('fast-app.js') >= 0) return res;
-    const bodyAt = html.indexOf('<body');
-    if (bodyAt < 0) return res;
-    const bodyEnd = html.indexOf('>', bodyAt);
-    if (bodyEnd < 0) return res;
-    html = html.slice(0, bodyEnd + 1) + FAST + html.slice(bodyEnd + 1);
-    const headers = new Headers(res.headers);
-    headers.delete('content-length');
-    headers.delete('content-encoding');
-    return new Response(html, { status: res.status, statusText: res.statusText, headers: headers });
-  } catch (err) {
-    return res;
-  }
-}
-
-function isFreshAsset(url) {
-  const p = url.pathname;
-  if (p.endsWith('/')) return true;
-  return /\.(?:html|js|css|webmanifest|json)$/.test(p);
-}
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* live standings/CSV stay online */
-
-  if (url.pathname.endsWith('.apk')) {
-    event.respondWith(fetch(req).catch(() => caches.match(req)));
-    return;
-  }
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => withFastScript(res))
-        .then((out) => {
-          const copy = out.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
-          return out;
-        })
-        .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
-    );
-    return;
-  }
-
-  /* ملفات الصفحة (js/css/html/manifest): بنجيبها من الشبكة الأول عشان أي تحديث يوصل
-     للتطبيق على طول، والكاش احتياطي لو النت قطع. الصور والخطوط تفضل من الكاش. */
-  if (isFreshAsset(url)) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
-    })
-  );
-});
+/* من غير respondWith: كل الطلبات تروح الشبكة زي ما هي */
+self.addEventListener('fetch', function () { });
