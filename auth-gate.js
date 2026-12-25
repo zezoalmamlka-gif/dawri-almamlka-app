@@ -779,7 +779,8 @@
       return;
     }
     renderChip();
-    renderGate();
+    /* v24: الصفحة العادية أول حاجة — الدخول اختياري من زرار «دخول» في الهيدر */
+    if (preview || wantPanel) renderGate();
   }
 
   /* API for the app's own menu: window.__dawriAccount.open('account' | 'password') */
