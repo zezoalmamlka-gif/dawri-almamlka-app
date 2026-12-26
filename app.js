@@ -12663,7 +12663,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var SLIDE_ORDER = [
     SLIDES.findIndex((item) => item.id === "rank"),
     SLIDES.findIndex((item) => item.id === "teams"),
-    SLIDES.findIndex((item) => item.id === "weekly"),
     ...SLIDES.map((item, index) => index).filter((index) => SLIDES[index].id !== "rank" && SLIDES[index].id !== "weekly" && SLIDES[index].id !== "teams")
   ];
   var arSlideNumber = new Intl.NumberFormat("ar-EG-u-nu-arab");
