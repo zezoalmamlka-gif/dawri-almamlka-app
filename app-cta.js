@@ -4,6 +4,8 @@
   var SIGNUP = 'https://forms.gle/x7DuaHYH9utTEUci9';
   var APK = 'https://zezoalmamlka-gif.github.io/dawri-almamlka-app/dawri-almamlka.apk';
   var timer = null;
+  var UA = navigator.userAgent || '';
+  var IN_APP = /\bwv\b/i.test(UA) || /DawriViewersApp\//i.test(UA);
 
   function build() {
     var row = document.createElement('div');
@@ -25,7 +27,8 @@
     apk.innerHTML = '<span aria-hidden="true" style="font-size:13px">⬇</span> حمّل التطبيق';
 
     row.appendChild(reg);
-    row.appendChild(apk);
+    /* v69: زرار «حمّل التطبيق» للمتصفح بس — جوه تطبيق اللاعبين (WebView) يختفي */
+    if (!IN_APP) row.appendChild(apk);
     return row;
   }
 
