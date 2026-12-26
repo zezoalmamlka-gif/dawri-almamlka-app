@@ -105,5 +105,56 @@ html,body{background:#0a1020}
 <script src="app-update.js?v=2"></script>
 
 <script src="auth-gate.js?v=9"></script>
+<style id="dawri-fixes">
+/* ===== v69 — إصلاحات شاشة الترتيب على الموبايل ===== */
+
+/* 1) جدول الترتيب: يوصل لآخره بدل ما يتقص تحت الشاشة */
+.lg-slide[data-slide="rank"]{padding-bottom:6px!important}
+.lg-slide[data-slide="rank"] > .lg-panel{height:100%!important;min-height:0!important}
+.lg-slide[data-slide="rank"] > .lg-panel > .lg-podium,
+.lg-slide[data-slide="rank"] > .lg-panel > .lg-progress,
+.lg-slide[data-slide="rank"] > .lg-panel > .lg-search{flex:0 0 auto!important}
+.lg-slide[data-slide="rank"] > .lg-panel > .lg-list{
+  max-height:none!important;flex:1 1 auto!important;min-height:0!important;
+  overflow-y:auto!important;margin-block:0!important;
+}
+/* على الموبايل: البانل كله بيتسكرول (بلايستيشن-ستايل) عشان الصفوف تبان أكتر */
+@media (max-width:760px){
+  .lg-slide[data-slide="rank"] > .lg-panel{
+    overflow-y:auto!important;overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;
+  }
+  .lg-slide[data-slide="rank"] > .lg-panel > .lg-list{
+    flex:0 0 auto!important;overflow:visible!important;
+    -webkit-mask-image:none!important;mask-image:none!important;
+  }
+}
+
+/* 2) وضوح شريط «سجل دخولك» وخانة البحث */
+.lg-slide[data-slide="rank"] .lg-progress{
+  background:linear-gradient(180deg,rgba(22,33,57,.96),rgba(13,20,37,.96))!important;
+  box-shadow:inset 0 0 0 1px rgba(140,170,235,.34)!important;
+}
+.lg-slide[data-slide="rank"] .lg-progress-who{color:#eef4ff!important;font-weight:700!important}
+.lg-slide[data-slide="rank"] .lg-progress-prize{color:#c8d6f0!important}
+.lg-slide[data-slide="rank"] .lg-progress-leader{color:#aebdd9!important}
+.lg-slide[data-slide="rank"] .lg-progress-leader b{color:#eef4ff!important}
+.lg-slide[data-slide="rank"] .lg-search{
+  background:linear-gradient(180deg,rgba(22,33,57,.96),rgba(13,20,37,.96))!important;
+  border-color:rgba(140,170,235,.34)!important;color:#eef4ff!important;
+}
+.lg-slide[data-slide="rank"] .lg-search::placeholder{color:#b9c8e2!important}
+
+/* 3) دليل واضح إن فيه شاشات تانية على الموبايل */
+@media (max-width:760px){
+  .lg-navbar .lg-swipe-hint{
+    display:inline-flex!important;font-size:12.5px!important;
+    padding:4px 10px!important;gap:6px!important;
+  }
+  .lg-navbar .lg-swipe-hint-word{color:#ffd166!important;font-weight:800!important}
+  .lg-navbar .lg-swipe-hint-arrow{font-size:15px!important}
+}
+
+</style>
 </body>
 </html>
